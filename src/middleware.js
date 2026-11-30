@@ -17,7 +17,7 @@ const PUBLIC_FILE_PATHS = new Set([
   '/sitemap-zh.xml',
   '/sitemap.xml',
 ]);
-const PUBLIC_FILE_PREFIXES = ['/files/', '/racechart/'];
+const PUBLIC_FILE_PREFIXES = ['/files/', '/images/tools/', '/racechart/'];
 const FILE_PATH_PATTERN = /\/[^/]+\.[^/]+$/;
 
 function isKnownPublicFile(pathname) {
