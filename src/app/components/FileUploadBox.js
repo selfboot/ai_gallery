@@ -35,6 +35,7 @@ export default function FileUploadBox({ accept, onChange, title, maxSize = 50, c
 
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files || []);
+    e.target.value = "";
     if (files.length > 0) {
       handleFiles(files);
     }

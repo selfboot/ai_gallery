@@ -3905,6 +3905,15 @@
         "wordformat_template_title",
         "wordformat_template_upload",
         "wordformat_unknown",
+        "wordimages",
+        "wordimages_count",
+        "wordimages_download",
+        "wordimages_export_error",
+        "wordimages_intro",
+        "wordimages_preview_unavailable",
+        "wordimages_remove",
+        "wordimages_select",
+        "wordimages_summary",
         "yamljson",
         "yamljson_actions_title",
         "yamljson_auto_detect",
@@ -3971,7 +3980,8 @@
         "pdfwatermark_page_mode_",
         "pdfwatermark_position_",
         "pdfwatermark_type_",
-        "tools_"
+        "tools_",
+        "wordimages_"
       ]
     },
     "tools/awards": {
@@ -6950,6 +6960,25 @@
       ],
       "prefixes": [
         "wordformat_"
+      ]
+    },
+    "tools/wordimages": {
+      "keys": [
+        "empty",
+        "wordimages",
+        "wordimages_count",
+        "wordimages_description",
+        "wordimages_download",
+        "wordimages_export_error",
+        "wordimages_intro",
+        "wordimages_preview_unavailable",
+        "wordimages_remove",
+        "wordimages_select",
+        "wordimages_summary",
+        "wordimages_title"
+      ],
+      "prefixes": [
+        "wordimages_"
       ]
     },
     "tools/yamljson": {

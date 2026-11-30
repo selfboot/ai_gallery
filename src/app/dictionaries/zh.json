@@ -537,6 +537,20 @@
   "fileUpload_modal_close": "确定",
   "gendocx_title": "在线免费批量生成 Word 文档",
   "gendocx_description": "本在线工具支持根据 excel 中的内容批量生成 Word 文档，支持下载生成的文档。还有丰富的模板，可用于一键生成奖状、证书、成绩单等。所有数据和处理过程都在浏览器本地，不会上传服务器，保证个人隐私。",
+  "wordimages_title": "批量提取多个 Word 文档中的图片",
+  "wordimages_description": "一次选择多份 DOCX，预览内嵌图片，按文档名分文件夹打包下载，保留图片格式和画质。",
+  "wordimages_intro": "选择 Word 文档即可预览内嵌图片。文件仅在当前浏览器中处理。",
+  "wordimages_select": "拖入或选择多个 Word 文档",
+  "wordimages_summary": "{{files}} 份文档 · {{count}} 张图片",
+  "wordimages_count": "{{count}} 张图片",
+  "wordimages_download": "打包下载图片 ZIP",
+  "wordimages_remove": "移除",
+  "wordimages_reading": "正在读取文档…",
+  "wordimages_empty": "这份文档没有内嵌图片。",
+  "wordimages_format": "请选择 .docx 文件。旧版 .doc 请先用 Word 另存为 .docx。",
+  "wordimages_invalid": "无法读取这份文档。请用 Word 打开，另存为未加密的 .docx 后重试。",
+  "wordimages_preview_unavailable": "此格式无法预览，仍会打包下载",
+  "wordimages_export_error": "无法生成 ZIP。请移除部分文档，分批下载。",
   "mergeword_title": "在线免费Word文件合并工具",
   "mergeword_description": "支持合并多个Word文档为单个文件，保持原有格式和样式，支持拖拽调整顺序，完全在线处理，数据不用上传服务器，安全可靠保护隐私。",
   "splitword_title": "在线免费 Word 文档拆分工具",
@@ -3494,6 +3508,11 @@
       "title": "在线免费七巧板拼图游戏",
       "description": "在线免费七巧板拼图游戏，通过拖动七巧板，拼出各种形状。目前已经支持多种目标形状，包含建筑，动物，交通工具等，可以选择目标形状，也可以自由创作，锻炼你的空间想象能力。",
       "keywords": "七巧板拼图游戏, 在线七巧板拼图, 免费七巧板拼图"
+    },
+    "wordimages": {
+      "title": "批量提取多个 Word 文档中的图片",
+      "description": "一次选择多份 DOCX，预览内嵌图片，按文档名分文件夹打包下载，保留图片格式和画质。",
+      "keywords": "批量提取多个 Word 文档中的图片, Word 图片批量导出, DOCX 内嵌图片提取"
     },
     "mergeword": {
       "title": "在线免费Word文件合并工具",

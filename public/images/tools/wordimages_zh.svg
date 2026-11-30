@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Word 图片批量提取</title>
+  <defs>
+    <g id="picture">
+      <rect width="136" height="96" rx="10" fill="#DBEAFE"/>
+      <circle cx="102" cy="26" r="12" fill="#93C5FD"/>
+      <path d="m8 82 38-44 24 25 17-15 41 34Z" fill="#2563EB"/>
+    </g>
+    <g id="folder">
+      <path d="M0 18Q0 5 14 5h74l18 18h154q14 0 14 14v89H0Z" fill="#93C5FD"/>
+      <rect y="40" width="274" height="92" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="3"/>
+      <use href="#picture" transform="translate(28 50) scale(.72)"/>
+      <path d="M148 72h94m-94 22h66" stroke="#93C5FD" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="white"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">DOCX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Word 图片批量提取</text>
+    <text x="166" y="327" font-size="32" fill="#475569">按文档分文件夹，打包下载内嵌图片</text>
+  </g>
+  <rect x="164" y="380" width="514" height="358" rx="20" fill="#F8FAFC"/>
+  <rect x="300" y="413" width="216" height="260" rx="14" fill="#DBEAFE" stroke="#93C5FD" stroke-width="3"/>
+  <rect x="332" y="442" width="216" height="260" rx="14" fill="white" stroke="#93C5FD" stroke-width="3"/>
+  <path d="M363 483h116m-116 27h78" stroke="#93C5FD" stroke-width="11" stroke-linecap="round"/>
+  <use href="#picture" transform="translate(361 543) scale(1.14)"/>
+  <path d="M749 555h94m-32-34 34 34-34 34" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="918" y="380" width="518" height="358" rx="20" fill="#F8FAFC"/>
+  <use href="#folder" transform="translate(1019 413)"/>
+  <use href="#folder" transform="translate(1068 560)"/>
+</svg>

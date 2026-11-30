@@ -1,3 +1,5 @@
+const wordImageCoverRoot = process.env.NODE_ENV === "production" ? "https://gallery.selfboot.cn/images/tools" : "/images/tools";
+
 const Projects = {
   games: [
     {
@@ -270,6 +272,18 @@ const Projects = {
       },
       link: "/tools/splitword/",
       tags: ["document"],
+    },
+    {
+      id: "wordimages",
+      title: "wordimages_title",
+      description: "wordimages_description",
+      image: `${wordImageCoverRoot}/wordimages_en.svg`,
+      images: {
+        en: `${wordImageCoverRoot}/wordimages_en.svg`,
+        zh: `${wordImageCoverRoot}/wordimages_zh.svg`,
+      },
+      link: "/tools/wordimages/",
+      tags: ["document", "image"],
     },
     {
       id: "wordformat",

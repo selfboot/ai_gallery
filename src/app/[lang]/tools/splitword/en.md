@@ -19,3 +19,5 @@ This tool splits Word (`.docx`) files directly in your browser, with no server u
 - Page-based split modes depend on pagination markers inside the document (explicit page breaks and rendered page markers).
 - Heading-based split depends on paragraph style being Heading 1 (or equivalent style IDs).
 - For best compatibility, use standard Office `.docx` files.
+
+Need the pictures from the source files? [Extract images from multiple Word documents](/en/tools/wordimages) and download them in folders named after each document.
