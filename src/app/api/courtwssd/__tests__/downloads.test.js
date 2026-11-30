@@ -11,9 +11,9 @@ const origin = "https://zxfy2-oss.oss-cn-north-2-gov-1.aliyuncs.com";
 const signedUrl = `${origin}/folder/document%20one.pdf?Expires=123&Signature=a%2Bb%2F%3D&key=one&key=two`;
 const originalFetch = global.fetch;
 const requestFile = (url) => GET(new Request(`https://gallery.example/api/courtwssd/file?url=${encodeURIComponent(url)}`));
-const requestBatch = (phoneLastFour) => new Request("https://gallery.example/api/courtwssd/zip", {
+const requestBatch = (phoneLastFour, idLastFour) => new Request("https://gallery.example/api/courtwssd/zip", {
   method: "POST",
-  body: JSON.stringify({ url: "https://zxfw.court.gov.cn/#/delivery?sdbh=test", phoneLastFour }),
+  body: JSON.stringify({ url: "https://zxfw.court.gov.cn/#/delivery?sdbh=test", phoneLastFour, idLastFour }),
 });
 const policyResponse = (data = false) => Response.json({ code: 200, data });
 const listResponse = (url = signedUrl) => Response.json({
@@ -46,6 +46,33 @@ describe("court delivery verification", () => {
       ["getWsListBySdbhNew", params],
     ]);
   });
+
+  test.each([listFiles, downloadZip, mergePdf])("uses document ID verification before reading a batch", async (handler) => {
+    global.fetch.mockResolvedValueOnce(policyResponse(true))
+      .mockResolvedValueOnce(Response.json({ code: 200 }))
+      .mockResolvedValueOnce(Response.json({ code: 200, data: [] }));
+    const response = await handler(requestBatch(undefined, "0a1X"));
+    expect(response.status).toBe(handler === listFiles ? 200 : 404);
+    const [url, options] = global.fetch.mock.calls[1];
+    expect(url).toMatch(/\/checkSdryxx$/);
+    expect(JSON.parse(options.body)).toMatchObject({ jylx: "zjhm", jyz: "0a1X" });
+    expect(JSON.parse(global.fetch.mock.calls[2][1].body)).not.toHaveProperty("jyz");
+  });
+
+  test.each(["123", "12-X", "abcde", 1234])("rejects malformed ID suffixes before contacting the court", async (value) => {
+    const response = await listFiles(requestBatch(undefined, value));
+    expect(await response.json()).toEqual({ error: "invalid_id" });
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  test.each([["", "id_required", 1], ["001X", "id_verification_failed", 2]])(
+    "stops when a required ID suffix is missing or rejected", async (value, error, calls) => {
+      global.fetch.mockResolvedValueOnce(policyResponse(true)).mockResolvedValueOnce(Response.json({ code: 400 }));
+      const response = await listFiles(requestBatch(undefined, value));
+      expect(await response.json()).toEqual({ error });
+      expect(global.fetch).toHaveBeenCalledTimes(calls);
+    }
+  );
 
   test("stops after a rejected verification", async () => {
     global.fetch.mockResolvedValueOnce(policyResponse(true)).mockResolvedValueOnce(Response.json({ code: 400 }));

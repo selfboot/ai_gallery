@@ -4,7 +4,7 @@ import { fetchDeliveryFiles, fetchPdfFile, jsonResponse } from "../utils";
 export async function POST(request) {
   try {
     const body = await request.json();
-    const result = await fetchDeliveryFiles(body?.url, body?.phoneLastFour);
+    const result = await fetchDeliveryFiles(body ?? {});
     if (!result.files.length) {
       return jsonResponse({ error: "no_files" }, 404);
     }

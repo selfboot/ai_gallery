@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { saveAs } from "file-saver";
 import PizZip from "pizzip";
+import { isValidCourtSuffix } from "@/app/utils/courtVerification";
 import { extractDeliveryLink } from "./deliveryLink";
 import Modal from "@/app/components/Modal";
 import { useI18n } from "@/app/i18n/client";
@@ -137,7 +138,8 @@ function PdfThumb({ file }) {
 export default function CourtWssdContent() {
   const { t } = useI18n();
   const [url, setUrl] = useState("");
-  const [phoneLastFour, setPhoneLastFour] = useState("");
+  const [useDocumentId, setUseDocumentId] = useState(false);
+  const [suffix, setSuffix] = useState("");
   const [files, setFiles] = useState([]);
   const [deliveryId, setDeliveryId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -172,8 +174,8 @@ export default function CourtWssdContent() {
       showModal(t("courtwssd_error_invalid_link"));
       return;
     }
-    if (phoneLastFour && !/^[0-9]{4}$/.test(phoneLastFour)) {
-      showModal(t("courtwssd_error_invalid_phone"));
+    if (suffix && !isValidCourtSuffix(suffix, useDocumentId)) {
+      showModal(useDocumentId ? t("courtwssd_error_invalid_id") : t("courtwssd_error_invalid_phone"));
       return;
     }
     setIsLoading(true);
@@ -183,7 +185,7 @@ export default function CourtWssdContent() {
       const response = await fetch("/api/courtwssd/list", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: link, phoneLastFour }),
+        body: JSON.stringify({ url: link, [useDocumentId ? "idLastFour" : "phoneLastFour"]: suffix }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload?.error || "request failed");
@@ -297,7 +299,7 @@ export default function CourtWssdContent() {
                 disabled={isLoading}
                 onChange={(event) => {
                   setUrl(event.target.value);
-                  setPhoneLastFour("");
+                  setSuffix("");
                   clearAll();
                 }}
                 placeholder={t("courtwssd_input_placeholder")}
@@ -305,21 +307,36 @@ export default function CourtWssdContent() {
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-gray-900">{t("courtwssd_phone_label")}</span>
+              <span className="mb-2 block text-sm font-medium text-gray-900">{useDocumentId ? t("courtwssd_id_label") : t("courtwssd_phone_label")}</span>
               <input
                 type="text"
-                inputMode="numeric"
+                inputMode={useDocumentId ? "text" : "numeric"}
+                spellCheck={false}
+                autoCapitalize="none"
                 autoComplete="off"
                 maxLength={4}
-                value={phoneLastFour}
+                value={suffix}
                 disabled={isLoading}
                 onChange={(event) => {
-                  setPhoneLastFour(event.target.value);
+                  setSuffix(event.target.value);
                   clearAll();
                 }}
                 className="w-36 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
             </label>
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() => {
+                setUseDocumentId(!useDocumentId);
+                setSuffix("");
+                clearAll();
+              }}
+              className="text-sm font-medium text-blue-700 hover:underline disabled:text-gray-400"
+            >
+              {useDocumentId ? t("courtwssd_switch_to_phone") : t("courtwssd_switch_to_id")}
+            </button>
+            {useDocumentId && <p className="text-sm leading-6 text-gray-600">{t("courtwssd_id_hint")}</p>}
           </div>
           <div className="flex flex-col gap-2">
             <button onClick={loadFiles} disabled={isLoading} className="rounded bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:bg-gray-300">

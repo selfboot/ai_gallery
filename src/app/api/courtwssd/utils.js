@@ -1,3 +1,5 @@
+import { isValidCourtSuffix } from "@/app/utils/courtVerification";
+
 const DELIVERY_API = "https://zxfw.court.gov.cn/yzw/yzw-zxfw-sdfw/api/v1/sdfw";
 const PDF_ORIGIN = "https://zxfy2-oss.oss-cn-north-2-gov-1.aliyuncs.com";
 
@@ -82,10 +84,12 @@ async function postToCourt(endpoint, params) {
   return response.json();
 }
 
-export async function fetchDeliveryFiles(link, phoneLastFour = "") {
-  const params = parseDeliveryLink(link);
-  if (phoneLastFour !== "" && (typeof phoneLastFour !== "string" || !/^[0-9]{4}$/.test(phoneLastFour))) {
-    throw new Error("invalid_phone");
+export async function fetchDeliveryFiles({ url, phoneLastFour = "", idLastFour } = {}) {
+  const params = parseDeliveryLink(url);
+  const useDocumentId = idLastFour !== undefined;
+  const suffix = useDocumentId ? idLastFour : phoneLastFour;
+  if (suffix !== "" && !isValidCourtSuffix(suffix, useDocumentId)) {
+    throw new Error(useDocumentId ? "invalid_id" : "invalid_phone");
   }
 
   const policy = await postToCourt("getSfhyKg", params);
@@ -93,9 +97,9 @@ export async function fetchDeliveryFiles(link, phoneLastFour = "") {
     throw new Error("court_request_failed");
   }
   if (policy.data === true || policy.data === "true") {
-    if (!phoneLastFour) throw new Error("phone_required");
-    const verification = await postToCourt("checkSdryxx", { ...params, jylx: "sjhm", jyz: phoneLastFour });
-    if (verification?.code !== 200) throw new Error("verification_failed");
+    if (!suffix) throw new Error(useDocumentId ? "id_required" : "phone_required");
+    const verification = await postToCourt("checkSdryxx", { ...params, jylx: useDocumentId ? "zjhm" : "sjhm", jyz: suffix });
+    if (verification?.code !== 200) throw new Error(useDocumentId ? "id_verification_failed" : "verification_failed");
   }
 
   const payload = await postToCourt("getWsListBySdbhNew", params);
