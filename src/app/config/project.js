@@ -1,5 +1,3 @@
-const wordImageCoverRoot = process.env.NODE_ENV === "production" ? "https://gallery.selfboot.cn/images/tools" : "/images/tools";
-
 const Projects = {
   games: [
     {
@@ -277,10 +275,10 @@ const Projects = {
       id: "wordimages",
       title: "wordimages_title",
       description: "wordimages_description",
-      image: `${wordImageCoverRoot}/wordimages_en.svg`,
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261130_ai_gallery_wordimages_en.svg",
       images: {
-        en: `${wordImageCoverRoot}/wordimages_en.svg`,
-        zh: `${wordImageCoverRoot}/wordimages_zh.svg`,
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261130_ai_gallery_wordimages_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261130_ai_gallery_wordimages_zh.svg",
       },
       link: "/tools/wordimages/",
       tags: ["document", "image"],
