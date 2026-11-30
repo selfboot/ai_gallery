@@ -1,6 +1,6 @@
 This tool downloads PDF documents from a People's Court Online Service delivery link.
 
-Paste a delivery URL that contains `sdbh`, `qdbh`, and `sdsin`. The tool reads the document list, renders first-page thumbnails, and supports single preview, single download, one-click ZIP export, and merged PDF export.
+Paste the court delivery link or the full text message. If the court requires verification, enter the last four digits of the mobile number that received the text and load the document list. You can then preview or download individual documents, download a ZIP, or merge the documents into a single PDF.
 
 Delivery links and signed file URLs may expire. Only process documents that you are authorized to access and keep.
 

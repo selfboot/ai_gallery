@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { saveAs } from "file-saver";
 import PizZip from "pizzip";
+import { extractDeliveryLink } from "./deliveryLink";
 import Modal from "@/app/components/Modal";
 import { useI18n } from "@/app/i18n/client";
 
@@ -37,9 +38,9 @@ async function fetchPdfBytes(file) {
   const directResponse = await fetch(file.sourceUrl, {
     credentials: "omit",
     referrerPolicy: "no-referrer",
-  });
+  }).catch(() => null);
 
-  if (directResponse.ok) {
+  if (directResponse?.ok) {
     return new Uint8Array(await directResponse.arrayBuffer());
   }
 
@@ -136,6 +137,7 @@ function PdfThumb({ file }) {
 export default function CourtWssdContent() {
   const { t } = useI18n();
   const [url, setUrl] = useState("");
+  const [phoneLastFour, setPhoneLastFour] = useState("");
   const [files, setFiles] = useState([]);
   const [deliveryId, setDeliveryId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -156,14 +158,22 @@ export default function CourtWssdContent() {
   };
 
   const getErrorMessage = (code) => {
-    const key = `courtwssd_error_${code}`;
-    const message = t(key);
-    return message === key ? t("courtwssd_error_failed") : message;
+    const message = t(`courtwssd_error_${code}`);
+    return message.startsWith("courtwssd_error_") ? t("courtwssd_error_failed") : message;
   };
 
   const loadFiles = async () => {
     if (!url.trim()) {
       showModal(t("courtwssd_error_empty"));
+      return;
+    }
+    const link = extractDeliveryLink(url);
+    if (!link) {
+      showModal(t("courtwssd_error_invalid_link"));
+      return;
+    }
+    if (phoneLastFour && !/^[0-9]{4}$/.test(phoneLastFour)) {
+      showModal(t("courtwssd_error_invalid_phone"));
       return;
     }
     setIsLoading(true);
@@ -173,7 +183,7 @@ export default function CourtWssdContent() {
       const response = await fetch("/api/courtwssd/list", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim() }),
+        body: JSON.stringify({ url: link, phoneLastFour }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload?.error || "request failed");
@@ -279,15 +289,38 @@ export default function CourtWssdContent() {
     <div className="mx-auto mt-4 w-full space-y-6">
       <section className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-end">
-          <label className="block">
-            <span className="mb-2 block text-sm font-medium text-gray-900">{t("courtwssd_input_label")}</span>
-            <textarea
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              placeholder={t("courtwssd_input_placeholder")}
-              className="min-h-28 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm leading-6 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
-          </label>
+          <div className="space-y-3">
+            <label className="block">
+              <span className="mb-2 block text-sm font-medium text-gray-900">{t("courtwssd_input_label")}</span>
+              <textarea
+                value={url}
+                disabled={isLoading}
+                onChange={(event) => {
+                  setUrl(event.target.value);
+                  setPhoneLastFour("");
+                  clearAll();
+                }}
+                placeholder={t("courtwssd_input_placeholder")}
+                className="min-h-28 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm leading-6 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              />
+            </label>
+            <label className="block">
+              <span className="mb-2 block text-sm font-medium text-gray-900">{t("courtwssd_phone_label")}</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={4}
+                value={phoneLastFour}
+                disabled={isLoading}
+                onChange={(event) => {
+                  setPhoneLastFour(event.target.value);
+                  clearAll();
+                }}
+                className="w-36 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              />
+            </label>
+          </div>
           <div className="flex flex-col gap-2">
             <button onClick={loadFiles} disabled={isLoading} className="rounded bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:bg-gray-300">
               {isLoading ? t("courtwssd_loading") : t("courtwssd_fetch_button")}

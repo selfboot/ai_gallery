@@ -1,4 +1,4 @@
-const LIST_API = "https://zxfw.court.gov.cn/yzw/yzw-zxfw-sdfw/api/v1/sdfw/getWsListBySdbhNew";
+const DELIVERY_API = "https://zxfw.court.gov.cn/yzw/yzw-zxfw-sdfw/api/v1/sdfw";
 const PDF_ORIGIN = "https://zxfy2-oss.oss-cn-north-2-gov-1.aliyuncs.com";
 
 export function jsonResponse(payload, status = 200) {
@@ -67,10 +67,10 @@ export async function fetchPdfFile(input) {
   });
 }
 
-export async function fetchDeliveryFiles(link) {
-  const params = parseDeliveryLink(link);
-  const response = await fetch(LIST_API, {
+async function postToCourt(endpoint, params) {
+  const response = await fetch(`${DELIVERY_API}/${endpoint}`, {
     method: "POST",
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       "User-Agent": "Mozilla/5.0",
@@ -78,11 +78,27 @@ export async function fetchDeliveryFiles(link) {
     body: JSON.stringify(params),
   });
 
-  if (!response.ok) {
-    throw new Error("court_request_failed");
+  if (!response.ok) throw new Error("court_request_failed");
+  return response.json();
+}
+
+export async function fetchDeliveryFiles(link, phoneLastFour = "") {
+  const params = parseDeliveryLink(link);
+  if (phoneLastFour !== "" && (typeof phoneLastFour !== "string" || !/^[0-9]{4}$/.test(phoneLastFour))) {
+    throw new Error("invalid_phone");
   }
 
-  const payload = await response.json();
+  const policy = await postToCourt("getSfhyKg", params);
+  if (policy?.code !== 200 || ![true, false, "true", "false"].includes(policy.data)) {
+    throw new Error("court_request_failed");
+  }
+  if (policy.data === true || policy.data === "true") {
+    if (!phoneLastFour) throw new Error("phone_required");
+    const verification = await postToCourt("checkSdryxx", { ...params, jylx: "sjhm", jyz: phoneLastFour });
+    if (verification?.code !== 200) throw new Error("verification_failed");
+  }
+
+  const payload = await postToCourt("getWsListBySdbhNew", params);
   if (payload?.code !== 200 || !Array.isArray(payload?.data)) {
     throw new Error(payload?.msg || payload?.message || "court_response_failed");
   }

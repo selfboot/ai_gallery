@@ -1756,6 +1756,8 @@
         "courtwssd_error_download",
         "courtwssd_error_empty",
         "courtwssd_error_failed",
+        "courtwssd_error_invalid_link",
+        "courtwssd_error_invalid_phone",
         "courtwssd_error_merge",
         "courtwssd_fetch_button",
         "courtwssd_files_hint",
@@ -1768,6 +1770,7 @@
         "courtwssd_merged",
         "courtwssd_merging",
         "courtwssd_notice",
+        "courtwssd_phone_label",
         "courtwssd_preview",
         "courtwssd_preview_loading",
         "courtwssd_thumb_failed",
@@ -3933,6 +3936,7 @@
         "yes"
       ],
       "prefixes": [
+        "courtwssd_error_",
         "excelclean_date_status_",
         "excelclean_validation_",
         "exceljson_mode_",
@@ -4164,6 +4168,8 @@
         "courtwssd_error_download",
         "courtwssd_error_empty",
         "courtwssd_error_failed",
+        "courtwssd_error_invalid_link",
+        "courtwssd_error_invalid_phone",
         "courtwssd_error_merge",
         "courtwssd_fetch_button",
         "courtwssd_files_hint",
@@ -4176,6 +4182,7 @@
         "courtwssd_merged",
         "courtwssd_merging",
         "courtwssd_notice",
+        "courtwssd_phone_label",
         "courtwssd_preview",
         "courtwssd_preview_loading",
         "courtwssd_thumb_failed",
@@ -4185,7 +4192,8 @@
         "white"
       ],
       "prefixes": [
-        "courtwssd_"
+        "courtwssd_",
+        "courtwssd_error_"
       ]
     },
     "tools/csvdiff": {
