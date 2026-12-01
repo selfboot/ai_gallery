@@ -1,4 +1,5 @@
 const dictionaries = {
+  "zh-TW": () => import("./dictionaries/zh-TW.json").then((module) => module.default),
   en: () => import('./dictionaries/en.json').then((module) => module.default),
   zh: () => import('./dictionaries/zh.json').then((module) => module.default),
 };

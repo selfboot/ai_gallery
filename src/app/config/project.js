@@ -692,6 +692,19 @@ const Projects = {
       tags: ["excel", "data"],
     },
     {
+      id: "datecalculator",
+      title: "datecalculator_title",
+      description: "datecalculator_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_datecalculator_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_datecalculator_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_datecalculator_zh.svg",
+        "zh-TW": "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_datecalculator_zh-TW.svg",
+      },
+      link: "/tools/datecalculator/",
+      tags: ["excel", "data"],
+    },
+    {
       id: "excelclean",
       title: "excelclean_title",
       description: "excelclean_description",

@@ -16,6 +16,10 @@ export const TOOL_METADATA_DATES = {
     publishedDate: "2024-07-08T02:00:00.000Z",
     updatedDate: "2024-07-08T09:00:00.000Z",
   },
+  datecalculator: {
+    publishedDate: "2026-12-01T00:00:00.000Z",
+    updatedDate: "2026-12-01T00:00:00.000Z",
+  },
   excelclean: {
     publishedDate: "2026-04-18T10:00:00.000Z",
     updatedDate: "2026-04-18T10:00:00.000Z",
@@ -257,17 +261,19 @@ export function getToolDates(toolId) {
 }
 
 export function getLocale(lang) {
-  return lang === "zh" ? "zh_CN" : "en_US";
+  return { zh: "zh_CN", "zh-TW": "zh_TW", en: "en_US" }[lang];
 }
 
-export function getAlternateLocales(lang) {
-  return lang === "zh" ? ["en_US"] : ["zh_CN"];
+export function getAlternateLocales(lang, toolId) {
+  const locales = Object.keys(getLanguageAlternates(toolId)).filter(key => key !== "x-default");
+  return locales.map(key => key === "en" ? "en_US" : key.replace("-", "_")).filter(key => key !== getLocale(lang));
 }
 
 export function getLanguageAlternates(toolId) {
   return {
     en: getCanonicalUrl(toolId, "en"),
     "zh-CN": getCanonicalUrl(toolId, "zh"),
+    ...(toolId === "datecalculator" && { "zh-TW": getCanonicalUrl(toolId, "zh-TW") }),
     "x-default": getCanonicalUrl(toolId, "en"),
   };
 }
@@ -288,7 +294,7 @@ export function getToolText(toolId, lang, dict) {
 
 export function createToolStructuredData({ toolId, lang, title, description, image }) {
   const canonicalUrl = getCanonicalUrl(toolId, lang);
-  const routeLabel = lang === "zh" ? "工具" : "Tools";
+  const routeLabel = lang === "en" ? "Tools" : "工具";
 
   return {
     "@context": "https://schema.org",
@@ -299,7 +305,7 @@ export function createToolStructuredData({ toolId, lang, title, description, ima
         description,
         url: canonicalUrl,
         image,
-        inLanguage: lang === "zh" ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang,
         applicationCategory: "WebApplication",
         operatingSystem: "Any",
         isAccessibleForFree: true,
@@ -316,7 +322,7 @@ export function createToolStructuredData({ toolId, lang, title, description, ima
             "@type": "ListItem",
             position: 1,
             name: routeLabel,
-            item: `${SITE_URL}/${lang}/tools`,
+            item: `${SITE_URL}/${lang === "zh-TW" ? "zh" : lang}/tools`,
           },
           {
             "@type": "ListItem",

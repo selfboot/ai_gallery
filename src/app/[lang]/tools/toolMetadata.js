@@ -26,7 +26,7 @@ export async function createToolMetadata(toolId, lang) {
       image: getLocalizedToolImage(toolId, lang),
       imageAlt: text.cardTitle,
       locale: getLocale(lang),
-      alternateLocales: getAlternateLocales(lang),
+      alternateLocales: getAlternateLocales(lang, toolId),
       publishedDate: dates.publishedDate,
       updatedDate: dates.updatedDate,
     }),

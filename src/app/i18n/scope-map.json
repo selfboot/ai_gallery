@@ -1833,6 +1833,7 @@
         "custom",
         "custom_template",
         "dataPreview",
+        "datecalculator",
         "deductionAmountPlaceholder",
         "delete",
         "detailedPlan",
@@ -2893,6 +2894,7 @@
         "loanAmount",
         "loanCalculationResult",
         "loanrate",
+        "manual",
         "mergepdf",
         "mergepdf_clear_all",
         "mergepdf_confirm",
@@ -4275,6 +4277,18 @@
       ],
       "prefixes": [
         "csvdiff_"
+      ]
+    },
+    "tools/datecalculator": {
+      "keys": [
+        "columns",
+        "datecalculator",
+        "datecalculator_description",
+        "datecalculator_title",
+        "manual"
+      ],
+      "prefixes": [
+        "datecalculator_"
       ]
     },
     "tools/difftext": {

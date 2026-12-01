@@ -18,13 +18,17 @@ const TOOL_SEO_ALIASES = {
 function buildLanguageAlternateLinks(url) {
   try {
     const { pathname } = new URL(url);
-    const match = pathname.match(/^\/(en|zh)(\/.*)?$/);
+    const match = pathname.match(/^\/(en|zh|zh-TW)(\/.*)?$/);
     if (!match) return "";
 
     const route = match[2] || "";
+    const taiwan = route === "/tools/datecalculator"
+      ? `
+  <xhtml:link rel="alternate" hreflang="zh-TW" href="${DOMAIN}/zh-TW${route}" />`
+      : "";
     return `
   <xhtml:link rel="alternate" hreflang="en" href="${DOMAIN}/en${route}" />
-  <xhtml:link rel="alternate" hreflang="zh-CN" href="${DOMAIN}/zh${route}" />
+  <xhtml:link rel="alternate" hreflang="zh-CN" href="${DOMAIN}/zh${route}" />${taiwan}
   <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/en${route}" />`;
   } catch {
     return "";
@@ -171,6 +175,9 @@ async function generateSitemapAndRss() {
             };
 
             addToSitemapAndRss(sitemapItems, rssItems, metadata);
+            if (lang === "zh" && toolId === "datecalculator") {
+              sitemapItems.push(makeSitemapUrl({ url: `${DOMAIN}/zh-TW${route}`, lastmod: dates.updatedDate }));
+            }
           } else if (titleMatch && descriptionMatch) {
             const titleKey = titleMatch[1]
               .trim()

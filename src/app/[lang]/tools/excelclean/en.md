@@ -14,3 +14,5 @@ This online Excel field cleaning tool helps fix messy spreadsheet data. It can t
 - Convert text to uppercase, lowercase, or title case.
 - Detect Excel date serials and common text date formats, then normalize them to one output format.
 - Validate phone numbers, ID numbers, and email addresses with a separate validation report sheet.
+
+[Calculate date ranges and split days by month](/en/tools/datecalculator)

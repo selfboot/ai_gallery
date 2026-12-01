@@ -537,6 +537,8 @@
   "fileUpload_modal_close": "确定",
   "gendocx_title": "在线免费批量生成 Word 文档",
   "gendocx_description": "本在线工具支持根据 excel 中的内容批量生成 Word 文档，支持下载生成的文档。还有丰富的模板，可用于一键生成奖状、证书、成绩单等。所有数据和处理过程都在浏览器本地，不会上传服务器，保证个人隐私。",
+  "datecalculator_title": "日期区间天数计算器",
+  "datecalculator_description": "计算起止日期间的日历天数，按月拆分天数。支持从 Excel 粘贴两列日期，批量计算并复制结果。",
   "wordimages_title": "批量提取多个 Word 文档中的图片",
   "wordimages_description": "一次选择多份 DOCX，预览内嵌图片，按文档名分文件夹打包下载，保留图片格式和画质。",
   "wordimages_intro": "选择 Word 文档即可预览内嵌图片。文件仅在当前浏览器中处理。",
@@ -3508,6 +3510,11 @@
       "title": "在线免费七巧板拼图游戏",
       "description": "在线免费七巧板拼图游戏，通过拖动七巧板，拼出各种形状。目前已经支持多种目标形状，包含建筑，动物，交通工具等，可以选择目标形状，也可以自由创作，锻炼你的空间想象能力。",
       "keywords": "七巧板拼图游戏, 在线七巧板拼图, 免费七巧板拼图"
+    },
+    "datecalculator": {
+      "title": "日期天数计算器｜含首尾日、跨月天数分摊",
+      "description": "计算起止日期间的日历天数，按月拆分天数。支持从 Excel 粘贴两列日期，批量计算并复制结果。",
+      "keywords": "日期天数计算器,日期间隔,起止日期天数,跨月天数分摊,Excel 日期区间"
     },
     "wordimages": {
       "title": "批量提取多个 Word 文档中的图片",
