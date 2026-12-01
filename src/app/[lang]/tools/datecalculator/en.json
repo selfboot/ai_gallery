@@ -23,8 +23,6 @@
   "copied": "Copied",
   "manual": "Select the text below and copy it.",
   "fix": "Correct the marked rows before copying.",
-  "guide": "How many days fall in each month?",
-  "guideText": "June 19 through July 5, 2024 includes 12 days in June and 5 in July. With both dates included, the total is 17 days. The calculation includes weekends, leap days and calendar year boundaries.",
   "tools": "Tool directory",
   "headers": [
     "Source row",

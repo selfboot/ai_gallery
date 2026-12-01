@@ -7,5 +7,14 @@
       "description": "計算兩個日期相差幾天，依月份分攤天數。可從 Excel 貼上兩欄日期，批次計算並複製結果。",
       "keywords": "日期計算,天數計算,日期計算機,含起訖日,跨月天數分攤,Excel 日期區間"
     }
-  }
+  },
+  "games": "遊戲",
+  "algorithms": "演算法",
+  "tools": "工具",
+  "blog": "部落格",
+  "mini_program_cta_label": "更多益智遊戲",
+  "mini_program_cta_mobile_label": "更多益智遊戲",
+  "mini_program_modal_title": "40 款經典益智遊戲",
+  "mini_program_modal_description": "開啟微信掃描 QR Code，即可體驗小程式。",
+  "mini_program_modal_close": "關閉"
 }

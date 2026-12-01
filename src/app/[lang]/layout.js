@@ -2,15 +2,12 @@ import React from "react";
 import "@/app/globals.css";
 import Navigation from "@/app/components/Navigation";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { getDictionary } from "@/app/i18n/server";
 import { I18nProvider } from "@/app/i18n/client";
 import { getCommonDictionary } from "@/app/i18n/scoped";
 import { SUPPORTED_LANGUAGES, isSupportedLanguage } from "@/app/i18n/locales";
 import { notFound } from "next/navigation";
 import Script from 'next/script';
 import MobileFooterAd from "@/app/components/MobileFooterAd";
-
-const CATEGORIES = ["games", "algorithms", "tools", "blog"];
 
 export function generateStaticParams() {
   return SUPPORTED_LANGUAGES.map(lang => ({ lang }));
@@ -20,8 +17,7 @@ export default async function Layout(props) {
   const params = await props.params;
 
   const {
-    lang,
-    slug = []
+    lang
   } = params;
 
   const {
@@ -32,9 +28,7 @@ export default async function Layout(props) {
     notFound();
   }
 
-  const dict = await getDictionary(lang);
   const commonDict = await getCommonDictionary(lang);
-  const pathname = `/${lang}/${slug.join('/')}`;
 
   const rssFileName = lang === 'zh' ? 'rss.xml' : `rss-${lang}.xml`;
 
@@ -72,13 +66,7 @@ export default async function Layout(props) {
       </head>
       <body suppressHydrationWarning>
         <div className="flex flex-col min-h-screen">
-          <nav className="min-h-[216px] bg-white shadow-md sm:min-h-[64px]">
-            <div className="container mx-auto px-2 sm:px-4 py-3">
-              <div className="flex flex-col sm:flex-row justify-between items-center">
-                <Navigation categories={CATEGORIES} lang={lang} pathname={pathname} />
-              </div>
-            </div>
-          </nav>
+          <Navigation lang={lang} />
           <I18nProvider initialDictionary={commonDict}>
             <main className="flex-grow container mx-auto mt-6 px-2 sm:px-4"> {children} </main>
             <MobileFooterAd />

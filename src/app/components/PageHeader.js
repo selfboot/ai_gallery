@@ -10,7 +10,7 @@ import JsonLd from "./JsonLd";
 
 const SITE_URL = "https://gallery.selfboot.cn";
 
-async function PageHeader({ lang, pathname, title }) {
+async function PageHeader({ lang, pathname, title, backHref, backLabel }) {
   const dict = await getDictionary(lang);
 
   const getTitle = () => {
@@ -24,7 +24,7 @@ async function PageHeader({ lang, pathname, title }) {
 
   const getCodeLink = () => {
     const pathSegments = pathname.split("/").filter(Boolean);
-    const languages = ['zh', 'en'];
+    const languages = ['zh', 'zh-TW', 'en'];
     const filePathSegments = pathSegments.filter(segment => !languages.includes(segment));
     const filePath = filePathSegments.join("/");
     const baseUrl = "https://github.com/selfboot/ai_gallery/tree/main/src/app/%5Blang%5D";
@@ -39,7 +39,7 @@ async function PageHeader({ lang, pathname, title }) {
 
   const pageTitle = getTitle();
   const codeLink = getCodeLink();
-  const backLink = getBackLink();
+  const backLink = backHref || getBackLink();
   const getBreadcrumbData = () => {
     const pathSegments = pathname.split("/").filter(Boolean);
     const [currentLang, category] = pathSegments;
@@ -79,6 +79,7 @@ async function PageHeader({ lang, pathname, title }) {
           {codeLink && (
             <Link
               href={codeLink}
+              aria-label={lang === "en" ? "View source code" : lang === "zh-TW" ? "查看原始碼" : "查看源代码"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-500 hover:text-blue-700 cursor-pointer flex items-center"
@@ -88,6 +89,7 @@ async function PageHeader({ lang, pathname, title }) {
           )}
           <Link
             href={backLink}
+            aria-label={backLabel || (lang === "en" ? "Back" : "返回")}
             className="text-blue-500 hover:text-blue-700 cursor-pointer flex items-center"
           >
             <FontAwesomeIcon icon={faArrowLeft} />

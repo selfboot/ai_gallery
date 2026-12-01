@@ -18,7 +18,7 @@ export default function ClientLanguageSelect({ currentLang, languageOptions }) {
     // Construct the new path safely by encoding each segment
     const newPath = `/${currentPathSegments.map(segment => encodeURIComponent(String(segment))).join("/")}`;
 
-    setCookie("NEXT_LOCALE", newLang, { maxAge: 365 * 24 * 60 * 60 }); // 1 year expiry
+    setCookie("NEXT_LOCALE", newLang === "zh-TW" ? "zh" : newLang, { maxAge: 365 * 24 * 60 * 60 }); // 1 year expiry
     // Navigate to the new path
     window.location.href = newPath;
   };
