@@ -3,6 +3,8 @@
 // npx @playwright/cli run-code --filename=scripts/huffman-browser-check.js
 // The same checks run on the /zh/ page.
 async page => {
+  const response = await page.reload({ waitUntil: "load" });
+  if (!response?.ok()) throw new Error("The Huffman page did not load: " + response?.status());
   const zh = new URL(page.url()).pathname.startsWith("/zh/");
   const label = (en, cn) => zh ? cn : en;
   const lab = page.locator('section[aria-labelledby="huffman-lab"]');
@@ -115,5 +117,38 @@ async page => {
   check(await output.inputValue() === text, "Multiline output changed");
   check(await output.evaluate(el => el.scrollHeight > el.clientHeight && el.scrollHeight - el.clientHeight - el.scrollTop < 2), "Latest line is offscreen");
   check(Math.abs(await toolbarOffset() - before) <= 24, "Decoded lines displaced the toolbar");
-  return "Passed guide assets, tree geometry, animated edges, decoder resume, mobile framing and multiline output checks";
+
+  await build("BANANA");
+  const encode = button(label("Encode text", "逐字编码"));
+  await encode.click();
+  const written = lab.getByRole("region", { name: label("Written bits", "已写入比特"), exact: true });
+  await next.click();
+  check(await written.textContent() === "10", "The first B must write 10");
+  await next.click();
+  check(await written.textContent() === "100", "The next A must append 0");
+  await lab.getByRole("slider").press("End");
+  check(await written.textContent() === "100110110", "Scrubbing to the end lost bits");
+  const stats = lab.getByRole("region", { name: label("Whole-text compression", "全文压缩对比") });
+  check((await stats.textContent()).includes("1.33:1"), "Incorrect fixed-width ratio");
+  await button(label("UTF-8 text", "UTF-8 原文")).click();
+  check((await stats.textContent()).includes("81.25%"), "Incorrect UTF-8 saving");
+
+  const preset = lab.getByRole("combobox", { name: label("Example", "示例"), exact: true });
+  for (const id of ["train", "garden", "radio", "ferry", "teahouse", "lanterns"]) {
+    await preset.selectOption(id);
+    const source = await lab.getByRole("textbox", { name: label("Source text", "输入文本") }).inputValue();
+    check(Array.from(source).length > 64, "Missing long example: " + id);
+    await encode.click();
+    await finish.click();
+    const bits = await written.textContent();
+    check(await written.evaluate(el => el.scrollWidth > el.clientWidth && el.scrollWidth - el.clientWidth - el.scrollLeft < 2),
+      "The end of the bit stream is offscreen: " + id);
+    const utf8 = await page.evaluate(value => new TextEncoder().encode(value).length * 8, source);
+    check((await stats.textContent()).includes(String(utf8)), "Incorrect UTF-8 size: " + id);
+    check((await stats.textContent()).includes(String(bits.length)), "Incorrect Huffman size: " + id);
+    await decode.click();
+    await finish.click();
+    check(await output.inputValue() === source, "Long example did not round-trip: " + id);
+  }
+  return "Passed tree geometry, playback, long bilingual examples, encoding, compression and mobile checks";
 }

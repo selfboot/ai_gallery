@@ -56,3 +56,36 @@ test("both operands stay in view across screen widths and the full tree remains 
   expect(first.focusLeft).toBeLessThan(first.points[model.frames[0].left].x);
   expect(first.focusRight).toBeGreaterThan(first.points[model.frames[0].right].x);
 });
+
+test("a wide code path fits the viewport and retains every real left and right turn", () => {
+  const model = buildHuffman("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789");
+  const leaf = model.leaves.find(node => node.column === 0);
+  const frame = model.frames.at(-1);
+  const layout = layoutTree(model, frame, 288, leaf.path, false, true);
+  expect(layout.widePath).toBe(true);
+  expect(layout.width).toBe(288);
+  expect(layout.points.filter(Boolean)).toHaveLength(leaf.path.length);
+  leaf.path.forEach((id, i) => {
+    const point = layout.points[id];
+    expect(point.x).toBeGreaterThanOrEqual(28);
+    expect(point.x + 28).toBeLessThanOrEqual(layout.width);
+    if (i > 0) {
+      const prev = layout.points[leaf.path[i - 1]];
+      expect(point.y).toBeGreaterThan(prev.y);
+      expect(point.x < prev.x).toBe(leaf.code[i - 1] === "0");
+    }
+  });
+  expect(layoutTree(model, frame, 288, leaf.path, true, true).points.filter(Boolean)).toHaveLength(model.nodes.length);
+});
+
+test("following a long passage keeps the root and playback area fixed at every decoding step", () => {
+  const model = buildHuffman("The last train leaves the station at nine.");
+  const frame = model.frames.at(-1);
+  const start = layoutTree(model, frame, 302, [model.root], false, true);
+  for (const { node } of model.decoded.steps) {
+    const layout = layoutTree(model, frame, 302, model.nodes[node].path, false, true);
+    expect(layout.widePath).toBe(true);
+    expect(layout.height).toBe(start.height);
+    expect(layout.points[model.root]).toEqual(start.points[model.root]);
+  }
+});

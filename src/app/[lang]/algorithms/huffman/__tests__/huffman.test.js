@@ -1,4 +1,4 @@
-import { buildHuffman, EXAMPLES, MAX_LENGTH, MAX_SYMBOLS } from "../huffman";
+import { buildHuffman, compressionStats, EXAMPLES, EXAMPLE_GROUPS, MAX_LENGTH, MAX_SYMBOLS } from "../huffman";
 
 test("BANANA merges the two lowest weights, then places the older leaf before the equally weighted subtree", () => {
   const model = buildHuffman("BANANA");
@@ -43,6 +43,46 @@ test("input limits count code points, preserve whitespace and reject oversized a
   expect(buildHuffman("").error).toBe("empty");
   expect(buildHuffman("🐾".repeat(MAX_LENGTH + 1)).error).toBe("long");
   expect(buildHuffman(" ".repeat(MAX_LENGTH)).bits).toHaveLength(MAX_LENGTH);
-  expect(buildHuffman("abcdefghijklmnop").leaves).toHaveLength(MAX_SYMBOLS);
-  expect(buildHuffman("abcdefghijklmnopq").error).toBe("many");
+  const alphabet = Array.from({ length: MAX_SYMBOLS }, (_, i) => String.fromCodePoint(0x4e00 + i)).join("");
+  expect(buildHuffman(alphabet).leaves).toHaveLength(MAX_SYMBOLS);
+  expect(buildHuffman(alphabet + "🐾").error).toBe("many");
+});
+
+test("the encoding cursor appends complete codewords and agrees with the decoder at each boundary", () => {
+  for (const text of ["BANANA", "🍌🍌🍌", "猫 🐾\ne\u0301", ...Object.values(EXAMPLES)]) {
+    const model = buildHuffman(text);
+    expect(model.encodingSteps[0]).toEqual({ node: model.root, written: 0 });
+    let prefix = "";
+    Array.from(text).forEach((symbol, i) => {
+      const { node, written } = model.encodingSteps[i + 1];
+      expect(model.nodes[node].symbol).toBe(symbol);
+      prefix += model.nodes[node].code;
+      expect(model.bits.slice(0, written)).toBe(prefix);
+      expect(model.decoded.steps[written]).toEqual({ node, count: i + 1 });
+    });
+    expect(prefix).toBe(model.bits);
+    expect(model.utf8Bytes).toBe(Buffer.byteLength(text, "utf8"));
+  }
+});
+
+test("ratios compare the complete payload with the selected baseline, including multibyte UTF-8", () => {
+  const banana = buildHuffman("BANANA");
+  expect(compressionStats(banana, "fixed")).toEqual({ original: 12, encoded: 9, ratio: 12 / 9, savedPercent: 25, average: 1.5 });
+  expect(compressionStats(banana, "utf8")).toEqual({ original: 48, encoded: 9, ratio: 48 / 9, savedPercent: 81.25, average: 1.5 });
+  expect(compressionStats(buildHuffman("猫🐾猫"), "utf8").original).toBe(80);
+  for (const source of ["ABCD", "🐾".repeat(MAX_LENGTH)]) {
+    expect(compressionStats(buildHuffman(source), "fixed")).toMatchObject({ ratio: 1, savedPercent: 0 });
+  }
+});
+
+test("every English and Chinese passage is selectable, long enough to scrub, and within the diagram limits", () => {
+  expect(Object.values(EXAMPLE_GROUPS).flat().sort()).toEqual(Object.keys(EXAMPLES).sort());
+  for (const group of [EXAMPLE_GROUPS.chinese, EXAMPLE_GROUPS.english]) {
+    expect(group.length).toBeGreaterThanOrEqual(3);
+    for (const id of group) {
+      const text = EXAMPLES[id];
+      expect(Array.from(text).length).toBeGreaterThan(64);
+      expect(buildHuffman(text).decoded.output.join("")).toBe(text);
+    }
+  }
 });

@@ -417,7 +417,7 @@
   "bplustree_title": "B+ Tree Visualizer",
   "bplustree_description": "Insert a key to split a leaf, watch a separator enter the parent, then follow the leaf links through a range scan.",
   "huffman_title": "Huffman Coding Visualizer",
-  "huffman_description": "Build a Huffman tree from your text. Watch the two lowest frequencies merge, trace a symbol’s binary code and decode the bit stream back into the original text.",
+  "huffman_description": "Watch each symbol turn into bits, decode the stream and compare the Huffman payload with fixed-width or UTF-8 text. Try BANANA, a longer English or Chinese passage, or your own text.",
   "avltree_title": "AVL Tree Visualization: Dynamic Balancing and Rotations",
   "avltree_description": "Interactive AVL tree visualizer focused on dynamic balancing after insert/delete, with step-by-step LL/LR/RR/RL rotations, balance factor updates, and subtree reconnection.",
   "nodeCount": "Node Count (1-50)",
@@ -3443,9 +3443,9 @@
       "keywords": "B+ tree visualizer,B plus tree insertion animation,B+ tree node split,range scan,linked leaves,database index"
     },
     "huffman": {
-      "title": "Huffman Coding Visualizer | Build a Huffman Tree and Decode Text",
-      "description": "Step through Huffman tree construction with BANANA or your own text. Trace prefix codes, compare encoded bit lengths and decode each bit in the tree.",
-      "keywords": "Huffman coding visualizer,Huffman tree generator,Huffman coding example,prefix code,Huffman decoding,variable-length encoding"
+      "title": "Huffman Coding Visualizer | Encode Text and Compare Compression Ratios",
+      "description": "Build a Huffman tree, encode each symbol and decode each bit. Compare compression ratio, space saved and average code length against fixed-width coding or UTF-8.",
+      "keywords": "Huffman coding visualizer,Huffman tree generator,Huffman encoding example,Huffman compression ratio,average code length,Huffman decoding"
     },
     "avltree": {
       "title": "AVL Tree Visualization: Dynamic Balancing and 4 Rotation Cases",

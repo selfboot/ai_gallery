@@ -3,9 +3,20 @@ export const EXAMPLES = {
   mississippi: "MISSISSIPPI",
   equal: "ABCD",
   unicode: "猫🐾猫鱼猫🐾",
+  train: "The last train leaves the station at nine. One light stays on above the platform. The guard folds his paper, checks the clock and waves as the last carriage rolls out into the rain.",
+  garden: "Every morning we water the garden. The beans climb the fence, the bees visit the beans, and the little green leaves turn toward the sun. By evening the water in the barrel is warm.",
+  radio: "This is river radio. Rain at the bridge, rain at the mill. This is river radio. Wind at the bridge, wind at the mill. At noon the rain stops and the river runs clear.",
+  ferry: "清早，河上的雾还没有散。渡船靠在岸边，船头挂着一盏灯。第一班船载着卖菜的人过河，第二班船载着上学的孩子过河。等到河上的雾散了，船又回到岸边，那盏灯已经熄了。",
+  teahouse: "雨落在茶馆的屋檐上，一滴接着一滴。屋里的人听雨，窗边的人倒茶。茶凉了再添热水，雨停了又落下来。到了傍晚，窗边只剩一壶茶，屋檐上还挂着最后一滴雨。",
+  lanterns: "山下有一条小路，路边有一排灯。天亮时，人们沿着小路上山；天黑时，人们沿着小路回家。第一盏灯照着桥，第二盏灯照着树，最后一盏灯照着等在门口的人。",
 };
-export const MAX_LENGTH = 256;
-export const MAX_SYMBOLS = 16;
+export const EXAMPLE_GROUPS = {
+  short: ["banana", "mississippi", "equal", "unicode"],
+  english: ["train", "garden", "radio"],
+  chinese: ["ferry", "teahouse", "lanterns"],
+};
+export const MAX_LENGTH = 512;
+export const MAX_SYMBOLS = 64;
 
 export function symbolLabel(symbol) {
   const whitespace = { " ": "␠", "\n": "↵", "\t": "⇥", "\r": "␍" };
@@ -72,12 +83,31 @@ export function buildHuffman(text) {
     }
   }
   mapTree(root, "", []);
-  const bySymbol = new Map(leaves.map(node => [node.symbol, node.code]));
-  const words = symbols.map(symbol => bySymbol.get(symbol));
+  const bySymbol = new Map(leaves.map(node => [node.symbol, node]));
+  const encodingSteps = [{ node: root, written: 0 }];
+  let written = 0;
+  const words = symbols.map(symbol => {
+    const leaf = bySymbol.get(symbol);
+    written += leaf.code.length;
+    encodingSteps.push({ node: leaf.id, written });
+    return leaf.code;
+  });
   const bits = words.join("");
   const fixedWidth = Math.max(1, Math.ceil(Math.log2(leaves.length)));
   return {
-    text, nodes, leaves, root, frames, words, bits, fixedWidth,
+    text, nodes, leaves, root, frames, words, bits, fixedWidth, encodingSteps,
+    utf8Bytes: new Blob([text]).size,
     decoded: traceDecoding(nodes, root, bits),
+  };
+}
+
+export function compressionStats(model, baseline) {
+  const original = baseline === "utf8" ? model.utf8Bytes * 8 : model.words.length * model.fixedWidth;
+  const encoded = model.bits.length;
+  return {
+    original, encoded,
+    ratio: original / encoded,
+    savedPercent: (original - encoded) * 100 / original,
+    average: encoded / model.words.length,
   };
 }

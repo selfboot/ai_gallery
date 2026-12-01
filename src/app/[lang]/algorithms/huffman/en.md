@@ -1,6 +1,6 @@
 ## Build a Huffman tree with BANANA
 
-Select **BANANA** and read the frequency table. The six letters include three A’s, two N’s and one B. Each leaf shows a symbol and its count. The number of branches from the root to that leaf determines how many bits each occurrence costs.
+The page opens on **Encode text**, paused just after the first B in **BANANA**. Its highlighted branches have written `10` to the stream. Choose **Tree construction** to see where that code comes from. The six letters include three A’s, two N’s and one B. Each leaf shows the symbol and its frequency.
 
 ### Why merge B and N first?
 
@@ -9,11 +9,11 @@ Select **BANANA** and read the frequency table. The six letters include three A�
 
 Moving two subtrees under a parent adds one bit to every occurrence below them. In an optimal binary prefix tree, two least-frequent symbols can occupy a deepest pair of sibling leaves. Replacing that pair with a symbol of their combined weight leaves a smaller problem of the same kind. This is the greedy choice that Huffman’s algorithm repeats.
 
-[![B and N merge into a subtree of weight 3. It joins A at the root, and tracing right then left gives B the codeword 10.](/images/algorithms/huffman/en/banana.webp)](/images/algorithms/huffman/en/banana.animated.webp)
+[![B and N merge, then join A at the root. The encoder writes 10 for B, appends 0 for A, and finishes BANANA in 9 bits.](/images/algorithms/huffman/en/banana.webp)](/images/algorithms/huffman/en/banana.animated.webp)
 
 ### Read the codewords and check the nine-bit total
 
-Select B’s codeword in the table. Its path goes right for **1**, then left for **0**, giving `10`. A takes just one left branch, `0`. N takes two right branches, `11`.
+In **Encode text**, use the slider or **Next step** to stop on the first B. Its path goes right for **1**, then left for **0**, giving `10`. Advance once. The next letter, A, takes a single left branch, so its `0` is appended to the stream. **Written bits** now reads `100`. Go back one step to remove just that last bit.
 
 | Symbol | Count | Codeword | Payload bits |
 | --- | --- | --- | --- |
@@ -21,7 +21,20 @@ Select B’s codeword in the table. Its path goes right for **1**, then left for
 | A | 3 | `0` | 3 × 1 = 3 |
 | N | 2 | `11` | 2 × 2 = 4 |
 
-In the original order the codewords are `10 0 11 0 11 0`, giving **9 bits**. The spaces separate the words on screen. The bit stream itself is `100110110`. A fixed-width binary code for this three-symbol alphabet needs at least two bits per letter, or **12 bits** in total. Both figures measure the payload. A stored file can also include a codebook, headers and byte padding.
+In the original order the codewords are `10 0 11 0 11 0`, giving **9 bits**. Open **Full encoded stream** to see the codeword boundaries. The bit stream itself is `100110110`.
+
+### How is the compression ratio calculated?
+
+**Whole-text compression** compares the complete payload with a baseline you select. Divide the baseline size by the Huffman size to get the compression ratio. Divide the bits saved by the baseline size to get the percentage saved.
+
+| Baseline for BANANA | Baseline size | Huffman size | Ratio | Space saved |
+| --- | --- | --- | --- | --- |
+| Fixed width for three symbols | 6 symbols × 2 bits = 12 bits | 9 bits | 1.33:1 | 25% |
+| UTF-8 text | 6 bytes × 8 bits = 48 bits | 9 bits | 5.33:1 | 81.25% |
+
+The average code length is 9 ÷ 6 = **1.5 bits per symbol**. A self-contained compressed file also needs a codebook, headers and byte padding. On a short message these can cost more than the payload saves.
+
+For a longer example, select **The last train**. Its 181 symbols come from an alphabet of 27, so fixed width costs 905 bits. The Huffman payload takes 751 bits, saving **17.02%**. Switch to **UTF-8 text** and the baseline becomes 1,448 bits. Try **The morning ferry** to see how multibyte Chinese text changes the UTF-8 comparison.
 
 ### Decode without separators
 
@@ -32,7 +45,7 @@ A codeword ends at a leaf, so no complete codeword is the prefix of another. Thi
 ### Try other inputs
 
 - **Tied frequencies.** Select **Equal counts · ABCD**. Each of the four symbols uses two bits. A tie goes to the node created earlier, and the first node taken becomes the left child. A different tie rule can produce different codewords with the same total length.
-- **A wide tree.** Enter `ABCDEFGHIJKLMNOP` on a phone. If the two nodes are too far apart to fit, **Current merge** shows them together with their parent. Choose **Show full tree** to explore the rest without advancing the step.
+- **A wide tree.** Enter `ABCDEFGHIJKLMNOP` on a phone. If the two nodes are too far apart to fit, **Current merge** shows them together with their parent. When a long passage produces a tree several screens wide, the encoding and decoding views follow the current path and keep the root in place. Choose **Show full tree** to explore the other branches at the same step.
 - **A single symbol.** Enter `AAA` and click **Build tree**. The root is itself a leaf. This visualizer assigns it `0`, so decoding `000` recovers all three occurrences.
 - **Space and Unicode.** Select **Chinese and emoji**, or enter a sentence with spaces. The visualizer counts Unicode code points, including whitespace. An emoji composed of several code points can contribute several symbols.
 

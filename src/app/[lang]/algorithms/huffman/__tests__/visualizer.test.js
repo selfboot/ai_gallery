@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import Visualizer from "../content";
+import { buildHuffman, EXAMPLES } from "../huffman";
 import labels from "../en.json";
 
 const button = name => screen.getByRole("button", { name, exact: true });
@@ -19,7 +20,7 @@ afterEach(() => {
 test("inspecting a codeword pauses a running decoder and resumes at the same bit", () => {
   render(<Visualizer labels={labels} />);
   click(labels.finish);
-  click(labels.decode);
+  click(labels.phases.decode);
   click(labels.play);
   for (let i = 0; i < 3; i++) act(() => jest.advanceTimersByTime(500));
   expect(output()).toHaveValue("BA");
@@ -43,7 +44,7 @@ test("a single-symbol trace can be dismissed or stepped back without losing deco
   render(<Visualizer labels={labels} />);
   fireEvent.change(screen.getByLabelText(labels.source), { target: { value: "猫猫猫" } });
   click(labels.build);
-  click(labels.decode);
+  click(labels.phases.decode);
   click(labels.finish);
   click("Trace 猫, code 0");
   expect(screen.getByRole("status")).toHaveTextContent(labels.single.split("{")[0]);
@@ -95,7 +96,7 @@ test("long multiline output keeps a fixed row count, scrolls to the latest symbo
   fireEvent.change(screen.getByLabelText(labels.source), { target: { value: text } });
   click(labels.build);
   click(labels.finish);
-  click(labels.decode);
+  click(labels.phases.decode);
   const field = output();
   const rows = field.rows;
   expect(rows).toBeLessThanOrEqual(3);
@@ -110,4 +111,64 @@ test("long multiline output keeps a fixed row count, scrolls to the latest symbo
   click(labels.finish);
   click(labels.replay);
   expect(field).toHaveValue("");
+});
+
+test("encoding appends and rewinds a codeword, highlights its symbol, and scrubs to the complete stream", () => {
+  render(<Visualizer labels={labels} />);
+  const written = screen.getByRole("region", { name: labels.written });
+  const tape = screen.getByRole("list", { name: labels.characters });
+  expect(written.textContent).toBe("10");
+  expect(tape.querySelector('[aria-current="step"]')).toHaveTextContent("B");
+  const branch = id => screen.getByRole("img", { name: labels.diagram }).querySelector(`[data-child-id="${id}"] path[pathLength]`);
+  // B's codeword traces root → internal node 3 → leaf 0. Both edges finish before the next character.
+  expect(branch(3).style.animationDelay).toBe("0ms");
+  expect(branch(0).style.animationDelay).toBe(branch(3).style.animationDuration);
+  expect(parseFloat(branch(0).style.animationDelay) + parseFloat(branch(0).style.animationDuration)).toBeLessThan(500);
+  click(labels.next);
+  expect(written.textContent).toBe("100");
+  expect(tape.querySelector('[aria-current="step"]')).toHaveTextContent("A");
+  click("Trace N, code 11");
+  expect(screen.getByRole("status")).toHaveTextContent("Symbols encoded 2 / 6");
+  click(labels.previous);
+  expect(written.textContent).toBe("10");
+  expect(button("Trace N, code 11")).toHaveAttribute("aria-pressed", "false");
+  fireEvent.change(screen.getByRole("slider", { name: labels.seek }), { target: { value: "6" } });
+  expect(written.textContent).toBe("100110110");
+  click(labels.replay);
+  expect(written).toHaveTextContent("∅");
+  act(() => jest.advanceTimersByTime(500));
+  expect(written.textContent).toBe("10");
+});
+
+test("baseline changes and a long preset update full-text statistics independently of the playback cursor", () => {
+  render(<Visualizer labels={labels} />);
+  const compression = screen.getByRole("region", { name: labels.compression });
+  expect(compression).toHaveTextContent("1.33:1");
+  expect(compression).toHaveTextContent("25%");
+  click(labels.utf8);
+  expect(compression).toHaveTextContent("5.33:1");
+  expect(compression).toHaveTextContent("81.25%");
+  fireEvent.change(screen.getByRole("combobox", { name: labels.example }), { target: { value: "teahouse" } });
+  const model = buildHuffman(EXAMPLES.teahouse);
+  expect(screen.getByLabelText(labels.source)).toHaveValue(model.text);
+  expect(within(compression).getByText(model.utf8Bytes * 8 + " bits")).toBeInTheDocument();
+  click(labels.finish);
+  expect(screen.getByRole("region", { name: labels.written }).textContent).toBe(model.bits);
+  click(labels.phases.decode);
+  click(labels.finish);
+  expect(output()).toHaveValue(model.text);
+});
+
+test("choosing a stage applies a valid draft and preserves the previous model on an invalid draft", () => {
+  render(<Visualizer labels={labels} />);
+  const input = screen.getByLabelText(labels.source);
+  fireEvent.change(input, { target: { value: "" } });
+  click(labels.phases.decode);
+  expect(screen.getByRole("alert")).toHaveTextContent(labels.errors.empty);
+  expect(button(labels.phases.encode)).toHaveAttribute("aria-pressed", "true");
+  fireEvent.change(input, { target: { value: "猫🐾猫" } });
+  click(labels.phases.encode);
+  expect(screen.getByRole("status")).toHaveTextContent("Symbols encoded 0 / 3");
+  click(labels.finish);
+  expect(screen.getByRole("region", { name: labels.written }).textContent).toBe(buildHuffman("猫🐾猫").bits);
 });
