@@ -150,6 +150,17 @@ const Projects = {
       link: "/algorithms/avltree/",
     },
     {
+      id: "bplustree",
+      title: "bplustree_title",
+      description: "bplustree_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_bplustree_en.webp",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_bplustree_en.webp",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_bplustree_zh.webp",
+      },
+      link: "/algorithms/bplustree/",
+    },
+    {
       id: "bloomfilter",
       title: "bloomfilter_title",
       description: "bloomfilter_description",

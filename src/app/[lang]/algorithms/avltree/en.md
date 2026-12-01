@@ -34,3 +34,5 @@ The visualizer shows step-by-step:
 - Use sequential initialization or monotonic inserts to trigger rotations more often;
 - Reduce animation speed for easier frame-by-frame inspection;
 - Use “Replay Last Operation” to rewatch the exact balancing sequence.
+
+Try inserting a key in the [B+ tree visualizer](/en/algorithms/bplustree) to compare page splits with AVL rotations.

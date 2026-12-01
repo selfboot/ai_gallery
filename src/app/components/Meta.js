@@ -6,6 +6,8 @@ export function PageMeta({
   languageAlternates,
   image,
   imageAlt,
+  imageWidth = 1200,
+  imageHeight = 630,
   type = "website",
   locale,
   alternateLocales,
@@ -79,8 +81,8 @@ export function PageMeta({
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          width: imageWidth,
+          height: imageHeight,
           alt: imageAlt || title,
         },
       ],

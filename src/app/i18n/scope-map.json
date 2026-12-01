@@ -89,6 +89,7 @@
         "bitArraySize",
         "bitsPerKey",
         "black",
+        "bplustree",
         "bucket",
         "bucketSize",
         "bucket_capacity",
@@ -491,6 +492,21 @@
       ],
       "prefixes": [
         "bloomfilter_"
+      ]
+    },
+    "algorithms/bplustree": {
+      "keys": [
+        "bplustree",
+        "bplustree_description",
+        "bplustree_title",
+        "found",
+        "insert",
+        "inserted",
+        "submit",
+        "white"
+      ],
+      "prefixes": [
+        "bplustree_"
       ]
     },
     "algorithms/dijkstra": {

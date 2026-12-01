@@ -20,7 +20,7 @@ export async function generateMetadata(props) {
     keywords: dict.seo.algorithms.keywords,
     canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms`,
     publishedDate: "2024-07-12T02:00:00.000Z",
-    updatedDate: "2024-11-03T10:00:00.000Z",
+    updatedDate: "2026-12-01T02:00:00.000Z",
   });
 }
 
@@ -34,6 +34,7 @@ export default async function Algorithms(props) {
   const dict = await getDictionary(lang);
   const algorithms = Projects.algorithms.map((algorithm) => ({
     ...algorithm,
+    image: algorithm.images?.[lang] || algorithm.image,
     title: dict[algorithm.title] || algorithm.title,
     description: dict[algorithm.description] || algorithm.description,
   }));

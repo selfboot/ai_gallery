@@ -414,6 +414,8 @@
   "gameCompleted": "Congratulations! You have completed the Tower of Hanoi!",
   "binarysearchtree_title": "Binary Search Tree Visualization",
   "binarysearchtree_description": "Visualize the binary search tree algorithm. You can set the number of nodes and randomization method, insert, search, and delete nodes to understand how binary search trees work.",
+  "bplustree_title": "B+ Tree Visualizer",
+  "bplustree_description": "Insert a key to split a leaf, watch a separator enter the parent, then follow the leaf links through a range scan.",
   "avltree_title": "AVL Tree Visualization: Dynamic Balancing and Rotations",
   "avltree_description": "Interactive AVL tree visualizer focused on dynamic balancing after insert/delete, with step-by-step LL/LR/RR/RL rotations, balance factor updates, and subtree reconnection.",
   "nodeCount": "Node Count (1-50)",
@@ -3432,6 +3434,11 @@
       "title": "Binary Search Tree Visualization",
       "description": "Explore the binary search tree algorithm with interactive visualizations. You can set the number of nodes and initialization methods, and then visually see the process of inserting, searching, and deleting nodes, which can deepen your understanding of the working principle of the binary search tree.",
       "keywords": "Binary Search Tree, algorithm visualization, binary search tree operation, binary search tree visualization"
+    },
+    "bplustree": {
+      "title": "B+ Tree Visualizer | Insertion, Node Splits and Range Scans",
+      "description": "Explore an order-4 B+ tree online. Step through leaf splits, internal node splits and root growth, look up a key, or follow linked leaves during an inclusive range scan.",
+      "keywords": "B+ tree visualizer,B plus tree insertion animation,B+ tree node split,range scan,linked leaves,database index"
     },
     "avltree": {
       "title": "AVL Tree Visualization: Dynamic Balancing and 4 Rotation Cases",

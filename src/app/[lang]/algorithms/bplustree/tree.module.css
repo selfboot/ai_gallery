@@ -1,0 +1,57 @@
+.canvas {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#d5dfeb .8px, transparent .8px);
+  background-size: 16px 16px;
+}
+
+.node, .cell {
+  transition: transform 200ms ease-out;
+}
+
+.canvas[data-ready="true"] .node, .canvas[data-ready="true"] .cell {
+  transition: none;
+}
+
+.appear {
+  animation: appear 180ms ease-out both;
+}
+
+.trace {
+  stroke-dasharray: 1;
+  animation: trace 260ms ease-out both;
+}
+
+.transfer {
+  animation: transfer var(--transfer-time, 360ms) ease-in-out both;
+}
+
+.arriving {
+  animation: arrive var(--transfer-time, 360ms) linear both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes arrive {
+  0%, 75% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes transfer {
+  0% { transform: translate(var(--src-x), var(--src-y)); opacity: 1; }
+  82% { transform: translate(var(--dst-x), var(--dst-y)); opacity: 1; }
+  100% { transform: translate(var(--dst-x), var(--dst-y)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node, .cell { transition: none; }
+  .appear, .trace, .transfer, .arriving { animation: none; }
+  .transfer { display: none; }
+}
