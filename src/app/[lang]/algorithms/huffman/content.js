@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, GitMerge, Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import TreeDiagram from "./TreeDiagram";
 import { buildHuffman, EXAMPLES, MAX_LENGTH, MAX_SYMBOLS, symbolLabel } from "./huffman";
@@ -19,6 +19,11 @@ function symbolName(symbol, t) {
 function caption(model, frame, cursor, selected, t) {
   const { nodes, bits, decoded } = model;
   const { phase, index } = cursor;
+  if (selected !== null) {
+    const { symbol, code } = nodes[selected];
+    if (frame.kind === "single") return fill(t.single, { symbol: symbolName(symbol, t) });
+    return fill(t.trace, { symbol: symbolName(symbol, t), route: Array.from(code, b => b === "0" ? t.left : t.right).join(" → "), code });
+  }
   if (phase === "decode") {
     const node = nodes[decoded.steps[index].node];
     if (index === bits.length) return fill(t.decodeEnd, { bits: index, count: decoded.output.length });
@@ -30,10 +35,6 @@ function caption(model, frame, cursor, selected, t) {
       : fill(t.decodeBranch, { index, bit, direction: bit === "0" ? t.left : t.right, weight: node.weight });
   }
   if (frame.kind === "single") return fill(t.single, { symbol: symbolName(nodes[model.root].symbol, t) });
-  if (selected !== null) {
-    const { symbol, code } = nodes[selected];
-    return fill(t.trace, { symbol: symbolName(symbol, t), route: Array.from(code, b => b === "0" ? t.left : t.right).join(" → "), code });
-  }
   const left = nodes[frame.left], right = nodes[frame.right];
   const name = node => (node.symbol === undefined ? t.group : symbolName(node.symbol, t)) + " (" + node.weight + ")";
   return frame.kind === "pick"
@@ -59,13 +60,16 @@ export default function HuffmanVisualizer({ labels: t }) {
   const [speed, setSpeed] = useState(1);
   const [selected, setSelected] = useState(null);
   const board = useRef(null);
+  const output = useRef(null);
   const { index, playing, phase } = cursor;
   const decoding = phase === "decode";
   const last = decoding ? model.bits.length : model.frames.length - 1;
   const frame = decoding ? model.frames.at(-1) : model.frames[index];
   const complete = decoding || index === last;
   const decodedStep = decoding ? model.decoded.steps[index] : null;
-  const path = decoding ? model.nodes[decodedStep.node].path : selected === null ? null : model.nodes[selected].path;
+  const tracedNode = selected ?? decodedStep?.node;
+  const path = model.nodes[tracedNode]?.path;
+  const decodedCount = decodedStep?.count;
   const example = Object.keys(EXAMPLES).find(id => EXAMPLES[id] === draft) || "custom";
   const delay = Math.round((decoding ? 500 : 720) / speed);
 
@@ -77,6 +81,11 @@ export default function HuffmanVisualizer({ labels: t }) {
     }, delay);
     return () => window.clearTimeout(timer);
   }, [cursor, delay, index, last, phase, playing]);
+
+  useLayoutEffect(() => {
+    const field = output.current;
+    if (field) field.scrollTop = field.scrollHeight;
+  }, [decodedCount]);
 
   function showTree() {
     const rect = board.current.getBoundingClientRect();
@@ -114,8 +123,8 @@ export default function HuffmanVisualizer({ labels: t }) {
   }
 
   function trace(id) {
-    setSelected(id);
-    setCursor({ phase: "build", index: model.frames.length - 1, playing: false });
+    setSelected(current => current === id ? null : id);
+    setCursor(current => ({ ...current, playing: false }));
     showTree();
   }
 
@@ -171,12 +180,17 @@ export default function HuffmanVisualizer({ labels: t }) {
             </ol>}
           </div>
           <TreeDiagram model={model} frame={frame} path={path} tick={phase + index} labels={t} />
-          <div role="status" aria-atomic="true" className="border-y border-slate-200 bg-blue-50/60 px-3 py-3 sm:px-5">
-            <p className="text-xs font-semibold tabular-nums text-blue-800">{decoding ? t.read : t.step} {decoding ? index : index + 1} / {decoding ? last : last + 1}</p>
-            <p className="mt-1 text-sm font-medium leading-6 text-slate-900">{caption(model, frame, cursor, selected, t)}</p>
-            {decoding && <p className="mt-1.5 text-sm text-teal-800"><strong>{t.decodedText} </strong>
-              <bdi className="whitespace-pre-wrap break-all font-mono">{model.decoded.output.slice(0, decodedStep.count).join("") || "∅"}</bdi>
-            </p>}
+          <div className="border-y border-slate-200 bg-blue-50/60 px-3 py-3 sm:px-5">
+            <div role="status" aria-atomic="true">
+              <p className="text-xs font-semibold tabular-nums text-blue-800">{decoding ? t.read : t.step} {decoding ? index : index + 1} / {decoding ? last : last + 1}</p>
+              <p className="mt-1 text-sm font-medium leading-6 text-slate-900">{caption(model, frame, cursor, selected, t)}</p>
+            </div>
+            {decoding && <label className="mt-1.5 block text-sm font-semibold text-teal-800">
+              {t.decodedText}
+              <textarea ref={output} readOnly rows={2} dir="auto" placeholder="∅"
+                value={model.decoded.output.slice(0, decodedCount).join("")}
+                className="mt-1 block w-full resize-none overflow-y-auto overscroll-y-contain rounded-md border border-teal-200 bg-white px-2 py-1 font-mono font-normal leading-5 focus-visible:outline-teal-700" />
+            </label>}
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
@@ -208,7 +222,7 @@ export default function HuffmanVisualizer({ labels: t }) {
               : <span className="text-slate-400">—</span>}</td>
           </tr>)}</tbody>
         </table>
-        <p className="mt-2 text-xs leading-5 text-slate-600">{complete ? t.tableReady : t.tableWait}</p>
+        <p className="mt-2 text-xs leading-5 text-slate-600">{decoding ? t.tableDecode : complete ? t.tableReady : t.tableWait}</p>
       </aside>
     </div>
     {complete && <div className="border-t border-slate-200 px-3 py-4 sm:px-5">

@@ -25,13 +25,14 @@ In the original order the codewords are `10 0 11 0 11 0`, giving **9 bits**. The
 
 ### Decode without separators
 
-Click **Decode bit by bit**. Use **Pause** or the step arrows to stop at a particular bit. The first `1` reaches an internal node, so the output is empty. The next `0` reaches B and the decoder emits the first letter. **Start the next codeword at the root**. Bit three, another `0`, yields A on its own. After bit nine, **Decoded text** reads `BANANA`.
+Click **Decode bit by bit**. The first `1` reaches an internal node, so the output is empty. The next `0` reaches B and the decoder emits the first letter. **Start the next codeword at the root**. Bit three, another `0`, yields A on its own. Pause here and select B’s codeword to trace its path. **Decoded text** still reads `BA`. Choose **Next step** to read bit four or **Play** to continue to `BANANA`.
 
 A codeword ends at a leaf, so no complete codeword is the prefix of another. This lets the decoder recognize a symbol as soon as it reaches a leaf. The DEFLATE specification illustrates the same prefix-code traversal. [RFC 1951 on Huffman coding](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.2.2)
 
-### Try three edge cases
+### Try other inputs
 
 - **Tied frequencies.** Select **Equal counts · ABCD**. Each of the four symbols uses two bits. A tie goes to the node created earlier, and the first node taken becomes the left child. A different tie rule can produce different codewords with the same total length.
+- **A wide tree.** Enter `ABCDEFGHIJKLMNOP` on a phone. If the two nodes are too far apart to fit, **Current merge** shows them together with their parent. Choose **Show full tree** to explore the rest without advancing the step.
 - **A single symbol.** Enter `AAA` and click **Build tree**. The root is itself a leaf. This visualizer assigns it `0`, so decoding `000` recovers all three occurrences.
 - **Space and Unicode.** Select **Chinese and emoji**, or enter a sentence with spaces. The visualizer counts Unicode code points, including whitespace. An emoji composed of several code points can contribute several symbols.
 

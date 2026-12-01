@@ -6,6 +6,7 @@
   "errors": { "empty": "Enter some text to build a tree.", "long": "Use at most {length} Unicode code points.", "many": "Use at most {symbols} distinct symbols so the tree fits the diagram." },
   "queue": "Priority queue", "queueOrder": "Lowest weight first", "group": "Subtree",
   "diagram": "Huffman tree with left branches labeled 0 and right branches labeled 1", "pan": "Scroll sideways to explore the tree",
+  "mergeView": "Current merge", "fullTree": "Full tree", "showFullTree": "Show full tree", "showMerge": "Show current merge",
   "step": "Step", "read": "Bits read", "stream": "Bit stream", "decodedText": "Decoded text",
   "pick": "Pick {left} and {right}. These are the two smallest weights in the queue.",
   "merge": "{a} + {b} = {sum}. Put the new subtree of weight {sum} back into the queue.",
@@ -22,6 +23,7 @@
   "play": "Play", "pause": "Pause", "replay": "Replay", "speed": "Speed", "decode": "Decode bit by bit", "back": "Return to tree building",
   "table": "Frequency and code table", "symbol": "Symbol", "frequency": "Count", "code": "Codeword",
   "tableWait": "Codewords appear when the tree reaches a single root.", "tableReady": "Select a codeword to highlight its path from the root.",
+  "tableDecode": "Select a codeword to pause and trace its path. Play or step forward to continue from the same bit.",
   "traceSymbol": "Trace {symbol}, code {code}", "payload": "Encoded text", "bits": "{n} bits",
   "compare": "Fixed-width encoding of the same symbols uses {count} × {width} = {fixed} bits. Both totals exclude the codebook and padding."
 }

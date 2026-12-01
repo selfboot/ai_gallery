@@ -6,6 +6,7 @@
   "errors": { "empty": "请输入要建树的文本。", "long": "文本最多支持 {length} 个 Unicode 码点。", "many": "为了看清每个节点，请将不同符号的数量控制在 {symbols} 种以内。" },
   "queue": "优先队列", "queueOrder": "按权重从小到大", "group": "子树",
   "diagram": "霍夫曼树，左分支标为 0，右分支标为 1", "pan": "左右滑动查看整棵树",
+  "mergeView": "本轮合并", "fullTree": "整棵树", "showFullTree": "查看整棵树", "showMerge": "查看本轮合并",
   "step": "步骤", "read": "已读位数", "stream": "比特流", "decodedText": "已解码文本",
   "pick": "选出 {left} 和 {right}。它们是当前队列中权重最小的两个节点。",
   "merge": "{a} + {b} = {sum}。把权重为 {sum} 的新子树放回队列，重新参与下一轮比较。",
@@ -22,6 +23,7 @@
   "play": "播放", "pause": "暂停", "replay": "重播", "speed": "速度", "decode": "逐位解码", "back": "回看建树",
   "table": "频数与编码表", "symbol": "符号", "frequency": "频数", "code": "码字",
   "tableWait": "合并到只剩根节点时，表里会显示每个符号的码字。", "tableReady": "点一个码字，查看从根到对应叶子的路径。",
+  "tableDecode": "点码字会暂停解码并高亮路径。按「播放」或「下一步」可从当前位继续。",
   "traceSymbol": "查看 {symbol} 的编码路径 {code}", "payload": "编码结果", "bits": "{n} 位",
   "compare": "同一组符号用定长编码需要 {count} × {width} = {fixed} 位。两种位数均只统计正文，码表和字节填充另计。"
 }

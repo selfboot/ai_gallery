@@ -46,7 +46,7 @@ export function buildHuffman(text) {
   while (queue.length > 1) {
     const [left, right] = queue;
     const parent = nodes.length;
-    frames.push({ kind: "pick", queue: [...queue], left, right, visible: parent });
+    frames.push({ kind: "pick", queue: [...queue], left, right, parent, visible: parent });
     nodes.push({
       id: parent, left, right, weight: nodes[left].weight + nodes[right].weight,
       height: 1 + Math.max(nodes[left].height, nodes[right].height),

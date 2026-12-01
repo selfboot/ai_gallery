@@ -674,6 +674,7 @@
     },
     "algorithms/huffman": {
       "keys": [
+        "auto",
         "custom",
         "empty",
         "huffman",
