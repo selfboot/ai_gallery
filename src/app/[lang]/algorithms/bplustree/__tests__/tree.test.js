@@ -1,4 +1,4 @@
-import { exampleFrame, insertKey, ORDER, parseKey, scanRange, searchKey } from "../tree";
+import { exampleFrame, insertKey, ORDER, parseKey, randomUnusedKey, scanRange, searchKey } from "../tree";
 
 const last = frames => frames.at(-1);
 
@@ -95,4 +95,16 @@ test.each([
 test("input preserves zero, negative keys and safe integer bounds", () => {
   for (const value of ["0", " -27 ", "+4", "9007199254740991"]) expect(parseKey(value)).toBe(Number(value));
   for (const value of ["", "  ", "1.5", "5e1", "abc", "9007199254740992"]) expect(parseKey(value)).toBeNull();
+});
+
+test("random insertions still find new keys when the initial range is full", () => {
+  let tree = exampleFrame("empty").tree;
+  for (let key = 1; key <= 100; key++) tree = last(insertKey(tree, key)).tree;
+
+  for (let i = 0; i < 12; i++) {
+    const key = randomUnusedKey(tree);
+    expect(Number.isSafeInteger(key)).toBe(true);
+    expect(last(searchKey(tree, key)).hits).toEqual([]);
+    tree = last(insertKey(tree, key)).tree;
+  }
 });

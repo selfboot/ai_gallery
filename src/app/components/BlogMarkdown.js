@@ -23,11 +23,28 @@ function rehypeImageSize() {
   };
 }
 
+// Outside the site, the same Markdown still displays a poster linked to its animation.
+function rehypeLinkedAnimations() {
+  return (tree) => {
+    visit(tree, { type: "element", tagName: "a" }, (link) => {
+      const href = link.properties.href;
+      const [poster] = link.children;
+      if (!href?.endsWith(".animated.webp") || link.children.length !== 1 || poster.tagName !== "img") return;
+      const source = {
+        type: "element", tagName: "source", children: [],
+        properties: { media: "(prefers-reduced-motion: no-preference)", srcSet: href },
+      };
+      link.children = [{ type: "element", tagName: "picture", properties: {}, children: [source, poster] }];
+    });
+  };
+}
+
 export async function markdownToHtml(markdown) {
   const result = await remark()
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(rehypeLinkedAnimations)
     .use(rehypeImageSize)
     .use(rehypeHighlight, { ignoreMissing: true })
     .use(rehypeStringify)

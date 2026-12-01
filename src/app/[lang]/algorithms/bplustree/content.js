@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ChevronLeft, ChevronRight, Network, Pause, Play, RotateCcw, SkipForward,
+  ArrowRight, ChevronLeft, ChevronRight, Dice5, Network, Pause, Play, RotateCcw, SkipForward,
 } from "lucide-react";
 import TreeDiagram from "./TreeDiagram";
-import { exampleFrame, examples, insertKey, parseKey, scanRange, searchKey } from "./tree";
+import { exampleFrame, examples, insertKey, parseKey, randomUnusedKey, scanRange, searchKey } from "./tree";
 import styles from "./tree.module.css";
 
 const field = "min-h-11 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base font-medium text-slate-950 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600";
@@ -61,11 +61,11 @@ export default function BPlusTree({ labels: t }) {
     setPlayback(initialPlayback(name));
   }
 
-  function run(automatic) {
+  function run(automatic, key = value) {
     if (busy) return;
     const from = parseKey(low);
     const to = parseKey(high);
-    if (mode === "range" ? from === null || to === null : value === null) {
+    if (mode === "range" ? from === null || to === null : key === null) {
       setError(t.invalid);
       return;
     }
@@ -75,8 +75,8 @@ export default function BPlusTree({ labels: t }) {
     }
     setError("");
     const tree = frame.tree;
-    const trace = mode === "insert" ? insertKey(tree, value)
-      : mode === "find" ? searchKey(tree, value) : scanRange(tree, from, to);
+    const trace = mode === "insert" ? insertKey(tree, key)
+      : mode === "find" ? searchKey(tree, key) : scanRange(tree, from, to);
     const auto = automatic && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setPlayback({ frames: trace, index: auto ? 0 : 1, playing: auto });
     if (window.matchMedia("(max-width: 1023px)").matches && document.activeElement?.tagName === "INPUT") {
@@ -86,6 +86,12 @@ export default function BPlusTree({ labels: t }) {
     if (rect.top < 0 || rect.bottom > window.innerHeight) {
       walkthrough.current.scrollIntoView({ block: "center", behavior: "instant" });
     }
+  }
+
+  function insertRandom() {
+    const key = randomUnusedKey(frame.tree);
+    setKeyText(String(key));
+    run(true, key);
   }
 
   function jump(to) {
@@ -156,10 +162,16 @@ export default function BPlusTree({ labels: t }) {
             </div> : <label className={labelStyle + " flex-[1_1_6rem]"}><span>{t.key}</span>
               <input type="text" inputMode="numeric" className={field} value={keyText} onChange={e => edit(setKeyText, e.target.value)} />
             </label>}
-            <button type="submit" disabled={busy}
-              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600 lg:mt-3 lg:w-full">
-              <span className="break-all">{action}</span><ArrowRight size={16} className="shrink-0" aria-hidden="true" />
-            </button>
+            <div className={`flex min-w-0 max-w-full gap-2 lg:mt-3 lg:flex-col ${mode === "insert" ? "w-full sm:w-auto" : ""}`}>
+              <button type="submit" disabled={busy}
+                className="inline-flex min-h-11 min-w-0 flex-auto items-center justify-center gap-1.5 rounded-md bg-blue-700 px-2 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600 sm:px-3">
+                <span className="break-all">{action}</span><ArrowRight size={16} className="hidden shrink-0 min-[360px]:block" aria-hidden="true" />
+              </button>
+              {mode === "insert" && <button type="button" disabled={busy} onClick={insertRandom}
+                className={smallButton + " flex-auto gap-1.5 text-sm font-semibold leading-tight"}>
+                <Dice5 size={16} className="shrink-0" aria-hidden="true" />{t.insertRandom}
+              </button>}
+            </div>
           </div>
           {error && <p className="mt-2 text-sm text-red-700" role="alert">{error}</p>}
         </form>

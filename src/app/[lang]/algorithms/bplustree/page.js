@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
     imageHeight: 900,
     imageAlt: dict.bplustree_title,
     publishedDate: "2026-12-01T02:00:00.000Z",
-    updatedDate: "2026-12-01T02:00:00.000Z",
+    updatedDate: "2026-12-01T04:28:00.000Z",
   });
 }
 

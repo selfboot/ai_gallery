@@ -7,6 +7,7 @@
   "operations": "树操作",
   "modes": { "insert": "插入", "find": "查找", "range": "范围查询" },
   "actions": { "insert": "插入", "find": "查找", "range": "查询范围" },
+  "insertRandom": "随机插入",
   "key": "整数键",
   "low": "起始键（含）",
   "high": "结束键（含）",

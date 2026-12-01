@@ -140,3 +140,13 @@ export function parseKey(text) {
   const value = Number(trimmed);
   return Number.isSafeInteger(value) ? value : null;
 }
+
+export function randomUnusedKey(tree) {
+  const used = new Set(Object.values(tree.nodes).flatMap(node => node.children ? [] : node.keys));
+  const upper = Math.max(100, used.size * 2);
+  const available = [];
+  for (let key = 1; key <= upper; key++) {
+    if (!used.has(key)) available.push(key);
+  }
+  return available[Math.floor(Math.random() * available.length)];
+}
