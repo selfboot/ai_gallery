@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import CoverImageWithFallback from "./CoverImageWithFallback";
 
 const getImageUrl = (url, size) => {
   const baseUrl = url.split("/webp")[0];
@@ -12,6 +13,7 @@ const DEFAULT_ASPECT_RATIO = 16 / 9;
 
 const ResponsiveWebPImage = React.memo(({
   src,
+  fallbackSrc,
   alt,
   isGif = false,
   priority = false,
@@ -37,11 +39,13 @@ const ResponsiveWebPImage = React.memo(({
     ? aspectRatio
     : DEFAULT_ASPECT_RATIO;
   const height = Math.round(DEFAULT_WIDTH / normalizedAspectRatio);
+  const Image = fallbackSrc ? CoverImageWithFallback : "img";
 
   return (
     <div className="relative w-full overflow-hidden" style={{ aspectRatio: normalizedAspectRatio }}>
-      <img
+      <Image
         {...imageUrls}
+        {...(fallbackSrc ? { fallbackSrc } : {})}
         alt={alt}
         width={DEFAULT_WIDTH}
         height={height}

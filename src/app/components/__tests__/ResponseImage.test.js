@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import ResponsiveWebPImage from "../ResponseImage";
 
@@ -20,6 +20,16 @@ describe("ResponsiveWebPImage", () => {
 
     expect(image).toHaveAttribute("src", "https://example.com/heap.gif");
     expect(image).not.toHaveAttribute("srcset");
+  });
+
+  test("switches a failed responsive cover to its local copy", () => {
+    const fallbackSrc = "/images/algorithms/huffman_en.webp";
+    render(<ResponsiveWebPImage src="https://example.com/huffman.webp" fallbackSrc={fallbackSrc} alt="Huffman cover" />);
+    const image = screen.getByRole("img", { name: "Huffman cover" });
+    expect(image.getAttribute("srcset")).toContain("/webp400 400w");
+    fireEvent.error(image);
+    expect(image).not.toHaveAttribute("srcset");
+    expect(image).toHaveAttribute("src", fallbackSrc);
   });
 
   test("rewrites remote CDN bitmap covers into responsive webp urls", () => {

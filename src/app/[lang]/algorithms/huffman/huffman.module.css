@@ -1,0 +1,22 @@
+.canvas {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#d2dfea .85px, transparent .85px);
+  background-size: 16px 16px;
+}
+
+.node { transition: transform 240ms ease-out; }
+.join { animation: join 290ms ease-out both; }
+.trace { stroke-dasharray: 1; animation: draw 290ms ease-out both; }
+.queueItem { animation: enter 190ms ease-out both; }
+
+@keyframes join {
+  from { opacity: .25; transform: translateY(14px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes enter { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .node { transition: none; }
+  .join, .trace, .queueItem { animation: none; }
+}

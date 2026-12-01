@@ -109,6 +109,7 @@
         "deletedKey",
         "deleted_node",
         "deleted_value",
+        "empty",
         "enterKey",
         "enterKeyToDelete",
         "enterKeyToSearch",
@@ -136,6 +137,7 @@
         "heap_type",
         "height",
         "hintMessage",
+        "huffman",
         "initMethod",
         "initializeRing",
         "initializeTree",
@@ -668,6 +670,20 @@
       ],
       "prefixes": [
         "heap_"
+      ]
+    },
+    "algorithms/huffman": {
+      "keys": [
+        "custom",
+        "empty",
+        "huffman",
+        "huffman_description",
+        "huffman_title",
+        "start",
+        "submit"
+      ],
+      "prefixes": [
+        "huffman_"
       ]
     },
     "algorithms/jumphash": {

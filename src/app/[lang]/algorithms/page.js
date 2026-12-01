@@ -20,7 +20,7 @@ export async function generateMetadata(props) {
     keywords: dict.seo.algorithms.keywords,
     canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms`,
     publishedDate: "2024-07-12T02:00:00.000Z",
-    updatedDate: "2026-12-01T02:00:00.000Z",
+    updatedDate: "2026-12-01T05:25:00.000Z",
   });
 }
 

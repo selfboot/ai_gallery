@@ -6,7 +6,7 @@ import { getDictionary } from "@/app/dictionaries";
 import { SideAdComponent } from "@/app/components/AdComponent";
 import MobileAdComponent from "@/app/_ads/MobileAdComponent";
 
-const ProjectCard = async ({ title, description, image, images, link, lang }) => {
+const ProjectCard = async ({ title, description, image, images, localImages, link, lang }) => {
   const dict = await getDictionary(lang);
   const cover = images?.[lang] || image;
   const isGif = cover.toLowerCase().endsWith(".gif");
@@ -14,7 +14,7 @@ const ProjectCard = async ({ title, description, image, images, link, lang }) =>
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
-      <ResponsiveWebPImage src={cover} alt={dict[title] || title} isGif={isGif} priority={false} />
+      <ResponsiveWebPImage src={cover} fallbackSrc={localImages?.[lang]} alt={dict[title] || title} isGif={isGif} priority={false} />
       <div className="p-4">
         <h3 className="text-lg font-semibold mb-2">{dict[title] || title}</h3>
         <p className="text-gray-600 mb-4">{dict[description] || description}</p>

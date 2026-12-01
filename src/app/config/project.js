@@ -161,6 +161,21 @@ const Projects = {
       link: "/algorithms/bplustree/",
     },
     {
+      id: "huffman",
+      title: "huffman_title",
+      description: "huffman_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_huffman_en.webp",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_huffman_en.webp",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261201_ai_gallery_huffman_zh.webp",
+      },
+      localImages: {
+        en: "/images/algorithms/huffman_en.webp",
+        zh: "/images/algorithms/huffman_zh.webp",
+      },
+      link: "/algorithms/huffman/",
+    },
+    {
       id: "bloomfilter",
       title: "bloomfilter_title",
       description: "bloomfilter_description",

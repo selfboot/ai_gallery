@@ -39,3 +39,5 @@ In sorting, **heap sort algorithm leverages heap properties to complete sorting 
 For data stream processing, **heaps are particularly suitable for dynamically maintaining extremal values**. For instance, when finding the k largest or smallest elements in a continuous data stream, we can maintain a heap of size k. **When calculating the median of a data stream, we can use two heaps (one max heap and one min heap) to dynamically track median changes**.
 
 In graph algorithms, heaps play crucial roles. Dijkstra's shortest path algorithm uses a min heap to select the next vertex to process, ensuring it always processes the current shortest path. Similarly, in Prim's minimum spanning tree algorithm, heaps efficiently select edges with minimum weight to help construct the minimum spanning tree.
+
+In Huffman coding, the priority queue removes the two lightest subtrees and puts their combined weight back. Watch these operations build a prefix code in the [Huffman coding visualizer](/en/algorithms/huffman).
