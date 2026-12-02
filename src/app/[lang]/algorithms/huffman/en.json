@@ -2,10 +2,12 @@
   "title": "Huffman tree", "example": "Example", "custom": "Custom text",
   "locale": "en",
   "labTitle": "Interactive Huffman coding",
-  "groups": { "short": "Short examples", "english": "English passages", "chinese": "Chinese passages" },
+  "groups": { "short": "Short examples", "comparison": "Compare equal-length passages", "english": "English passages", "chinese": "Chinese passages" },
   "samples": { "banana": "BANANA", "mississippi": "MISSISSIPPI", "equal": "Equal counts · ABCD", "unicode": "Chinese and emoji",
     "train": "The last train", "garden": "The kitchen garden", "radio": "River radio",
-    "ferry": "The morning ferry · 渡口", "teahouse": "Rain at the teahouse · 听雨", "lanterns": "Lights on the path · 山路" },
+    "ferry": "The morning ferry · 渡口", "teahouse": "Rain at the teahouse · 听雨", "lanterns": "Lights on the path · 山路",
+    "drumMix": "Drum score · eight sounds", "drumPulse": "Drum score · mostly 咚",
+    "choirScale": "Choir · scales", "choirHum": "Choir · humming" },
   "source": "Source text", "limits": "Up to {length} Unicode code points · {symbols} distinct symbols", "build": "Build tree",
   "applyDraft": "Choose a stage or Build tree to apply your changes.",
   "stages": "Demonstration stage", "phases": { "build": "Tree construction", "encode": "Encode text", "decode": "Decode bit by bit" },
@@ -13,7 +15,7 @@
   "queue": "Priority queue", "queueOrder": "Lowest weight first", "group": "Subtree",
   "diagram": "Huffman tree with left branches labeled 0 and right branches labeled 1", "pan": "Scroll to explore the tree",
   "mergeView": "Current merge", "fullTree": "Full tree", "showFullTree": "Show full tree", "showMerge": "Show current merge",
-  "pathView": "Current code path", "showPath": "Show current path",
+  "pathView": "Current code path", "scrollPath": "Current path · scroll for more", "showPath": "Show current path",
   "step": "Step", "read": "Bits read", "stream": "Bit stream", "decodedText": "Decoded text",
   "leftBranch": "left", "rightBranch": "right", "processed": "Symbols encoded", "characters": "Source symbols",
   "currentCode": "Current code", "written": "Written bits", "seek": "Playback position",
@@ -40,5 +42,7 @@
   "symbolCount": "{n} symbols", "traceSymbol": "Trace {symbol}, code {code}", "payload": "Full encoded stream", "bits": "{n} bits", "oneBit": "1 bit",
   "compression": "Whole-text compression", "baseline": "Comparison baseline", "fixed": "Fixed width", "utf8": "UTF-8 text",
   "huffmanPayload": "Huffman", "ratio": "Compression ratio", "saving": "Space saved",
-  "average": "Average code length · {n} bits per symbol", "payloadOnly": "Payload bits only. Codebook, headers and byte padding are excluded."
+  "average": "Average code length · {n} bits per symbol", "payloadOnly": "Payload bits only. Codebook, headers and byte padding are excluded.",
+  "tryComparison": "Compare two equal-length passages", "pairTitle": "Compression ratios for equal-length passages",
+  "pairExplanation": "Both passages have {length} characters and the same {symbols} distinct symbols. “{symbol}” goes from {fromCount} to {toCount} occurrences, and its codeword shortens from {fromBits} to {toBits}."
 }

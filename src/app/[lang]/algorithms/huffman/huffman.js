@@ -1,3 +1,13 @@
+function drumScore(beat) {
+  const line = Array(6).fill(beat).join("，");
+  return `鼓手在谱上记下八种声音，咚哒锵嚓叮当沙嗒。开场的六个八拍是${line}。笛声停了，再敲一遍，${line}。最后一排接过鼓槌，${line}。`;
+}
+
+function choirRehearsal(notes) {
+  const line = Array(5).fill(notes).join(", ");
+  return `The choir sang do re mi fa so la ti do to warm up. The altos sang ${line}. The tenors answered ${line}. We closed with ${line}.`;
+}
+
 export const EXAMPLES = {
   banana: "BANANA",
   mississippi: "MISSISSIPPI",
@@ -9,9 +19,20 @@ export const EXAMPLES = {
   ferry: "清早，河上的雾还没有散。渡船靠在岸边，船头挂着一盏灯。第一班船载着卖菜的人过河，第二班船载着上学的孩子过河。等到河上的雾散了，船又回到岸边，那盏灯已经熄了。",
   teahouse: "雨落在茶馆的屋檐上，一滴接着一滴。屋里的人听雨，窗边的人倒茶。茶凉了再添热水，雨停了又落下来。到了傍晚，窗边只剩一壶茶，屋檐上还挂着最后一滴雨。",
   lanterns: "山下有一条小路，路边有一排灯。天亮时，人们沿着小路上山；天黑时，人们沿着小路回家。第一盏灯照着桥，第二盏灯照着树，最后一盏灯照着等在门口的人。",
+  drumMix: drumScore("咚哒锵嚓叮当沙嗒"),
+  drumPulse: drumScore("咚咚咚咚咚咚咚哒"),
+  choirScale: choirRehearsal("do re mi fa so la ti do"),
+  choirHum: choirRehearsal("mm mm mm mm mm mm mm mm"),
 };
+
+export const COMPARISON_PAIRS = {
+  zh: { examples: ["drumMix", "drumPulse"], symbol: "咚" },
+  en: { examples: ["choirScale", "choirHum"], symbol: "m" },
+};
+
 export const EXAMPLE_GROUPS = {
   short: ["banana", "mississippi", "equal", "unicode"],
+  comparison: Object.values(COMPARISON_PAIRS).flatMap(pair => pair.examples),
   english: ["train", "garden", "radio"],
   chinese: ["ferry", "teahouse", "lanterns"],
 };

@@ -1,11 +1,34 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BarChart3, ListOrdered } from "lucide-react";
-import { compressionStats, symbolLabel } from "./huffman";
+import { buildHuffman, COMPARISON_PAIRS, compressionStats, EXAMPLES, symbolLabel } from "./huffman";
 import { bitCount, fill, symbolName } from "./labels";
 import styles from "./huffman.module.css";
 
-function Compression({ model, labels: t }) {
+function PassageRatios({ pair, activeText, baseline, onExample, number, labels: t }) {
+  const passages = useMemo(() => pair.examples.map(id => {
+    const model = buildHuffman(EXAMPLES[id]);
+    return { id, model, leaf: model.leaves.find(node => node.symbol === pair.symbol) };
+  }), [pair]);
+  const [first, second] = passages;
+  return <>
+    <div role="group" aria-label={t.pairTitle} className={styles.pairChoices}>
+      {passages.map(({ id, model }) => <button key={id} type="button" aria-pressed={model.text === activeText}
+        onClick={() => { if (model.text !== activeText) onExample(id); }}>
+        <span>{t.samples[id]}</span><strong>{number.format(compressionStats(model, baseline).ratio)}:1</strong>
+      </button>)}
+    </div>
+    <p className={styles.note}>{fill(t.pairExplanation, {
+      length: first.model.words.length, symbols: first.model.leaves.length, symbol: pair.symbol,
+      fromCount: first.leaf.weight, toCount: second.leaf.weight,
+      fromBits: bitCount(first.leaf.code.length, t), toBits: bitCount(second.leaf.code.length, t),
+    })}</p>
+  </>;
+}
+
+function Compression({ model, onExample, labels: t }) {
   const [baseline, setBaseline] = useState("fixed");
+  const [expanded, setExpanded] = useState(false);
+  const activePair = Object.values(COMPARISON_PAIRS).find(pair => pair.examples.some(id => EXAMPLES[id] === model.text));
   const { original, encoded, ratio, savedPercent, average } = compressionStats(model, baseline);
   const number = new Intl.NumberFormat(t.locale, { maximumFractionDigits: 2 });
   const scale = Math.max(original, encoded);
@@ -33,10 +56,16 @@ function Compression({ model, labels: t }) {
     </dl>
     <p className={styles.average}>{fill(t.average, { n: number.format(average) })}</p>
     <p className={styles.note}>{t.payloadOnly}</p>
+    <details className={styles.comparePassages} open={Boolean(activePair)}
+      onToggle={event => setExpanded(event.currentTarget.open)}>
+      <summary>{t.tryComparison}</summary>
+      {(activePair || expanded) && <PassageRatios pair={activePair || COMPARISON_PAIRS[t.locale === "en" ? "en" : "zh"]}
+        activeText={model.text} baseline={baseline} onExample={onExample} number={number} labels={t} />}
+    </details>
   </section>;
 }
 
-export default function Inspector({ model, ready, phase, selected, active, trace, labels: t }) {
+export default function Inspector({ model, ready, phase, selected, active, trace, onExample, labels: t }) {
   const scroll = useRef(null);
   useLayoutEffect(() => {
     const panel = scroll.current;
@@ -67,6 +96,6 @@ export default function Inspector({ model, ready, phase, selected, active, trace
       </div>
       <p className={styles.note}>{phase === "build" ? (ready ? t.tableReady : t.tableWait) : t.tablePlaying}</p>
     </section>
-    <Compression model={model} labels={t} />
+    <Compression model={model} onExample={onExample} labels={t} />
   </aside>;
 }

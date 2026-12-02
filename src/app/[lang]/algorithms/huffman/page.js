@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
     imageWidth: 1600,
     imageHeight: 900,
     publishedDate: "2026-12-01T05:25:00.000Z",
-    updatedDate: "2026-12-01T13:14:39.000Z",
+    updatedDate: "2026-12-02T00:30:44.000Z",
   });
 }
 
@@ -36,7 +36,7 @@ export default async function Page({ params }) {
   const path = `/${lang}/algorithms/huffman`;
   return <article className="min-w-0">
     <PageHeader lang={lang} pathname={path} />
-    <p className="mb-4 max-w-3xl leading-6 text-slate-600">{dict.huffman_description}</p>
+    <p className="mb-4 leading-6 text-slate-600">{dict.huffman_description}</p>
     <HuffmanVisualizer labels={lang === "zh" ? chinese : english} />
     <BlogMarkdown lang={lang} directory="src/app/[lang]/algorithms/huffman" />
     <JsonLd data={{

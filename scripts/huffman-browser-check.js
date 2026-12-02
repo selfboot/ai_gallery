@@ -32,6 +32,8 @@ async page => {
   };
   await page.setViewportSize({ width: 1280, height: 850 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  check(await lab.evaluate(el => Math.abs(el.previousElementSibling.getBoundingClientRect().width - el.clientWidth) <= 1),
+    "The subtitle wraps before the edge of the visualizer");
   await build("A".repeat(9) + "BCDEFGHIJKLMNOP");
   await finish.click();
   await button(label("Trace A, code 0", "查看 A 的编码路径 0")).click();
@@ -134,7 +136,27 @@ async page => {
   check((await stats.textContent()).includes("81.25%"), "Incorrect UTF-8 saving");
 
   const preset = lab.getByRole("combobox", { name: label("Example", "示例"), exact: true });
-  for (const id of ["train", "garden", "radio", "ferry", "teahouse", "lanterns"]) {
+  await stats.locator("summary").click();
+  const choices = stats.getByRole("group", { name: label("Compression ratios for equal-length passages", "等长段落的压缩比") }).getByRole("button");
+  await choices.first().waitFor();
+  check(await preset.inputValue() === "banana", "Opening the comparison replaced the current text");
+  await button(label("Fixed width", "定长编码")).click();
+  check((await choices.nth(1).innerText()).includes(zh ? "2.23:1" : "2.19:1"), "Wrong ratio for the repeated passage");
+  await choices.nth(1).click();
+  check(await preset.inputValue() === (zh ? "drumPulse" : "choirHum"), "The comparison button did not load its passage");
+  check((await stats.textContent()).includes(zh ? "55.08%" : "54.36%"), "Wrong saving for the repeated passage");
+  const viewportHeight = await chart.evaluate(svg => svg.parentElement.clientHeight);
+  const passage = await lab.getByRole("textbox", { name: label("Source text", "输入文本") }).inputValue();
+  const firstFrequent = Array.from(passage).indexOf(zh ? "咚" : "m");
+  for (let i = 0; i < firstFrequent; i++) await next.click();
+  check(await chart.locator("[data-node-id]").count() === 2, "A one-bit code must connect the root directly to its leaf");
+  check(await chart.evaluate((svg, reserved) => {
+    const el = svg.parentElement;
+    return el.clientHeight === reserved && el.scrollHeight <= el.clientHeight + 1 && el.scrollTop === 0;
+  }, viewportHeight), "The short path left an empty scrollable canvas or moved the controls");
+  await button(label("UTF-8 text", "UTF-8 原文")).click();
+  check((await choices.nth(1).innerText()).includes(zh ? "8.9:1" : "3.51:1"), "The comparison kept its previous baseline");
+  for (const id of ["train", "garden", "radio", "ferry", "teahouse", "lanterns", "drumMix", "drumPulse", "choirScale", "choirHum"]) {
     await preset.selectOption(id);
     const source = await lab.getByRole("textbox", { name: label("Source text", "输入文本") }).inputValue();
     check(Array.from(source).length > 64, "Missing long example: " + id);

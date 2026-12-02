@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import Visualizer from "../content";
 import { buildHuffman, EXAMPLES } from "../huffman";
 import labels from "../en.json";
+import chinese from "../zh.json";
 
 const button = name => screen.getByRole("button", { name, exact: true });
 const click = name => fireEvent.click(button(name));
@@ -172,3 +173,28 @@ test("choosing a stage applies a valid draft and preserves the previous model on
   click(labels.finish);
   expect(screen.getByRole("region", { name: labels.written }).textContent).toBe(buildHuffman("猫🐾猫").bits);
 });
+
+test.each([
+  ["en", "choirScale", "choirHum", "1.39:1", "2.19:1", "3.51:1"],
+  ["zh", "drumMix", "drumPulse", "1.41:1", "2.23:1", "8.9:1"],
+])("the %s comparison selects the corresponding text and uses the current baseline",
+  (language, first, second, firstRatio, secondRatio, utf8Ratio) => {
+    const t = language === "en" ? labels : chinese;
+    render(<Visualizer labels={t} />);
+    const samples = screen.getByRole("combobox", { name: t.example });
+    fireEvent.change(samples, { target: { value: first } });
+    const group = screen.getByRole("group", { name: t.pairTitle });
+    const [firstChoice, secondChoice] = within(group).getAllByRole("button");
+    expect(group.closest("details")).toHaveAttribute("open");
+    expect(firstChoice).toHaveTextContent(firstRatio);
+    expect(firstChoice).toHaveAttribute("aria-pressed", "true");
+    expect(secondChoice).toHaveTextContent(secondRatio);
+    fireEvent.click(secondChoice);
+    expect(samples).toHaveValue(second);
+    expect(screen.getByLabelText(t.source)).toHaveValue(EXAMPLES[second]);
+    expect(secondChoice).toHaveAttribute("aria-pressed", "true");
+    click(t.utf8);
+    expect(secondChoice).toHaveTextContent(utf8Ratio);
+    expect(screen.getByLabelText(t.source)).toHaveValue(EXAMPLES[second]);
+  }
+);

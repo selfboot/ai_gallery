@@ -140,6 +140,10 @@ export default function HuffmanVisualizer({ labels: t }) {
     setCursor({ phase, index: next, playing: false });
   }
 
+  function selectExample(id) {
+    apply(EXAMPLES[id], phase, false, phase === "encode" ? 1 : 0);
+  }
+
   function togglePlay() {
     setSelected(null);
     setCursor({ phase, index: index === last ? 0 : index, playing: !playing });
@@ -163,7 +167,7 @@ export default function HuffmanVisualizer({ labels: t }) {
           if (playing) setCursor({ ...cursor, playing: false });
         }} />
       <label className={styles.example}>{t.example}
-        <select value={example} onChange={e => apply(EXAMPLES[e.target.value], phase, false, phase === "encode" ? 1 : 0)}>
+        <select value={example} onChange={e => selectExample(e.target.value)}>
           {Object.entries(EXAMPLE_GROUPS).map(([group, ids]) => <optgroup key={group} label={t.groups[group]}>
             {ids.map(id => <option key={id} value={id}>{t.samples[id]}</option>)}
           </optgroup>)}
@@ -214,7 +218,8 @@ export default function HuffmanVisualizer({ labels: t }) {
           <p>{counter}</p><p>{caption(model, frame, cursor, selected, t)}</p>
         </div>
       </div>
-      <Inspector model={model} ready={ready} phase={phase} active={traced} selected={selected} trace={trace} labels={t} />
+      <Inspector model={model} ready={ready} phase={phase} active={traced} selected={selected} trace={trace}
+        onExample={selectExample} labels={t} />
     </div>
     {ready && <details className={styles.fullStream}><summary>{t.payload}<span>{bitCount(model.bits.length, t)}</span></summary>
       <p dir="ltr">{model.words.join(" ")}</p>

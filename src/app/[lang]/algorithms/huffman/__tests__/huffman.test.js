@@ -1,4 +1,4 @@
-import { buildHuffman, compressionStats, EXAMPLES, EXAMPLE_GROUPS, MAX_LENGTH, MAX_SYMBOLS } from "../huffman";
+import { buildHuffman, COMPARISON_PAIRS, compressionStats, EXAMPLES, EXAMPLE_GROUPS, MAX_LENGTH, MAX_SYMBOLS } from "../huffman";
 
 test("BANANA merges the two lowest weights, then places the older leaf before the equally weighted subtree", () => {
   const model = buildHuffman("BANANA");
@@ -86,3 +86,24 @@ test("every English and Chinese passage is selectable, long enough to scrub, and
     }
   }
 });
+
+test.each([
+  ["zh", 210, 1260, [895, 566], [19, 127], [4, 1]],
+  ["en", 475, 2375, [1708, 1084], [17, 242], [5, 1]],
+])("the %s comparison holds length and alphabet constant while changing symbol frequencies",
+  (language, length, fixedBits, payloads, counts, codeLengths) => {
+    const { examples, symbol } = COMPARISON_PAIRS[language];
+    const models = examples.map(id => buildHuffman(EXAMPLES[id]));
+    const alphabet = model => model.leaves.map(leaf => leaf.symbol).sort();
+    expect(alphabet(models[0])).toEqual(alphabet(models[1]));
+    expect(models[0].utf8Bytes).toBe(models[1].utf8Bytes);
+    models.forEach((model, index) => {
+      expect(model.words).toHaveLength(length);
+      expect(compressionStats(model, "fixed")).toMatchObject({ original: fixedBits, encoded: payloads[index] });
+      const leaf = model.leaves.find(node => node.symbol === symbol);
+      expect(leaf.weight).toBe(counts[index]);
+      expect(leaf.code).toHaveLength(codeLengths[index]);
+    });
+    expect(compressionStats(models[1], "fixed").savedPercent).toBeGreaterThan(50);
+  }
+);

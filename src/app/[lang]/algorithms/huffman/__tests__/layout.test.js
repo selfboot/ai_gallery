@@ -1,4 +1,4 @@
-import { buildHuffman } from "../huffman";
+import { buildHuffman, EXAMPLES } from "../huffman";
 import { layoutTree } from "../treeLayout";
 
 test.each(["BANANA", "A".repeat(9) + "BCDEFGHIJKLMNOP", "ABCDEFGHIJKLMNOP"])(
@@ -85,7 +85,19 @@ test("following a long passage keeps the root and playback area fixed at every d
   for (const { node } of model.decoded.steps) {
     const layout = layoutTree(model, frame, 302, model.nodes[node].path, false, true);
     expect(layout.widePath).toBe(true);
-    expect(layout.height).toBe(start.height);
+    expect(layout.viewportHeight).toBe(start.viewportHeight);
     expect(layout.points[model.root]).toEqual(start.points[model.root]);
   }
+});
+
+test("a common one-bit path fits the reserved area, and a rare long path can scroll to its leaf", () => {
+  const model = buildHuffman(EXAMPLES.drumPulse);
+  const common = model.leaves.find(leaf => leaf.symbol === "咚");
+  const rare = model.leaves.reduce((a, b) => a.code.length >= b.code.length ? a : b);
+  const layout = leaf => layoutTree(model, model.frames.at(-1), 302, leaf.path, false, true);
+  const short = layout(common), long = layout(rare);
+  expect(short.height).toBe(short.viewportHeight);
+  expect(short.viewportHeight).toBe(long.viewportHeight);
+  expect(long.height).toBeGreaterThan(long.viewportHeight);
+  expect(long.points[rare.id].y + 23).toBeLessThanOrEqual(long.height);
 });

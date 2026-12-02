@@ -36,6 +36,19 @@ The average code length is 9 ÷ 6 = **1.5 bits per symbol**. A self-contained co
 
 For a longer example, select **The last train**. Its 181 symbols come from an alphabet of 27, so fixed width costs 905 bits. The Huffman payload takes 751 bits, saving **17.02%**. Switch to **UTF-8 text** and the baseline becomes 1,448 bits. Try **The morning ferry** to see how multibyte Chinese text changes the UTF-8 comparison.
 
+### Why can one of two equal-length passages save half the bits?
+
+Select **Fixed width** under **Whole-text compression**, then open **Compare two equal-length passages**. Click either choir rehearsal to load its text and tree. Both contain **475 characters** drawn from the same **23 symbols**, so fixed-width encoding takes **2,375 bits** in each case.
+
+| Choir passage | Occurrences of m | Bits per m | Huffman payload | Space saved |
+| --- | ---: | ---: | ---: | ---: |
+| Scales | 17 | 5 | 1,708 bits | 28.08% |
+| Humming | 242 | 1 | 1,084 bits | 54.36% |
+
+In the humming passage, more than half the characters use a single bit. The average drops from **3.60 to 2.28 bits per character**. Repeating the entire passage would double both the fixed-width and Huffman bit counts, giving the same compression ratio.
+
+The two **Drum score** examples in the sample menu make the same comparison in Chinese. Each has 210 characters. As 咚 rises from 19 to 127 occurrences, the fixed-width saving rises from **28.97% to 55.08%**. Switch to **UTF-8 text** to compare both passages against their byte sizes.
+
 ### Decode without separators
 
 Click **Decode bit by bit**. The first `1` reaches an internal node, so the output is empty. The next `0` reaches B and the decoder emits the first letter. **Start the next codeword at the root**. Bit three, another `0`, yields A on its own. Pause here and select B’s codeword to trace its path. **Decoded text** still reads `BA`. Choose **Next step** to read bit four or **Play** to continue to `BANANA`.

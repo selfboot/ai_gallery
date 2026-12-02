@@ -23,8 +23,10 @@ export default function TreeDiagram({ model, frame, path, followPath, routeDurat
     return () => observer.disconnect();
   }, []);
 
-  const { points, width, height, compact, widePair, widePath, focusLeft, focusRight } =
+  const { points, width, height, viewportHeight, compact, widePair, widePath, focusLeft, focusRight } =
     layoutTree(model, frame, available, path, showFullTree, followPath);
+  const canPan = available > 0 && (width > available + 1 || height > availableHeight + 1);
+  const focusedViewLabel = widePath ? (canPan ? t.scrollPath : t.pathView) : t.mergeView;
   const pair = frame.kind === "pick" ? [model.nodes[frame.left], model.nodes[frame.right]] : null;
   const preview = pair && points[frame.parent];
   const focus = path?.at(-1) ?? frame.parent ?? frame.left ?? model.root;
@@ -55,35 +57,35 @@ export default function TreeDiagram({ model, frame, path, followPath, routeDurat
       const onPath = depth > 0;
       const segmentTime = onPath && routeDuration ? routeDuration / (path.length - 1) : 0;
       const drawn = onPath ? segmentTime > 0 || id === focus : !path && parent.id === frame.parent;
-      const color = onPath ? "#7aead4" : drawn ? "#91c5ff" : "#94abc6";
+      const color = onPath ? "var(--accent)" : drawn ? "var(--merge)" : "var(--branch)";
       const cx = x1 + (x2 - x1) * 0.54;
       const cy = y1 + (y2 - y1) * 0.54;
       edges.push(<g key={id} data-child-id={id}>
         <path d={d} fill="none" stroke={color} strokeOpacity={drawn ? 0.35 : 1} strokeWidth={onPath ? 3 : 1.8} />
-        {drawn && <path key={tick} d={d} fill="none" stroke={onPath ? "#a5ffe8" : "#b6d8ff"}
+        {drawn && <path key={tick} d={d} fill="none" stroke={color}
           strokeWidth="3" pathLength="1" className={styles.trace}
           style={segmentTime ? { animationDuration: segmentTime + "ms", animationDelay: (depth - 1) * segmentTime + "ms",
             animationTimingFunction: "linear" } : undefined} />}
-        <circle cx={cx} cy={cy} r="9" fill={onPath ? "#a6f4df" : "#273d57"} />
-        <text x={cx} y={cy + 4} textAnchor="middle" fill={onPath ? "#104c48" : "#d8e6f5"} fontSize="12" fontWeight="700">{bit}</text>
+        <circle cx={cx} cy={cy} r="9" fill={onPath ? color : "#fff"} stroke={color} />
+        <text x={cx} y={cy + 4} textAnchor="middle" fill={onPath ? "#fff" : "var(--ink)"} fontSize="12" fontWeight="700">{bit}</text>
       </g>);
     }
   }
   return <div className={styles.canvas}>
     {(widePair || widePath) && <div className={styles.viewSwitch}>
-      <span>{showFullTree ? t.fullTree : widePath ? t.pathView : t.mergeView}</span>
+      <span>{showFullTree ? t.fullTree : focusedViewLabel}</span>
       <button type="button" onClick={() => setShowFullTree(!showFullTree)}
         >{showFullTree ? (widePath ? t.showPath : t.showMerge) : t.showFullTree}</button>
     </div>}
-    <div ref={viewport} className={styles.treeViewport}
-      role="region" aria-label={t.diagram} tabIndex={available && (width > available || height > availableHeight) ? 0 : undefined}>
+    <div ref={viewport} className={styles.treeViewport} style={viewportHeight ? { height: viewportHeight } : undefined}
+      role="region" aria-label={t.diagram} tabIndex={canPan ? 0 : undefined}>
       <svg role="img" aria-label={t.diagram} viewBox={`0 0 ${width} ${height}`}
         className="block w-full select-none" style={{ minWidth: width, height }}>
         {pair && <g aria-hidden="true">
           {pair.map(node => <line key={node.id} x1={preview.x} y1={preview.y + 14} x2={points[node.id].x}
-            y2={points[node.id].y - halfHeight(node)} stroke="#e8b86a" strokeWidth="1.8" strokeDasharray="4 4" />)}
-          <rect x={preview.x - 34} y={preview.y - 14} width="68" height="28" rx="14" fill="#352d29" stroke="#f2c378" strokeDasharray="4 3" />
-          <text x={preview.x} y={preview.y + 5} textAnchor="middle" fill="#ffe1a4" fontSize="13" fontWeight="700">{pair[0].weight} + {pair[1].weight}</text>
+            y2={points[node.id].y - halfHeight(node)} stroke="var(--pick)" strokeWidth="1.8" strokeDasharray="4 4" />)}
+          <rect x={preview.x - 34} y={preview.y - 14} width="68" height="28" rx="14" fill="var(--pick-fill)" stroke="var(--pick)" strokeDasharray="4 3" />
+          <text x={preview.x} y={preview.y + 5} textAnchor="middle" fill="#643e0a" fontSize="13" fontWeight="700">{pair[0].weight} + {pair[1].weight}</text>
         </g>}
         {edges}
         {visible.map(node => {
@@ -91,25 +93,25 @@ export default function TreeDiagram({ model, frame, path, followPath, routeDurat
           const traced = path?.includes(node.id);
           const picked = !path && (node.id === frame.left || node.id === frame.right);
           const joined = !path && node.id === frame.parent;
-          const fill = traced ? "#b0f5dd" : joined ? "#d5e9ff" : picked ? "#ffe2a3" : leaf ? "#f1f6fc" : "#d4e2f2";
-          const stroke = traced ? "#5fdfbf" : joined ? "#76b8fc" : picked ? "#f8b956" : "#aec4da";
+          const fill = traced ? "var(--accent-soft)" : joined ? "var(--merge-fill)" : picked ? "var(--pick-fill)" : leaf ? "#fff" : "var(--surface-muted)";
+          const stroke = traced ? "var(--accent)" : joined ? "var(--merge)" : picked ? "var(--pick)" : "var(--branch)";
           const symbol = leaf ? symbolLabel(node.symbol) : "";
           return <g key={node.id} data-node-id={node.id} transform={`translate(${points[node.id].x} ${points[node.id].y})`}>
             <g className={joined ? styles.join : undefined}>
               <rect x={leaf ? -31 : -24} y={-halfHeight(node)} width={leaf ? 62 : 48} height={2 * halfHeight(node)}
                 rx={leaf ? 9 : 15} fill={fill} stroke={stroke} strokeWidth={traced || picked || joined ? 2.4 : 1.5} />
               {leaf && <text x="0" y="-1" textAnchor="middle" fontWeight="700" fontSize={symbol.length > 3 ? 11 : 19}
-                fill="#183048">{symbol}</text>}
+                fill="var(--ink)">{symbol}</text>}
               <text x="0" y={leaf ? 15 : 5} textAnchor="middle" fontWeight={leaf ? 500 : 700} fontSize={leaf ? 13 : 16}
-                fill={leaf ? "#475569" : "#194983"}>{leaf ? "×" : ""}{node.weight}</text>
+                fill={leaf ? "var(--muted)" : "var(--ink)"}>{leaf ? "×" : ""}{node.weight}</text>
             </g>
-            {compact && !leaf && picked && <text y="34" textAnchor="middle" fontSize="12" fill="#ccd9e8">
+            {compact && !leaf && picked && <text y="34" textAnchor="middle" fontSize="12" fill="var(--muted)">
               {subtreeSymbols(model.leaves, node.id)}
             </text>}
           </g>;
         })}
       </svg>
     </div>
-    {available > 0 && (width > available + 1 || height > availableHeight + 1) && <p className={styles.pan}>{t.pan}</p>}
+    {canPan && !viewportHeight && <p className={styles.pan}>{t.pan}</p>}
   </div>;
 }

@@ -1,5 +1,7 @@
 const LEVEL = 78;
 const NODE_MARGIN = 39; // Half a leaf's width plus space for its outline.
+const PATH_LEVEL = 56;
+const PATH_PADDING = 34;
 
 export function layoutTree(model, frame, available, path, showFullTree, followPath = false) {
   const { nodes, leaves } = model;
@@ -25,9 +27,13 @@ export function layoutTree(model, frame, available, path, showFullTree, followPa
     const maxTurns = Math.max(1, ...turns.map(Math.abs));
     const spacing = Math.min(62, Math.max(1, available / 2 - NODE_MARGIN) / maxTurns);
     for (const [i, id] of path.entries()) {
-      points[id] = { x: available / 2 + turns[i] * spacing, y: 34 + i * 56 };
+      points[id] = { x: available / 2 + turns[i] * spacing, y: PATH_PADDING + i * PATH_LEVEL };
     }
-    return { points, width: available, height: 68 + nodes[model.root].height * 56, compact: false,
+    // Keep the controls still and reserve extra scroll space only for deeper paths.
+    const typicalDepth = Math.ceil(model.bits.length / model.words.length);
+    const viewportHeight = 2 * PATH_PADDING + typicalDepth * PATH_LEVEL;
+    const height = Math.max(viewportHeight, 2 * PATH_PADDING + (path.length - 1) * PATH_LEVEL);
+    return { points, width: available, height, viewportHeight, compact: false,
       widePair, widePath, focusLeft: 0, focusRight: available };
   }
 

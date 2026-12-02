@@ -2,10 +2,12 @@
   "title": "霍夫曼树", "example": "示例", "custom": "自定义文本",
   "locale": "zh-CN",
   "labTitle": "霍夫曼编码演示",
-  "groups": { "short": "短示例", "english": "英文段落", "chinese": "中文段落" },
+  "groups": { "short": "短示例", "comparison": "等长段落压缩对照", "english": "英文段落", "chinese": "中文段落" },
   "samples": { "banana": "BANANA", "mississippi": "MISSISSIPPI", "equal": "等频字符 · ABCD", "unicode": "中文和表情",
     "train": "末班列车 · The last train", "garden": "菜园 · The kitchen garden", "radio": "河畔电台 · River radio",
-    "ferry": "清晨的渡口", "teahouse": "茶馆听雨", "lanterns": "山路上的灯" },
+    "ferry": "清晨的渡口", "teahouse": "茶馆听雨", "lanterns": "山路上的灯",
+    "drumMix": "中文鼓谱 · 八声轮奏", "drumPulse": "中文鼓谱 · 咚声为主",
+    "choirScale": "英文合唱 · 唱音阶", "choirHum": "英文合唱 · 反复哼唱" },
   "source": "输入文本", "limits": "最多 {length} 个 Unicode 码点 · {symbols} 种符号", "build": "构建树",
   "applyDraft": "选择演示阶段或点击「构建树」来应用这段文字。",
   "stages": "演示阶段", "phases": { "build": "建树过程", "encode": "逐字编码", "decode": "逐位解码" },
@@ -13,7 +15,7 @@
   "queue": "优先队列", "queueOrder": "按权重从小到大", "group": "子树",
   "diagram": "霍夫曼树，左分支标为 0，右分支标为 1", "pan": "滑动查看整棵树",
   "mergeView": "本轮合并", "fullTree": "整棵树", "showFullTree": "查看整棵树", "showMerge": "查看本轮合并",
-  "pathView": "当前编码路径", "showPath": "查看当前路径",
+  "pathView": "当前编码路径", "scrollPath": "当前编码路径 · 可上下滚动", "showPath": "查看当前路径",
   "step": "步骤", "read": "已读位数", "stream": "比特流", "decodedText": "已解码文本",
   "leftBranch": "左支", "rightBranch": "右支", "processed": "已编码符号", "characters": "原文字符",
   "currentCode": "当前码字", "written": "已写入比特", "seek": "播放进度",
@@ -40,5 +42,7 @@
   "symbolCount": "{n} 种符号", "traceSymbol": "查看 {symbol} 的编码路径 {code}", "payload": "完整编码结果", "bits": "{n} 位", "oneBit": "1 位",
   "compression": "全文压缩对比", "baseline": "比较基准", "fixed": "定长编码", "utf8": "UTF-8 原文",
   "huffmanPayload": "霍夫曼编码", "ratio": "压缩比", "saving": "节省空间",
-  "average": "平均码长 · 每个符号 {n} 位", "payloadOnly": "仅比较正文位数。码表、文件头与末尾补位另计。"
+  "average": "平均码长 · 每个符号 {n} 位", "payloadOnly": "仅比较正文位数。码表、文件头与末尾补位另计。",
+  "tryComparison": "比较两段等长文字", "pairTitle": "等长段落的压缩比",
+  "pairExplanation": "两段各有 {length} 个字符，使用相同的 {symbols} 种符号。「{symbol}」从 {fromCount} 次增加到 {toCount} 次，码长从 {fromBits} 缩短到 {toBits}。"
 }
