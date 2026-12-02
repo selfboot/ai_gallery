@@ -190,6 +190,17 @@ const Projects = {
       link: "/algorithms/dijkstra/",
     },
     {
+      id: "kruskal",
+      title: "kruskal_title",
+      description: "kruskal_description",
+      image: "https://gallery.selfboot.cn/images/algorithms/kruskal_en.webp",
+      images: {
+        en: "/images/algorithms/kruskal_en.webp",
+        zh: "/images/algorithms/kruskal_zh.webp",
+      },
+      link: "/algorithms/kruskal/",
+    },
+    {
       id: "stack",
       title: "stack_title",
       description: "stack_description",

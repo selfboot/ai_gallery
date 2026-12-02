@@ -96,3 +96,5 @@ Dijkstra 算法的核心思想是通过**逐步扩展最短路径来找到从起
 ![Dijkstra 算法负权重图](https://slefboot-1251736664.file.myqcloud.com/20241205_ai_gallery_dijkstra_negative_weight.png)
 
 对于带负权边的图，需要使用其他算法（如 Bellman-Ford 算法）来解决最短路径问题。
+
+如果要给所有站点铺线，并让整张网络的总费用最低，可以在带权图上逐步尝试 Kruskal 选边。[最小生成树可视化](/zh/algorithms/kruskal)

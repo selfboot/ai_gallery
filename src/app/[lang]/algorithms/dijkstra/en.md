@@ -96,3 +96,5 @@ For example, in the graph below, there's a negative weight edge CE with weight -
 ![Dijkstra's Algorithm with Negative Weight](https://slefboot-1251736664.file.myqcloud.com/20241205_ai_gallery_dijkstra_negative_weight.png)
 
 For graphs with negative weight edges, other algorithms (such as the Bellman-Ford algorithm) must be used to solve the shortest path problem.
+
+To connect every station for the lowest total installation cost, try building a tree one edge at a time. [Kruskal’s minimum spanning tree visualizer](/en/algorithms/kruskal)

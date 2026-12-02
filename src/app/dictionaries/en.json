@@ -417,6 +417,8 @@
   "bplustree_title": "B+ Tree Visualizer",
   "bplustree_description": "Insert a key to split a leaf, watch a separator enter the parent, then follow the leaf links through a range scan.",
   "huffman_title": "Huffman Coding Visualizer",
+  "kruskal_title": "Kruskal’s Minimum Spanning Tree Visualizer",
+  "kruskal_description": "Connect four villages at the lowest total cost. Step through Kruskal’s algorithm, see the path that makes an edge redundant, then change a weight and try again.",
   "huffman_description": "Watch each symbol turn into bits, decode the stream and compare the Huffman payload with fixed-width or UTF-8 text. Try BANANA, a longer English or Chinese passage, or your own text.",
   "avltree_title": "AVL Tree Visualization: Dynamic Balancing and Rotations",
   "avltree_description": "Interactive AVL tree visualizer focused on dynamic balancing after insert/delete, with step-by-step LL/LR/RR/RL rotations, balance factor updates, and subtree reconnection.",
@@ -3441,6 +3443,11 @@
       "title": "B+ Tree Visualizer | Insertion, Node Splits and Range Scans",
       "description": "Explore an order-4 B+ tree online. Step through leaf splits, internal node splits and root growth, look up a key, or follow linked leaves during an inclusive range scan.",
       "keywords": "B+ tree visualizer,B plus tree insertion animation,B+ tree node split,range scan,linked leaves,database index"
+    },
+    "kruskal": {
+      "title": "Kruskal’s Algorithm Visualizer | Minimum Spanning Tree Step by Step",
+      "description": "Build a minimum spanning tree on an interactive weighted graph. Follow the sorted edges, trace each cycle, edit weights and compare trees and disconnected forests.",
+      "keywords": "Kruskal algorithm visualizer,minimum spanning tree visualization,MST animation,minimum spanning forest,cycle detection"
     },
     "huffman": {
       "title": "Huffman Coding Visualizer | Encode Text and Compare Compression Ratios",

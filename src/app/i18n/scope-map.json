@@ -219,6 +219,7 @@
         "kmp_text_index",
         "kmp_text_label",
         "kmp_text_placeholder",
+        "kruskal",
         "levelorder",
         "loadFactor",
         "manual",
@@ -771,6 +772,20 @@
       ],
       "prefixes": [
         "kmp_"
+      ]
+    },
+    "algorithms/kruskal": {
+      "keys": [
+        "custom",
+        "kruskal",
+        "kruskal_description",
+        "kruskal_title",
+        "node",
+        "submit",
+        "weight"
+      ],
+      "prefixes": [
+        "kruskal_"
       ]
     },
     "algorithms/linkedlist": {

@@ -1,0 +1,31 @@
+{
+  "lab": "Kruskal 最小生成树交互演示",
+  "scenario": "示例",
+  "examples": { "villages": "四村铺光纤", "valley": "六站山谷路网", "ties": "四条等权边", "islands": "断开的岛屿", "custom": "自定义图" },
+  "edit": "编辑图",
+  "nodeCount": "顶点数",
+  "edgeList": "无向边与权重",
+  "editorHelp": "顶点从 A 起按字母命名。每行输入一条边，例如 A B 3。权重可以是 −999 到 999 的整数。留空可以保留所有孤立顶点。",
+  "apply": "应用并回到起点",
+  "cancel": "取消",
+  "errors": {
+    "format": "第 {line} 行需要两个顶点和一个权重，例如 A B 3。",
+    "node": "第 {line} 行的顶点超出范围，请使用 A 到 {last}。",
+    "loop": "第 {line} 行的两个顶点相同，请填写两个不同的顶点。",
+    "weight": "第 {line} 行的权重需要是 −999 到 999 的整数。",
+    "duplicate": "第 {line} 行重复了已有的无向边。"
+  },
+  "graph": "线路图", "graphSize": "{nodes} 个顶点 · {edges} 条候选边", "graphAlt": "带权无向图。已选线路：", "none": "无",
+  "cost": "总费用", "unchecked": "待检查", "taken": "已选", "skipped": "已跳过", "cycle": "成环跳过",
+  "denseHint": "图中突出当前步骤涉及的边权。全部权重见候选线路。",
+  "step": "步骤 {index} / {last}", "ready": "按权重从小到大检查", "startHint": "每个顶点各自成组。先看最便宜的线路能接通哪两组。",
+  "take": "选入 {edge}", "skip": "跳过 {edge}",
+  "cycleReason": "沿 {path} 已经可以到达。再接上 {edge} 会形成环，总费用保持不变。",
+  "joinReason": "{edge} 连接了原本分开的两组顶点，计入权重 {weight}。",
+  "tree": "最小生成树完成", "forest": "最小生成森林完成", "treeReason": "所有顶点现已连通。",
+  "forestReason": "候选边已用完，剩下 {count} 个连通分量。", "single": "一个顶点本身就是一棵树，总费用为 0。",
+  "empty": "图中没有边，每个顶点独立组成一棵树。", "noEdges": "图中没有候选边。",
+  "prev": "上一步", "next": "下一步", "prevShort": "上一步", "nextShort": "下一步", "play": "播放", "pause": "暂停", "replay": "重播", "speed": "速度",
+  "queue": "候选线路", "order": "权重升序", "edgeWeight": "权重 {weight}", "unneeded": "无需检查", "nextEdge": "下一条",
+  "components": "连通分量", "chosenCount": "已选 {count} 条边"
+}
