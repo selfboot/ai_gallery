@@ -1,4 +1,62 @@
 import MinesweeperGame from "../gameLogic";
+import HexMinesweeperGame from "../hexGameLogic";
+
+test.each([MinesweeperGame, HexMinesweeperGame])("%p respects the flag limit during automatic flagging", (Game) => {
+  const game = new Game(5, 5, 1);
+  game.setAutoFlag(true);
+  game.toggleFlag(4, 4);
+
+  // Place the only mine at (0, 0), away from the manually flagged safe cell.
+  const random = jest.spyOn(Math, "random").mockReturnValue(0);
+  try {
+    game.reveal(2, 2);
+  } finally {
+    random.mockRestore();
+  }
+
+  expect(game.flagged[4][4]).toBe(true);
+  expect(game.flagged[0][0]).toBe(false);
+  expect(game.minesLeft).toBe(0);
+
+  game.toggleFlag(4, 4);
+  game.reveal(4, 4);
+  expect(game.flagged[0][0]).toBe(true);
+  expect(game.minesLeft).toBe(0);
+});
+
+test.each([MinesweeperGame, HexMinesweeperGame])("%p stops when the last flag is used within a deduction", (Game) => {
+  const game = new Game(5, 5, 2);
+  game.firstMove = false;
+  game.board[0][1] = -1;
+  game.board[1][0] = -1;
+  game.board[0][0] = game.countAdjacentMines(0, 0);
+  game.revealed[0][0] = true;
+  game.revealed[1][1] = true;
+  game.toggleFlag(4, 4);
+
+  game.setAutoFlag(true);
+  expect([game.flagged[0][1], game.flagged[1][0]].filter(Boolean)).toHaveLength(1);
+  expect(game.flagged[4][4]).toBe(true);
+  expect(game.minesLeft).toBe(0);
+});
+
+test.each([MinesweeperGame, HexMinesweeperGame])("%p preserves flags placed before the first reveal", (Game) => {
+  const game = new Game(9, 9, 10);
+  game.toggleFlag(0, 0);
+  game.reveal(0, 0);
+  expect(game.firstMove).toBe(true);
+  expect(game.revealed[0][0]).toBe(false);
+
+  game.reveal(0, 1);
+  expect(game.firstMove).toBe(false);
+  expect(game.board[0][1]).not.toBe(-1);
+  expect(game.revealed[0][1]).toBe(true);
+  expect(game.flagged[0][0]).toBe(true);
+  expect(game.revealed[0][0]).toBe(false);
+  expect(game.minesLeft).toBe(9);
+  game.toggleFlag(0, 0);
+  expect(game.minesLeft).toBe(10);
+});
 
 function findMine(game) {
   game.reveal(0, 0);

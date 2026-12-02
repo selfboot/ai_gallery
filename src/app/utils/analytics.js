@@ -1,5 +1,5 @@
 export const trackEvent = (category, eventName, params = {}, options = { umami: false }) => {
-  const reportEventName = `${category}:${eventName}`;
+  const reportEventName = category ? `${category}:${eventName}` : eventName;
   const isLocalhost = typeof window !== "undefined" &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
@@ -37,6 +37,7 @@ export const CATEGORIES = {
 
 export const EVENTS = {
   Minesweeper: {
+    GameStarted: "game_started",
     Success: "success",
     Fail: "fail",
     ThemeChanged: "theme_changed",

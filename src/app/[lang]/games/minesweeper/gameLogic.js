@@ -24,17 +24,6 @@ class MinesweeperGame {
   }
 
   initializeBoard(firstClickRow, firstClickCol) {
-    // Reset all arrays
-    this.board = Array(this.rows)
-      .fill()
-      .map(() => Array(this.cols).fill(0));
-    this.revealed = Array(this.rows)
-      .fill()
-      .map(() => Array(this.cols).fill(false));
-    this.flagged = Array(this.rows)
-      .fill()
-      .map(() => Array(this.cols).fill(false));
-
     // Place mines, avoiding the first click position
     let minesPlaced = 0;
     while (minesPlaced < this.mines) {
@@ -76,13 +65,13 @@ class MinesweeperGame {
   }
 
   reveal(row, col) {
+    if (!this.isValidCell(row, col) || this.revealed[row][col] || this.flagged[row][col]) {
+      return;
+    }
+
     if (this.firstMove) {
       this.initializeBoard(row, col);
       this.firstMove = false;
-    }
-
-    if (!this.isValidCell(row, col) || this.revealed[row][col] || this.flagged[row][col]) {
-      return;
     }
 
     this.revealed[row][col] = true;
@@ -234,13 +223,11 @@ class MinesweeperGame {
 
           // If the number of unrevealed cells is equal to the number of mines left, then these cells are mines
           if (unrevealedCells.length > 0 && unrevealedCells.length === this.board[row][col] - flagCount) {
-            unrevealedCells.forEach(([r, c]) => {
-              if (!this.flagged[r][c]) {
-                this.flagged[r][c] = true;
-                this.minesLeft--;
-                flagged = true;
-              }
-            });
+            for (const [r, c] of unrevealedCells) {
+              if (this.minesLeft === 0) return;
+              this.toggleFlag(r, c);
+              flagged = true;
+            }
           }
         }
       }

@@ -766,6 +766,13 @@ export default function Minesweeper() {
       newGame.toggleFlag(row, col);
     } else {
       newGame.reveal(row, col);
+      if (game.firstMove && !newGame.firstMove) {
+        trackEvent(
+          null,
+          EVENTS.Minesweeper.GameStarted,
+          { game: CATEGORIES.Minesweeper, mode: isHexagonal ? "hexagonal" : "classic" }
+        );
+      }
     }
     setGame(newGame);
   };

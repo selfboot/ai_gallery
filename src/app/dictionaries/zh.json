@@ -2792,6 +2792,7 @@
   "target_count": "目标数量",
   "previous": "上一页",
   "next": "下一页",
+  "minesweeper_start_hint": "点开任意一格即可开始。插旗时，电脑上可以右键点格子，手机上可以切换到标记模式再轻点格子。",
   "minesweeper_title": "在线免费扫雷游戏网页版",
   "minesweeper_description": "功能强大的经典扫雷游戏网页版，自定义程度高，方便快捷。支持自定义棋盘大小和雷的数量，支持右键标雷，双击自动排雷等操作。",
   "continue_game": "继续本局",

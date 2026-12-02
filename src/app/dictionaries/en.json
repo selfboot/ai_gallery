@@ -2789,6 +2789,7 @@
   "all_levels": "All Game Maps",
   "previous": "Prev",
   "next": "Next",
+  "minesweeper_start_hint": "Click or tap any cell to start. To place a flag, right-click a cell or turn on Flag Mode and tap it.",
   "minesweeper_title": "Free Online Minesweeper Game",
   "minesweeper_description": "Classic Minesweeper game, supports custom board size, custom mine count, undo operation. Supports marking mines and automatic mine clearing, so have a try?",
   "custom": "Custom",

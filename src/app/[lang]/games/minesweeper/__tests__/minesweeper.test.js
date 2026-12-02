@@ -1,10 +1,56 @@
+/**
+ * @jest-environment-options {"url":"https://gallery.selfboot.cn/en/games/minesweeper"}
+ */
+import { Children } from "react";
+import Layout from "@/app/[lang]/layout";
 import Minesweeper from "../content";
-import { render, fireEvent, waitFor, screen } from "@/app/test_utils";
+import { render, fireEvent, screen } from "@/app/test_utils";
 import { __TEST_HOOKS__ } from "../content";
 
 describe("Minesweeper", () => {
   beforeEach(() => {
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    delete window.gtag;
+    delete window.dataLayer;
+  });
+
+  it("queues one start per board even when the first reveal precedes the GA download", async () => {
+    const layout = await Layout({ params: { lang: "en" } });
+    const scripts = Children.toArray(layout.props.children)
+      .flatMap(section => Children.toArray(section.props.children));
+    const init = scripts.find(element => element.props?.id === "google-analytics-init");
+    const library = scripts.find(element => element.props?.id === "google-analytics");
+    expect(init.props.strategy).toBe("beforeInteractive");
+    expect(library.props.strategy).toBe("lazyOnload");
+
+    // Execute the actual inline bootstrap, leaving the external library unloaded.
+    const bootstrap = document.createElement("script");
+    bootstrap.textContent = init.props.children;
+    document.head.appendChild(bootstrap);
+    bootstrap.remove();
+    expect(window.dataLayer.map(command => command[0])).toEqual(["js", "config"]);
+
+    const { container } = render(<Minesweeper />);
+    const board = container.querySelector("canvas");
+    board.getBoundingClientRect = () => ({ left: 0, top: 0, width: board.width, height: board.height });
+    const startEvents = () => window.dataLayer.filter(([command, name]) => command === "event" && name === "game_started");
+    const corner = { clientX: 1, clientY: 1 };
+    fireEvent.contextMenu(board, corner);
+    fireEvent.click(board, corner);
+    expect(startEvents()).toHaveLength(0);
+
+    const center = { clientX: board.width / 2, clientY: board.height / 2 };
+    fireEvent.click(board, center);
+    fireEvent.click(board, center);
+    expect(startEvents()).toHaveLength(1);
+    expect(startEvents()[0][2]).toMatchObject({ game: "minesweeper", mode: "classic" });
+
+    fireEvent.click(screen.getByRole("button", { name: /restart/i }));
+    fireEvent.click(board, corner);
+    expect(startEvents()).toHaveLength(2);
   });
 
   it("should load and apply saved difficulty settings on mount", async () => {

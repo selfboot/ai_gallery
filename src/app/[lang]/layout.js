@@ -50,6 +50,14 @@ export default async function Layout(props) {
         <link rel="manifest" href="/manifest.json" />
         {/* Favicon links End */}
 
+        <Script id="google-analytics-init" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-Y4WD2DT404');
+          `}
+        </Script>
         <Script id="check-device-and-load-ads" strategy="afterInteractive">
           {`
             (function() {
@@ -72,14 +80,6 @@ export default async function Layout(props) {
             <MobileFooterAd />
           </I18nProvider>
         </div>
-        <Script id="google-analytics-init" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-Y4WD2DT404');
-          `}
-        </Script>
         <Script
           id="google-analytics"
           src="https://www.googletagmanager.com/gtag/js?id=G-Y4WD2DT404"

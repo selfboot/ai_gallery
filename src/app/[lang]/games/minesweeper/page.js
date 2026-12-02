@@ -41,9 +41,12 @@ export default async function MinesweeperPage(props) {
     lang
   } = params;
 
+  const dict = await getDictionary(lang);
+
   return (
     <>
       <PageHeader lang={lang} pathname={`/${lang}/games/minesweeper`} />
+      <p className="mb-4 text-sm leading-relaxed">{dict.minesweeper_start_hint}</p>
       <ScopedI18nProvider locale={lang} scope="games/minesweeper"><Minesweeper lang={lang} /></ScopedI18nProvider>
       <BlogMarkdown lang={lang} directory="src/app/[lang]/games/minesweeper" />
       <CommonComments lang={lang} />
