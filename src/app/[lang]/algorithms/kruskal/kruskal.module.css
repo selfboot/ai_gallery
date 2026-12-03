@@ -11,7 +11,7 @@
   color-scheme: light;
   min-width: 0;
 }
-.lab :is(button, select, textarea):focus-visible { outline: 3px solid #187e96; outline-offset: 2px; }
+.lab :is(button, select, textarea, input):focus-visible { outline: 3px solid #187e96; outline-offset: 2px; }
 .lab :is(button, select) {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 40px; padding: 0 12px; border: 1px solid #cbd7df; border-radius: 8px;
@@ -106,6 +106,34 @@
 .editor p { margin: 0; color: var(--muted); font-size: .8rem; }
 .editor .error { color: #a33920; }
 .editor textarea[aria-invalid="true"] { border-color: #b84e30; }
+.editCanvas { height: clamp(254px, 33cqw, 365px); }
+.stageHeading > button { flex-shrink: 0; white-space: nowrap; }
+.editCanvas .diagram { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.editCanvas [data-edge] { cursor: pointer; }
+.editCanvas [data-vertex] { cursor: grab; touch-action: none; outline: none; }
+.editCanvas [data-vertex]:active { cursor: grabbing; }
+.vertexTarget { fill: transparent; pointer-events: all; }
+.editCanvas [aria-pressed="true"] .vertexTarget { fill: #d0e5fc; }
+.editCanvas [aria-pressed="true"] .disc { stroke: #245fa6; fill: #eaf3ff; stroke-width: 3; }
+.editCanvas [data-vertex]:focus-visible .vertexTarget { stroke: #245fa6; stroke-width: 2; stroke-dasharray: 3 2; }
+.proposedEdge { pointer-events: none; stroke: #3572ad; stroke-width: 3; stroke-dasharray: 7 5; }
+.editFooter { display: grid; gap: 12px; padding: 14px clamp(12px, 2.2cqw, 22px); }
+.editFooter p { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.editActions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.editActions button:disabled, .editor button:disabled { opacity: .45; }
+.lab .editEdgeRow { display: grid; width: 100%; grid-template-columns: 1fr auto auto; gap: 12px; padding: 5px 8px; min-height: 44px; border-color: transparent; text-align: start; }
+.editEdgeRow svg { color: var(--muted); }
+.editor .queueHeader { padding: 0 0 10px; }
+.edgeDialog { position: fixed; inset: 0; margin: auto; width: min(360px, 92vw); max-height: 90dvh; overflow: auto;
+  padding: 20px; border: 1px solid var(--rule); border-radius: 14px; color: var(--ink); background: #fff; box-shadow: 0 12px 52px #182d4133; }
+.edgeDialog::backdrop { background: #152c405e; }
+.edgeDialog form { display: grid; gap: 8px; }
+.edgeDialog h3 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; }
+.edgeDialog label { font-size: .88rem; font-weight: 600; }
+.edgeDialog input { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #afbeca; border-radius: 8px; font: 1rem var(--mono); }
+.edgeDialog input[aria-invalid="true"] { border-color: #b84e30; }
+.edgeDialog p { margin: 0 0 6px; font-size: .8rem; color: var(--muted); }
+.edgeDialog .error, .edgeDialog .remove { color: #a33920; }
 @container (min-width: 710px) {
   .columns { grid-template-columns: minmax(0, 1.85fr) minmax(224px, 1fr); }
 }

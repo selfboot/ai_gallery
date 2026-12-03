@@ -2,43 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDownNarrowWide, Check, ChevronLeft, ChevronRight, Circle, ListOrdered, Network, Pause, Pencil, Play, RotateCcw, X } from "lucide-react";
-import { examples, parseEdges, traceKruskal } from "./kruskal";
+import { examples, traceKruskal } from "./kruskal";
 import GraphDiagram from "./GraphDiagram";
+import GraphEditor from "./GraphEditor";
+import { edgeName, format } from "./labels";
 import styles from "./kruskal.module.css";
-
-const edgeName = edge => edge.from + "–" + edge.to;
-const format = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
-
-function GraphEditor({ graph, t, onApply, onCancel }) {
-  const [count, setCount] = useState(graph.nodes.length);
-  const [text, setText] = useState(graph.edges.map(edge => edge.join(" ")).join("\n"));
-  const [error, setError] = useState("");
-  function submit(event) {
-    event.preventDefault();
-    const result = parseEdges(count, text);
-    if (result.error) {
-      setError(format(t.errors[result.error], { line: result.line, last: String.fromCharCode(64 + count) }));
-      return;
-    }
-    onApply({ ...result, positions: count === graph.nodes.length ? graph.positions : undefined });
-  }
-  return <form id="kruskal-editor" className={styles.editor} onSubmit={submit}>
-    <label className={styles.field}>{t.nodeCount}
-      <select value={count} onChange={event => { setCount(Number(event.target.value)); setError(""); }}>
-        {Array.from({ length: 8 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-      </select>
-    </label>
-    <label className={styles.field} htmlFor="kruskal-edges">{t.edgeList}</label>
-    <textarea id="kruskal-edges" aria-invalid={Boolean(error)} aria-describedby={error ? "kruskal-help kruskal-error" : "kruskal-help"}
-      rows={5} value={text} spellCheck={false} onChange={event => { setText(event.target.value); setError(""); }} />
-    <p id="kruskal-help">{t.editorHelp}</p>
-    {error && <p id="kruskal-error" role="alert" className={styles.error}>{error}</p>}
-    <div className={styles.actions}>
-      <button type="submit" className={styles.primary}>{t.apply}</button>
-      <button type="button" onClick={onCancel}>{t.cancel}</button>
-    </div>
-  </form>;
-}
 
 export default function KruskalVisualizer({ labels: t }) {
   const [scenario, setScenario] = useState("villages");
@@ -102,15 +70,14 @@ export default function KruskalVisualizer({ labels: t }) {
         </select>
       </label>
       <button type="button" ref={editButton} aria-expanded={editing} aria-controls={editing ? "kruskal-editor" : undefined} onClick={() => { setPlaying(false); setEditing(!editing); }}>
-        <Pencil size={15} aria-hidden="true" />{t.edit}
+        {editing ? <X size={15} aria-hidden="true" /> : <Pencil size={15} aria-hidden="true" />}{editing ? t.cancelEdit : t.edit}
       </button>
     </div>
-    {editing && <GraphEditor graph={graph} t={t} onCancel={() => { setEditing(false); editButton.current.focus(); }} onApply={value => {
+    {editing ? <GraphEditor graph={graph} t={t} onCancel={() => { setEditing(false); editButton.current.focus(); }} onApply={value => {
       setCustomGraph(value);
       changeScenario("custom");
       editButton.current.focus();
-    }} />}
-    <div className={styles.columns}>
+    }} /> : <div className={styles.columns}>
       <div className={styles.stage}>
         <div className={styles.stageHeading}>
           <div><h2><Network size={21} aria-hidden="true" />{t.graph}</h2>
@@ -177,6 +144,6 @@ export default function KruskalVisualizer({ labels: t }) {
           <p>{format(t.chosenCount, { count: step.chosen.length })}</p>
         </div>
       </aside>
-    </div>
+    </div>}
   </section>;
 }

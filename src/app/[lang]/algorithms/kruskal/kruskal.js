@@ -1,4 +1,4 @@
-const letters = "ABCDEFGH";
+export const vertexNames = "ABCDEFGH";
 
 export const examples = {
   villages: {
@@ -23,24 +23,37 @@ export const examples = {
   },
 };
 
+export function nodePosition(graph, index) {
+  if (graph.positions?.[index]) return graph.positions[index];
+  if (graph.nodes.length === 1) return [0.5, 0.5];
+  const angle = -Math.PI / 2 + 2 * Math.PI * index / graph.nodes.length;
+  return [0.5 + 0.39 * Math.cos(angle), 0.5 + 0.36 * Math.sin(angle)];
+}
+
+export function parseWeight(text) {
+  const value = text.trim().normalize("NFKC").replaceAll("−", "-");
+  return /^[+-]?\d+$/.test(value) && Math.abs(Number(value)) <= 999 ? Number(value) || 0 : null;
+}
+
 export function parseEdges(count, text) {
-  const nodes = [...letters.slice(0, count)];
+  const nodes = [...vertexNames.slice(0, count)];
   const edges = [];
   const seen = new Set();
   const lines = text.split(/\r?\n/);
   for (const [index, raw] of lines.entries()) {
     if (!raw.trim()) continue;
-    const fields = raw.trim().normalize("NFKC").toUpperCase().replaceAll("−", "-").split(/[\s,]+/);
+    const fields = raw.trim().normalize("NFKC").toUpperCase().split(/[\s,]+/);
     const [from, to, value] = fields;
     const line = index + 1;
     if (fields.length !== 3) return { error: "format", line };
     if (!nodes.includes(from) || !nodes.includes(to)) return { error: "node", line };
     if (from === to) return { error: "loop", line };
-    if (!/^[+-]?\d+$/.test(value) || Math.abs(Number(value)) > 999) return { error: "weight", line };
+    const weight = parseWeight(value);
+    if (weight === null) return { error: "weight", line };
     const [a, b] = [from, to].sort();
     if (seen.has(a + b)) return { error: "duplicate", line };
     seen.add(a + b);
-    edges.push([a, b, Number(value) || 0]);
+    edges.push([a, b, weight]);
   }
   return { nodes, edges };
 }
@@ -56,11 +69,15 @@ function treePath(neighbors, from, to, previous) {
   return [];
 }
 
-export function traceKruskal({ nodes, edges }) {
-  const sorted = edges.map(([a, b, weight]) => {
+export function sortEdges(edges) {
+  return edges.map(([a, b, weight]) => {
     const [from, to] = [a, b].sort();
     return { from, to, weight, id: from + to };
   }).sort((a, b) => a.weight - b.weight || a.id.localeCompare(b.id, "en"));
+}
+
+export function traceKruskal({ nodes, edges }) {
+  const sorted = sortEdges(edges);
   const parent = new Map(nodes.map(node => [node, node]));
   const size = new Map(nodes.map(node => [node, 1]));
   const neighbors = new Map(nodes.map(node => [node, []]));

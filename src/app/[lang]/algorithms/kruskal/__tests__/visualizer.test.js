@@ -47,6 +47,7 @@ test("clicking a candidate, stepping back and replaying keep the graph and resul
 test("editing reports errors, applies a new graph and preserves it when switching examples", () => {
   render(<KruskalVisualizer labels={labels} />);
   fireEvent.click(button("Edit graph"));
+  fireEvent.click(button("Edge list"));
   const input = screen.getByLabelText("Undirected edges and weights");
   fireEvent.change(input, { target: { value: "A B 1\nB A 2" } });
   fireEvent.click(button("Apply and restart"));
@@ -61,5 +62,6 @@ test("editing reports errors, applies a new graph and preserves it when switchin
   fireEvent.change(select, { target: { value: "custom" } });
   expect(screen.getByText("Step 0 / 1")).toBeVisible();
   fireEvent.click(button("Edit graph"));
+  fireEvent.click(button("Edge list"));
   expect(screen.getByLabelText("Undirected edges and weights")).toHaveValue("A B -4");
 });

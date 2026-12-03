@@ -15,9 +15,15 @@ Pause at step three. The highlighted **A → B → C** route already connects th
 
 [![Four steps in the village network. Skipping A–C keeps the cost at 3, then connecting D brings it to 7.](/images/algorithms/kruskal/en/villages.webp)](/images/algorithms/kruskal/en/villages.animated.webp)
 
+### Draw your own graph on the canvas
+
+Choose **Edit graph** to change the current example or **Start from blank** to draw a new one. Click three empty spots to place A, B and C. Select A and then B, enter a weight of 2, and choose **Save edge**. Add B–C with weight 1 and A–C with weight 5. Drag C to a new spot and watch its two edges follow it with their weights intact.
+
+Choose **Apply and restart** and play the result. The algorithm picks B–C and then A–B for a total cost of **3**. The canvas holds up to eight vertices. For bulk input, switch to **Edge list**, paste one edge per line and use **Back to canvas** to adjust the layout.
+
 ### Change a weight and predict which edge gets replaced
 
-Open **Edit graph** and change `A C 3` to `A C 0`. Keep the other three lines and choose **Apply and restart**. A–C now comes first, followed by A–B. When B–C comes up, the existing route is **B → A → C**. The tree uses A–C, A–B and C–D, lowering its total cost from 7 to **5**. Negative weights also work and are considered in ascending numerical order.
+Return to **Four villages** and open **Edit graph**. Click the 3 on A–C, change it to 0, save the edge and apply the graph. A–C now comes first, followed by A–B. When B–C comes up, the existing route is **B → A → C**. The tree uses A–C, A–B and C–D, lowering its total cost from 7 to **5**. Negative weights also work and are considered in ascending numerical order.
 
 ### Why is the greedy choice safe?
 
