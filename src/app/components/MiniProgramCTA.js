@@ -44,9 +44,9 @@ export default function MiniProgramCTA({
   }, [isOpen]);
 
   const buttonClasses = clsx(
-    "inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+    "inline-flex min-h-9 items-center justify-center rounded-full px-3 py-1 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 md:px-5 md:py-2",
     {
-      primary: "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-600 focus-visible:ring-offset-white",
+      primary: "text-blue-700 hover:bg-blue-50 focus-visible:ring-blue-600 focus-visible:ring-offset-white md:bg-blue-600 md:text-white md:hover:bg-blue-700",
       light: "bg-white text-blue-600 hover:bg-blue-100 focus-visible:ring-white focus-visible:ring-offset-blue-600/40",
     }[variant] || "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-600 focus-visible:ring-offset-white"
   );
@@ -56,13 +56,13 @@ export default function MiniProgramCTA({
       <button
         type="button"
         onClick={handleOpen}
-        className={clsx(buttonClasses, "w-full sm:w-auto shadow-sm sm:shadow-none")}
+        className={buttonClasses}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={isOpen ? dialogId : undefined}
       >
-        <span className="sm:hidden">{buttonMobileLabel || buttonLabel}</span>
-        <span className="hidden sm:inline">{buttonLabel}</span>
+        <span className="md:hidden">{buttonMobileLabel || buttonLabel}</span>
+        <span className="hidden md:inline">{buttonLabel}</span>
       </button>
 
       {isOpen ? (

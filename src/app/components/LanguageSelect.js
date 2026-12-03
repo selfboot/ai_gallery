@@ -28,7 +28,7 @@ export default function ClientLanguageSelect({ currentLang, languageOptions }) {
       aria-label="Select language"
       value={currentLang}
       onChange={handleLanguageChange}
-      className="bg-white text-right text-gray-900 focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+      className="block min-h-9 w-full rounded-md bg-white px-1 text-sm text-gray-600 focus:border-blue-500 focus:ring-blue-500 md:p-2.5 md:text-right md:text-base md:text-gray-900"
     >
       {Object.entries(languageOptions).map(([code, name]) => (
         <option key={code} value={code}>
