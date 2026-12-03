@@ -65,3 +65,75 @@ test("editing reports errors, applies a new graph and preserves it when switchin
   fireEvent.click(button("Edge list"));
   expect(screen.getByLabelText("Undirected edges and weights")).toHaveValue("A B -4");
 });
+
+test("generating restarts the timer, checks every candidate and replays the same large graph", () => {
+  jest.useFakeTimers();
+  try {
+    render(<KruskalVisualizer labels={labels} />);
+    const choose = (name, value) => fireEvent.change(screen.getByLabelText(name), { target: { value } });
+    choose("Vertices", "24");
+    choose("Edge density", "dense");
+    choose("Speed", "4");
+    fireEvent.click(button("Generate & play"));
+    expect(screen.getByLabelText("Example")).toHaveValue("random");
+    expect(screen.getByText("24 vertices · 53 candidate edges")).toBeVisible();
+    act(() => jest.advanceTimersByTime(200));
+    fireEvent.click(button("Generate & play"));
+    act(() => jest.advanceTimersByTime(100));
+    expect(screen.getByText("Step 0 / 53")).toBeVisible();
+    act(() => jest.advanceTimersByTime(140));
+    fireEvent.click(button("Pause"));
+    act(() => jest.advanceTimersByTime(2000));
+    expect(screen.getByText("Step 1 / 53")).toBeVisible();
+
+    const candidates = () => screen.getByRole("complementary", { name: "Candidate edges" }).querySelectorAll("ol button");
+    const weights = () => Array.from(candidates(), row => [row.children[0].textContent, row.children[1].textContent]);
+    const graphWeights = weights();
+    fireEvent.click(button("Play"));
+    for (let i = 1; i < 53; i++) act(() => jest.advanceTimersByTime(240));
+    expect(screen.getByText("Minimum spanning tree complete")).toBeVisible();
+    expect(screen.getByText("Edges selected: 23")).toBeVisible();
+    expect(candidates()[52]).toHaveAttribute("aria-current", "step");
+    expect(button("Next step")).toBeDisabled();
+    fireEvent.click(button("Replay"));
+    expect(screen.getByText("Step 0 / 53")).toBeVisible();
+    expect(weights()).toEqual(graphWeights);
+    choose("Example", "villages");
+    choose("Example", "random");
+    act(() => jest.advanceTimersByTime(2000));
+    expect(screen.getByText("Step 0 / 53")).toBeVisible();
+    expect(weights()).toEqual(graphWeights);
+
+    fireEvent.click(button("Edit graph"));
+    fireEvent.click(button("Edge list"));
+    expect(screen.getByLabelText("Vertices")).toHaveValue("24");
+    expect(screen.getByLabelText("Undirected edges and weights").value.trim().split("\n")).toHaveLength(53);
+    fireEvent.click(button("Apply and restart"));
+    expect(screen.getByLabelText("Example")).toHaveValue("custom");
+    expect(weights()).toEqual(graphWeights);
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test("the 100-vertex preset plays through its last candidate at 16×", () => {
+  jest.useFakeTimers();
+  try {
+    render(<KruskalVisualizer labels={labels} />);
+    fireEvent.change(screen.getByLabelText("Vertices"), { target: { value: "100" } });
+    fireEvent.change(screen.getByLabelText("Edge density"), { target: { value: "dense" } });
+    fireEvent.change(screen.getByLabelText("Speed"), { target: { value: "16" } });
+    fireEvent.click(button("Generate & play"));
+    const rows = screen.getByRole("complementary", { name: "Candidate edges" }).querySelectorAll("ol button");
+    expect(rows).toHaveLength(261);
+    expect(screen.getByRole("img").querySelectorAll("[data-vertex]")).toHaveLength(100);
+    fireEvent.click(rows[259]);
+    fireEvent.click(button("Play"));
+    act(() => jest.advanceTimersByTime(60));
+    expect(screen.getByText("Step 261 / 261")).toBeVisible();
+    expect(screen.getByText("Edges selected: 99")).toBeVisible();
+    expect(button("Replay")).toBeEnabled();
+  } finally {
+    jest.useRealTimers();
+  }
+});

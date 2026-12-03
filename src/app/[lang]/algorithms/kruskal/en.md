@@ -15,11 +15,17 @@ Pause at step three. The highlighted **A → B → C** route already connects th
 
 [![Four steps in the village network. Skipping A–C keeps the cost at 3, then connecting D brings it to 7.](/images/algorithms/kruskal/en/villages.webp)](/images/algorithms/kruskal/en/villages.animated.webp)
 
+### Generate a random weighted graph and play every edge
+
+Choose **Vertices** and **Edge density**, then select **Generate & play**. Each graph connects 4 to 100 vertices with random integer weights from 1 to 99. Try **100 vertices and Dense** for a run with 261 candidates. When the 99th edge is accepted, every vertex is connected. Keep watching to see the cycle each remaining candidate would close.
+
+With more than 24 vertices, use **Zoom in** to inspect vertex names and the current edge weight. Pause and drag empty space to explore, or use **Fit graph** to see the whole tree. Play at 8× or 16× for an overview, then select any candidate to revisit its decision. **Replay** repeats the same graph and weights.
+
 ### Draw your own graph on the canvas
 
 Choose **Edit graph** to change the current example or **Start from blank** to draw a new one. Click three empty spots to place A, B and C. Select A and then B, enter a weight of 2, and choose **Save edge**. Add B–C with weight 1 and A–C with weight 5. Drag C to a new spot and watch its two edges follow it with their weights intact.
 
-Choose **Apply and restart** and play the result. The algorithm picks B–C and then A–B for a total cost of **3**. The canvas holds up to eight vertices. For bulk input, switch to **Edge list**, paste one edge per line and use **Back to canvas** to adjust the layout.
+Choose **Apply and restart** and play the result. The algorithm picks B–C and then A–B for a total cost of **3**. The canvas holds up to 100 vertices, named A through Z and then AA through CV. To enter edges in bulk, switch to **Edge list** and paste one per line. For example, `AA CV 7` connects AA and CV with weight 7.
 
 ### Change a weight and predict which edge gets replaced
 
@@ -29,7 +35,7 @@ Return to **Four villages** and open **Edit graph**. Click the 3 on A–C, chang
 
 Kruskal sorts the edges by weight. It accepts an edge when its endpoints belong to different components. Think of the boundary around one of those components. The current edge is among the lightest that cross the boundary. If an optimal tree omits it, adding it forms a cycle. Another edge on that cycle crosses the same boundary and can be removed without increasing the total. Each accepted edge therefore keeps an optimal completion possible. [Princeton Algorithms on minimum spanning trees](https://algs4.cs.princeton.edu/43mst/index.php)
 
-The visualizer uses **union-find** to track components and follows the selected edges to show the existing route when it skips a cycle. For a connected graph with V vertices, the tree is complete after **V − 1** edges have been selected. Any remaining candidates are marked **Not needed**.
+The visualizer uses **union-find** to track components and follows the selected edges to show the existing route when it skips a cycle. For a connected graph with V vertices, the tree is complete after **V − 1** edges have been selected. The built-in examples and custom graphs stop here and mark the remaining candidates **Not needed**.
 
 ### What happens with equal weights or disconnected vertices?
 

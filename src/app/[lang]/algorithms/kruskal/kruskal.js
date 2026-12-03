@@ -1,4 +1,19 @@
-export const vertexNames = "ABCDEFGH";
+import { columnLabel } from "@/app/utils/columnLabel";
+
+export const vertexNames = Array.from({ length: 100 }, (_, i) => columnLabel(i + 1));
+
+// Keep equal-weight ties in vertex order: A ... Z, AA ... CV.
+function compareVertices(a, b) {
+  return a.length - b.length || a.localeCompare(b, "en");
+}
+
+export function orderedEndpoints(a, b) {
+  return compareVertices(a, b) <= 0 ? [a, b] : [b, a];
+}
+
+function edgeId(from, to) {
+  return from + "-" + to;
+}
 
 export const examples = {
   villages: {
@@ -26,6 +41,11 @@ export const examples = {
 export function nodePosition(graph, index) {
   if (graph.positions?.[index]) return graph.positions[index];
   if (graph.nodes.length === 1) return [0.5, 0.5];
+  if (graph.nodes.length > 24) {
+    const columns = Math.ceil(Math.sqrt(graph.nodes.length));
+    const rows = Math.ceil(graph.nodes.length / columns);
+    return [(index % columns + 0.5) / columns, (Math.floor(index / columns) + 0.5) / rows];
+  }
   const angle = -Math.PI / 2 + 2 * Math.PI * index / graph.nodes.length;
   return [0.5 + 0.39 * Math.cos(angle), 0.5 + 0.36 * Math.sin(angle)];
 }
@@ -36,7 +56,7 @@ export function parseWeight(text) {
 }
 
 export function parseEdges(count, text) {
-  const nodes = [...vertexNames.slice(0, count)];
+  const nodes = vertexNames.slice(0, count);
   const edges = [];
   const seen = new Set();
   const lines = text.split(/\r?\n/);
@@ -50,9 +70,10 @@ export function parseEdges(count, text) {
     if (from === to) return { error: "loop", line };
     const weight = parseWeight(value);
     if (weight === null) return { error: "weight", line };
-    const [a, b] = [from, to].sort();
-    if (seen.has(a + b)) return { error: "duplicate", line };
-    seen.add(a + b);
+    const [a, b] = orderedEndpoints(from, to);
+    const id = edgeId(a, b);
+    if (seen.has(id)) return { error: "duplicate", line };
+    seen.add(id);
     edges.push([a, b, weight]);
   }
   return { nodes, edges };
@@ -71,12 +92,12 @@ function treePath(neighbors, from, to, previous) {
 
 export function sortEdges(edges) {
   return edges.map(([a, b, weight]) => {
-    const [from, to] = [a, b].sort();
-    return { from, to, weight, id: from + to };
-  }).sort((a, b) => a.weight - b.weight || a.id.localeCompare(b.id, "en"));
+    const [from, to] = orderedEndpoints(a, b);
+    return { from, to, weight, id: edgeId(from, to) };
+  }).sort((a, b) => a.weight - b.weight || compareVertices(a.from, b.from) || compareVertices(a.to, b.to));
 }
 
-export function traceKruskal({ nodes, edges }) {
+export function traceKruskal({ nodes, edges }, { checkAllEdges = false } = {}) {
   const sorted = sortEdges(edges);
   const parent = new Map(nodes.map(node => [node, node]));
   const size = new Map(nodes.map(node => [node, 1]));
@@ -101,22 +122,21 @@ export function traceKruskal({ nodes, edges }) {
 
   const steps = [snapshot(null, [])];
   for (const edge of sorted) {
-    if (chosen.length === nodes.length - 1) break;
+    if (!checkAllEdges && chosen.length === nodes.length - 1) break;
     let a = find(edge.from);
     let b = find(edge.to);
-    let path = [];
     if (a === b) {
-      path = treePath(neighbors, edge.from, edge.to);
-    } else {
-      if (size.get(a) < size.get(b)) [a, b] = [b, a];
-      parent.set(b, a);
-      size.set(a, size.get(a) + size.get(b));
-      neighbors.get(edge.from).push(edge.to);
-      neighbors.get(edge.to).push(edge.from);
-      chosen.push(edge.id);
-      cost += edge.weight;
+      steps.push({ ...steps.at(-1), edge, path: treePath(neighbors, edge.from, edge.to) });
+      continue;
     }
-    steps.push(snapshot(edge, path));
+    if (size.get(a) < size.get(b)) [a, b] = [b, a];
+    parent.set(b, a);
+    size.set(a, size.get(a) + size.get(b));
+    neighbors.get(edge.from).push(edge.to);
+    neighbors.get(edge.to).push(edge.from);
+    chosen.push(edge.id);
+    cost += edge.weight;
+    steps.push(snapshot(edge, []));
   }
   return { sorted, steps };
 }

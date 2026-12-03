@@ -226,6 +226,7 @@
         "max_heap",
         "max_level",
         "mayExist",
+        "medium",
         "migratingTo",
         "minCoins",
         "min_heap",
@@ -780,7 +781,9 @@
         "kruskal",
         "kruskal_description",
         "kruskal_title",
+        "medium",
         "node",
+        "random",
         "submit",
         "weight"
       ],

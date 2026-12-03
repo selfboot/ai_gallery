@@ -38,7 +38,7 @@ async page => {
     check(await vertex("A").getAttribute("aria-pressed") === "true" && await editor.getByRole("dialog").count() === 0, "Drag selected a second endpoint");
     const attached = await canvas.evaluate(svg => {
       const b = svg.querySelector('[data-vertex="B"]').transform.baseVal.getItem(0).matrix;
-      const edge = svg.querySelector('line[data-edge="AB"]');
+      const edge = svg.querySelector('line[data-edge="A-B"]');
       return Math.abs(edge.x2.baseVal.value - b.e) < 0.01 && Math.abs(edge.y2.baseVal.value - b.f) < 0.01;
     });
     check(attached, "Edge detached from its vertex");

@@ -418,7 +418,7 @@
   "bplustree_description": "Insert a key to split a leaf, watch a separator enter the parent, then follow the leaf links through a range scan.",
   "huffman_title": "Huffman Coding Visualizer",
   "kruskal_title": "Kruskal’s Minimum Spanning Tree Visualizer",
-  "kruskal_description": "Connect four villages at the lowest total cost and see which edges would form a cycle. Choose Edit graph to place vertices, draw edges and set their weights on the canvas.",
+  "kruskal_description": "Connect four villages at the lowest total cost, draw your own network, or generate a random weighted graph with up to 100 vertices. Play Kruskal’s algorithm to see which edges join the tree and which would form cycles.",
   "huffman_description": "Watch each symbol turn into bits, decode the stream and compare the Huffman payload with fixed-width or UTF-8 text. Try BANANA, a longer English or Chinese passage, or your own text.",
   "avltree_title": "AVL Tree Visualization: Dynamic Balancing and Rotations",
   "avltree_description": "Interactive AVL tree visualizer focused on dynamic balancing after insert/delete, with step-by-step LL/LR/RR/RL rotations, balance factor updates, and subtree reconnection.",
@@ -3447,7 +3447,7 @@
     },
     "kruskal": {
       "title": "Kruskal’s Algorithm Visualizer | Minimum Spanning Tree Step by Step",
-      "description": "Draw a weighted graph and build its minimum spanning tree with Kruskal’s algorithm. Place vertices, set edge weights and watch each accepted edge or rejected cycle.",
+      "description": "Draw a weighted graph or generate a random network of up to 100 vertices. Watch Kruskal’s algorithm build the minimum spanning tree and trace each rejected cycle.",
       "keywords": "Kruskal algorithm visualizer,minimum spanning tree visualization,MST animation,minimum spanning forest,cycle detection"
     },
     "huffman": {

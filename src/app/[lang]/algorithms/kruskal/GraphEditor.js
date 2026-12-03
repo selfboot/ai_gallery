@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ListOrdered, Network, Pencil } from "lucide-react";
 import GraphDiagram from "./GraphDiagram";
-import { nodePosition, parseEdges, parseWeight, sortEdges, vertexNames } from "./kruskal";
+import { nodePosition, orderedEndpoints, parseEdges, parseWeight, sortEdges, vertexNames } from "./kruskal";
 import { edgeName, format } from "./labels";
 import styles from "./kruskal.module.css";
 
@@ -58,11 +58,11 @@ export default function GraphEditor({ graph, t, onApply, onCancel }) {
   const [first, setFirst] = useState(null);
   const [pair, setPair] = useState(null);
   const sorted = useMemo(() => sortEdges(draft.edges), [draft.edges]);
-  const editingEdge = pair && sorted.find(edge => edge.id === pair.join(""));
+  const editingEdge = pair && sorted.find(edge => edge.from === pair[0] && edge.to === pair[1]);
 
   function openEdge(a, b) {
     setFirst(null);
-    setPair([a, b].sort());
+    setPair(orderedEndpoints(a, b));
   }
   function select(id) {
     if (id && first && first !== id) openEdge(first, id);
@@ -103,7 +103,22 @@ export default function GraphEditor({ graph, t, onApply, onCancel }) {
       setError(format(t.errors[result.error], { line: result.line, last: vertexNames[list.count - 1] }));
       return null;
     }
-    return { ...result, positions: result.nodes.map((_, i) => draft.positions[i] ?? nodePosition(result, i)) };
+    const positions = draft.positions.slice(0, result.nodes.length);
+    if (positions.length < result.nodes.length) {
+      const available = result.nodes.map((_, i) => nodePosition(result, i));
+      // Reserve the nearest layout slot for each existing vertex before placing new ones.
+      for (const [x, y] of positions) {
+        let nearest = 0;
+        let distance = Infinity;
+        available.forEach(([u, v], i) => {
+          const d = (u - x) ** 2 + (v - y) ** 2;
+          if (d < distance) { nearest = i; distance = d; }
+        });
+        available.splice(nearest, 1);
+      }
+      positions.push(...available);
+    }
+    return { ...result, positions };
   }
 
   if (list) return <form id="kruskal-editor" className={styles.editor} onSubmit={event => {
@@ -121,7 +136,7 @@ export default function GraphEditor({ graph, t, onApply, onCancel }) {
     <label className={styles.field}>{t.nodeCount}
       <select value={list.count} onChange={event => { setList({ ...list, count: Number(event.target.value) }); setError(""); }}>
         {list.count === 0 && <option value={0}>0</option>}
-        {[...vertexNames].map((id, i) => <option key={id} value={i + 1}>{i + 1}</option>)}
+        {vertexNames.map((id, i) => <option key={id} value={i + 1}>{i + 1}</option>)}
       </select>
     </label>
     <label className={styles.field} htmlFor="kruskal-edges">{t.edgeList}</label>
@@ -136,7 +151,7 @@ export default function GraphEditor({ graph, t, onApply, onCancel }) {
   </form>;
 
   const hint = first ? format(t.chooseEnd, { vertex: first })
-    : draft.nodes.length === vertexNames.length ? t.vertexLimit : t.canvasHelp;
+    : draft.nodes.length === vertexNames.length ? format(t.vertexLimit, { count: vertexNames.length }) : t.canvasHelp;
 
   return <div id="kruskal-editor" className={styles.columns}>
     <div className={styles.stage}>

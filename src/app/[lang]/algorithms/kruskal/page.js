@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
     imageWidth: 1600,
     imageHeight: 900,
     publishedDate: "2026-12-02T04:00:00.000Z",
-    updatedDate: "2026-12-02T14:40:00.000Z",
+    updatedDate: "2026-12-03T04:46:00.000Z",
   });
 }
 

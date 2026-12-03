@@ -1,3 +1,7 @@
+import { columnLabel } from "@/app/utils/columnLabel";
+
+export { columnLabel };
+
 export function getCellText(value) {
   if (value === null || value === undefined) {
     return "";
@@ -8,19 +12,6 @@ export function getCellText(value) {
   }
 
   return String(value);
-}
-
-export function columnLabel(columnNumber) {
-  let current = columnNumber;
-  let label = "";
-
-  while (current > 0) {
-    const mod = (current - 1) % 26;
-    label = String.fromCharCode(65 + mod) + label;
-    current = Math.floor((current - mod) / 26);
-  }
-
-  return label;
 }
 
 export function detectColumns(rows) {

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import KruskalVisualizer from "../content";
+import { vertexNames } from "../kruskal";
 import labels from "../en.json";
 
 // jsdom has SVG geometry and dialog markup, but does not implement pointer capture or modal display.
@@ -89,7 +90,7 @@ test("drag clamps coordinates and never selects an endpoint, adds a vertex, or c
   fireEvent.keyDown(vertex("B"), { key: "Enter" });
   saveWeight("5");
   fireEvent.keyDown(vertex("B"), { key: "ArrowLeft" });
-  expect(Number(canvas().querySelector('line[data-edge="AB"]').getAttribute("x2"))).toBeCloseTo(477);
+  expect(Number(canvas().querySelector('line[data-edge="A-B"]').getAttribute("x2"))).toBeCloseTo(477);
   expect(button(/Edit A–B, Weight 5/)).toBeVisible();
   fireEvent.click(button("Apply and restart"));
   fireEvent.click(button("Next step"));
@@ -108,11 +109,12 @@ test("preserves existing positions between editors, blocks invalid text, and can
   fireEvent.click(button("Back to canvas"));
   expect(screen.getByRole("alert")).toHaveTextContent("Line 2");
   fireEvent.change(input, { target: { value: "A B -3" } });
-  fireEvent.change(screen.getByLabelText(labels.nodeCount), { target: { value: "8" } });
+  fireEvent.change(screen.getByLabelText(labels.nodeCount), { target: { value: String(vertexNames.length) } });
   fireEvent.click(button("Back to canvas")); measure();
   tap(canvas(), 30, 30);
   expect(vertex("A")).toHaveAttribute("transform", position);
-  expect(canvas().querySelectorAll("[data-vertex]")).toHaveLength(8);
+  expect(canvas().querySelectorAll("[data-vertex]")).toHaveLength(vertexNames.length);
+  expect(screen.getByRole("status")).toHaveTextContent("All 100 vertices");
   fireEvent.click(button(/Edit A–B, Weight -3/));
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Remove edge" }));
   expect(canvas().querySelectorAll("line[data-edge]")).toHaveLength(0);
@@ -132,4 +134,26 @@ test("dismissing a weight dialog returns keyboard focus to its edge", () => {
   within(dialog).getByRole("textbox").focus();
   fireEvent(dialog, new Event("cancel", { cancelable: true }));
   expect(edge).toHaveFocus();
+});
+
+test("canvas taps edit the full endpoint names in a 100-vertex graph", () => {
+  render(<KruskalVisualizer labels={labels} />);
+  edit();
+  fireEvent.click(button("Edge list"));
+  fireEvent.change(screen.getByLabelText(labels.nodeCount), { target: { value: "100" } });
+  fireEvent.change(screen.getByLabelText(labels.edgeList), { target: { value: "A BC 2\nC AB 3\nAA CV 4" } });
+  fireEvent.click(button("Back to canvas")); measure();
+  tap(canvas().querySelector('line[data-edge="AA-CV"]'), 80, 60);
+  expect(screen.getByRole("dialog")).toHaveAccessibleName("Edit AA–CV");
+  saveWeight("-4");
+  tap(vertex("BC"), 100, 60); tap(vertex("A"), 70, 70);
+  saveWeight("6");
+  fireEvent.click(button("Zoom in"));
+  expect(button("Fit graph")).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(button("Edge list"));
+  const lines = screen.getByLabelText(labels.edgeList).value.split("\n");
+  expect(lines.sort()).toEqual(["A BC 6", "AA CV -4", "C AB 3"]);
+  fireEvent.click(button("Apply and restart"));
+  fireEvent.click(button(/C–AB/));
+  expect(screen.getByText("Total cost").parentElement).toHaveTextContent("-1");
 });
