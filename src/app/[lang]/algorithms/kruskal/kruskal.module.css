@@ -53,7 +53,9 @@
 .pastSkip { stroke: #9da6ad; stroke-width: 1.7; stroke-dasharray: 5 5; }
 .cyclePath { stroke: #f2c071; stroke-width: 11; }
 .diagram text { font: 650 14px var(--mono); fill: var(--ink); text-anchor: middle; }
+.diagram g[data-edge] text { font-size: var(--weight-font); }
 .weight rect, .keptWeight rect, .skipWeight rect { stroke-width: 1; }
+.diagram g[aria-current="step"] rect { stroke-width: 2; }
 .weight rect { fill: #fff; stroke: #adbdc9; }
 .keptWeight rect { fill: #e5f6ee; stroke: #66a99b; }
 .skipWeight rect { fill: #fff2db; stroke: #c88b43; }
@@ -64,7 +66,7 @@
 .linkedNode .disc { fill: #dbf0e6; stroke: var(--teal); }
 .linkedNode text { fill: #124f48; }
 .node text, .linkedNode text { font-size: var(--node-font, 16px); }
-.weightLeader { stroke: #657a86; stroke-width: 1; }
+.weightLeader { fill: none; stroke: #657a86; stroke-width: 1; }
 .halo { fill: #c5eade; } .skipHalo { fill: #fae7c6; }
 .legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 16px; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
 .legend span, .queueHeader > span, .yes, .no, .pending { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .76rem; }

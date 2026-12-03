@@ -19,7 +19,7 @@ Pause at step three. The highlighted **A → B → C** route already connects th
 
 Choose **Vertices** and **Edge density**, then select **Generate & play**. Each graph connects 4 to 100 vertices with random integer weights from 1 to 99. Try **100 vertices and Dense** for a run with 261 candidates. When the 99th edge is accepted, every vertex is connected. Keep watching to see the cycle each remaining candidate would close.
 
-With more than 24 vertices, use **Zoom in** to inspect vertex names and the current edge weight. Pause and drag empty space to explore, or use **Fit graph** to see the whole tree. Play at 8× or 16× for an overview, then select any candidate to revisit its decision. **Replay** repeats the same graph and weights.
+The number on each edge is its weight. During playback, the current weight turns green when the algorithm takes the edge and amber when it skips it. Compare it with the weights of nearby edges. On a busy graph, use **Zoom in** for a closer look. Pause and drag empty space to explore, or use **Fit graph** to see the whole tree. Play at 8× or 16× for an overview, then select any candidate to revisit its decision. **Replay** repeats the same graph and weights.
 
 ### Draw your own graph on the canvas
 

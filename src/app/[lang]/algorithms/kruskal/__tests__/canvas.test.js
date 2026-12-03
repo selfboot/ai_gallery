@@ -59,6 +59,7 @@ test("draws a graph from scratch, updates reversed edges once, and plays the dra
   tap(vertex("B"), 220, 100); tap(vertex("C"), 400, 175); saveWeight("0");
   tap(vertex("A"), 70, 70); tap(vertex("C"), 400, 175); saveWeight("7");
   expect(canvas().querySelectorAll("line[data-edge]")).toHaveLength(3);
+  expect(Array.from(canvas().querySelectorAll("g[data-edge] text"), text => text.textContent)).toEqual(["-2", "0", "7"]);
   fireEvent.click(button("Apply and restart"));
   fireEvent.click(button("Next step")); fireEvent.click(button("Next step"));
   expect(screen.getByText("Minimum spanning tree complete")).toBeVisible();
@@ -143,10 +144,13 @@ test("canvas taps edit the full endpoint names in a 100-vertex graph", () => {
   fireEvent.change(screen.getByLabelText(labels.nodeCount), { target: { value: "100" } });
   fireEvent.change(screen.getByLabelText(labels.edgeList), { target: { value: "A BC 2\nC AB 3\nAA CV 4" } });
   fireEvent.click(button("Back to canvas")); measure();
-  tap(canvas().querySelector('line[data-edge="AA-CV"]'), 80, 60);
+  expect(canvas().querySelectorAll("g[data-edge] text")).toHaveLength(3);
+  tap(canvas().querySelector('g[data-edge="AA-CV"] text'), 80, 60);
   expect(screen.getByRole("dialog")).toHaveAccessibleName("Edit AA–CV");
   saveWeight("-4");
-  tap(vertex("BC"), 100, 60); tap(vertex("A"), 70, 70);
+  tap(vertex("BC"), 100, 60);
+  expect(canvas().querySelector('g[data-edge="AA-CV"] text')).toHaveTextContent("-4");
+  tap(vertex("A"), 70, 70);
   saveWeight("6");
   fireEvent.click(button("Zoom in"));
   expect(button("Fit graph")).toHaveAttribute("aria-pressed", "true");

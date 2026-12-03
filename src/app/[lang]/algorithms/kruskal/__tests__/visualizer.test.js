@@ -116,7 +116,7 @@ test("generating restarts the timer, checks every candidate and replays the same
   }
 });
 
-test("the 100-vertex preset plays through its last candidate at 16×", () => {
+test("all 261 weights stay on their edges from the first step through the last at 16×", () => {
   jest.useFakeTimers();
   try {
     render(<KruskalVisualizer labels={labels} />);
@@ -126,12 +126,25 @@ test("the 100-vertex preset plays through its last candidate at 16×", () => {
     fireEvent.click(button("Generate & play"));
     const rows = screen.getByRole("complementary", { name: "Candidate edges" }).querySelectorAll("ol button");
     expect(rows).toHaveLength(261);
-    expect(screen.getByRole("img").querySelectorAll("[data-vertex]")).toHaveLength(100);
+    const svg = screen.getByRole("img");
+    expect(svg.querySelectorAll("[data-vertex]")).toHaveLength(100);
+    const candidates = Array.from(rows, row => [row.children[0].textContent.replace("–", "-"), row.children[1].textContent]);
+    const weights = () => Array.from(svg.querySelectorAll("g[data-edge]"), g => [g.dataset.edge, g.textContent]);
+    const positions = () => Array.from(svg.querySelectorAll("g[data-edge]"), g => g.getAttribute("transform"));
+    expect(weights()).toEqual(candidates);
+    const initial = positions();
     fireEvent.click(rows[259]);
+    expect(positions()).toEqual(initial);
+    expect(svg.querySelector('g[aria-current="step"]')).toHaveAttribute("data-edge", candidates[259][0]);
     fireEvent.click(button("Play"));
     act(() => jest.advanceTimersByTime(60));
     expect(screen.getByText("Step 261 / 261")).toBeVisible();
     expect(screen.getByText("Edges selected: 99")).toBeVisible();
+    expect(weights()).toEqual(candidates);
+    expect(positions()).toEqual(initial);
+    fireEvent.click(button("Zoom in"));
+    expect(weights()).toEqual(candidates);
+    expect(positions()).not.toEqual(initial);
     expect(button("Replay")).toBeEnabled();
   } finally {
     jest.useRealTimers();
