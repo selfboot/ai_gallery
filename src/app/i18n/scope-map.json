@@ -222,6 +222,7 @@
         "kruskal",
         "levelorder",
         "loadFactor",
+        "lru",
         "manual",
         "max_heap",
         "max_level",
@@ -810,6 +811,18 @@
       ],
       "prefixes": [
         "linkedlist_"
+      ]
+    },
+    "algorithms/lru": {
+      "keys": [
+        "auto",
+        "lru",
+        "lru_description",
+        "lru_title",
+        "manual"
+      ],
+      "prefixes": [
+        "lru_"
       ]
     },
     "algorithms/ratelimit": {

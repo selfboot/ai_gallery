@@ -417,6 +417,8 @@
   "bplustree_title": "B+ Tree Visualizer",
   "bplustree_description": "Insert a key to split a leaf, watch a separator enter the parent, then follow the leaf links through a range scan.",
   "huffman_title": "Huffman Coding Visualizer",
+  "lru_title": "LRU Cache Visualizer",
+  "lru_description": "Access your own keys and step through an LRU cache hit, insertion or eviction. Follow hash map references to the doubly linked list and see which key leaves next.",
   "kruskal_title": "Kruskal’s Minimum Spanning Tree Visualizer",
   "kruskal_description": "Connect four villages at the lowest total cost, draw your own network, or generate a random weighted graph with up to 100 vertices. Play Kruskal’s algorithm to see which edges join the tree and which would form cycles.",
   "huffman_description": "Watch each symbol turn into bits, decode the stream and compare the Huffman payload with fixed-width or UTF-8 text. Try BANANA, a longer English or Chinese passage, or your own text.",
@@ -3444,6 +3446,11 @@
       "title": "B+ Tree Visualizer | Insertion, Node Splits and Range Scans",
       "description": "Explore an order-4 B+ tree online. Step through leaf splits, internal node splits and root growth, look up a key, or follow linked leaves during an inclusive range scan.",
       "keywords": "B+ tree visualizer,B plus tree insertion animation,B+ tree node split,range scan,linked leaves,database index"
+    },
+    "lru": {
+      "title": "LRU Cache Visualizer | Step Through Hits and Evictions",
+      "description": "Access your own keys and step through an LRU cache hit, insertion or eviction. Follow hash map references to the doubly linked list and see which key leaves next.",
+      "keywords": "LRU cache visualizer,least recently used cache,LRU eviction animation,hash map,doubly linked list"
     },
     "kruskal": {
       "title": "Kruskal’s Algorithm Visualizer | Minimum Spanning Tree Step by Step",

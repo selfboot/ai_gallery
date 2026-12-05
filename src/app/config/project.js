@@ -201,6 +201,17 @@ const Projects = {
       link: "/algorithms/kruskal/",
     },
     {
+      id: "lru",
+      title: "lru_title",
+      description: "lru_description",
+      image: "https://gallery.selfboot.cn/images/algorithms/lru_en.webp",
+      images: {
+        en: "/images/algorithms/lru_en.webp",
+        zh: "/images/algorithms/lru_zh.webp",
+      },
+      link: "/algorithms/lru/",
+    },
+    {
       id: "stack",
       title: "stack_title",
       description: "stack_description",
