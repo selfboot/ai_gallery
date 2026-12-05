@@ -285,7 +285,7 @@ export function getToolText(toolId, lang, dict) {
 
   return {
     title: seo.title || dict[tool?.title] || toolId,
-    description: seo.description || dict[tool?.description] || "",
+    description: dict.seo?.[toolId]?.description || seo.description || dict[tool?.description] || "",
     keywords: seo.keywords || "",
     cardTitle: dict[tool?.title] || seo.title || toolId,
     cardDescription: dict[tool?.description] || seo.description || "",

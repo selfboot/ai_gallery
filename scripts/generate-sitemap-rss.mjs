@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import RSS from "rss";
 import matter from "gray-matter";
+import { getToolDates, getToolText } from "../src/app/[lang]/tools/toolSeoData.js";
 
 // 修改导入语句
 import dynamicChartConfigsModule from '../src/app/[lang]/tools/chartrace/dynamicChartConfigs.js';
@@ -11,9 +12,6 @@ const { documentTemplates } = documentTemplatesModule;
 
 const DOMAIN = "https://gallery.selfboot.cn";
 const LANGUAGES = ["en", "zh"];
-const TOOL_SEO_ALIASES = {
-  awards: "gendocx",
-};
 
 function buildLanguageAlternateLinks(url) {
   try {
@@ -44,34 +42,6 @@ function makeSitemapUrl({ url, lastmod, changefreq = "weekly", priority = "0.7" 
   <priority>${priority}</priority>${buildLanguageAlternateLinks(url)}
 </url>`;
 }
-
-function readObjectLiteralFromFile(filePath, exportName) {
-  const content = fs.readFileSync(filePath, "utf8");
-  const startToken = `export const ${exportName} = `;
-  const start = content.indexOf(startToken);
-  if (start === -1) return {};
-
-  const braceStart = content.indexOf("{", start + startToken.length);
-  let depth = 0;
-  for (let index = braceStart; index < content.length; index += 1) {
-    const char = content[index];
-    if (char === "{") depth += 1;
-    if (char === "}") {
-      depth -= 1;
-      if (depth === 0) {
-        const literal = content.slice(braceStart, index + 1);
-        return Function(`"use strict"; return (${literal});`)();
-      }
-    }
-  }
-
-  return {};
-}
-
-const TOOL_METADATA_DATES = readObjectLiteralFromFile(
-  path.join(process.cwd(), "src", "app", "[lang]", "tools", "toolSeoData.js"),
-  "TOOL_METADATA_DATES"
-);
 
 // 读取字典文件
 function getDictionary(lang) {
@@ -164,11 +134,11 @@ async function generateSitemapAndRss() {
 
           if (toolMetadataMatch) {
             const toolId = toolMetadataMatch[1];
-            const seoId = TOOL_SEO_ALIASES[toolId] || toolId;
-            const dates = TOOL_METADATA_DATES[toolId] || TOOL_METADATA_DATES[seoId] || {};
+            const text = getToolText(toolId, lang, dict);
+            const dates = getToolDates(toolId);
             const metadata = {
-              title: getNestedValue(dict, `seo.${seoId}.title`),
-              description: getNestedValue(dict, `seo.${seoId}.description`),
+              title: text.title,
+              description: text.description,
               canonicalUrl: `${DOMAIN}/${lang}${route}`,
               publishedDate: dates.publishedDate || null,
               updatedDate: dates.updatedDate || null,

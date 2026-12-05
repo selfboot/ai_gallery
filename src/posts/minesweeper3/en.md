@@ -3,7 +3,7 @@ title: Building Minesweeper Game from Scratch with Claude3.5 - Adding Color Them
 date: '2024-12-19 20:00:00'
 tags: ['claude', 'minesweeper']
 keywords: ['Frontend development with Claude3.5', 'Minesweeper game development', 'Online Minesweeper']
-description: Learn how to enhance a Minesweeper game with theme switching functionality using Claude3.5, including creating theme configuration files, modifying rendering logic, and adding UI components. Share solutions to development challenges like optimizing border colors in dark mode and debugging theme switching issues. Demonstrate how to leverage Claude3.5 to quickly design and implement multiple attractive theme schemes, highlighting AI's advantages in improving development efficiency.
+description: "Add color themes to a Minesweeper game built from scratch with Claude3.5. See how theme settings and rendering changes fixed borders in dark mode."
 ---
 
 This is the third article in the series about building a Minesweeper game from scratch using Claude3.5. The previous two articles are:

@@ -3,7 +3,7 @@ title: Building a Creative Snake Game with Power-ups Using Claude3.5
 date: '2024-11-04 22:00:00'
 tags: ['claude']
 keywords: ['Claude3.5 Frontend Assistant', 'Creative Snake Game', 'Online Snake Game']
-description: Using Claude3.5 to implement a fun snake game with a power-up system that supports various interesting creative items. This article will document the entire process of completing this creative snake game using Cursor, and we'll see how I better utilize AI to solve complex problems.
+description: "Build a Snake game with power-ups using Claude3.5 and Cursor. Follow how the item rules became part of the game and how I tested their behavior."
 ---
 
 The previous snake game implementation was a bit too simple, with just basic movement and failure detection, which wasn't fun enough. So I thought about adding a power-up system to make the game more entertaining.

@@ -3,7 +3,7 @@ title: Building Minesweeper Game from Scratch with Claude3.5 - Basic Features
 date: '2024-12-16 22:00:00'
 tags: ['claude']
 keywords: ['Frontend development with Claude3.5', 'Minesweeper game development', 'Online Minesweeper game']
-description: Building a classic Minesweeper game with Claude3.5, supporting multiple difficulty levels, themes, and hexagonal game boards. As a frontend novice, I encountered several challenges but managed to implement it with the powerful help of Claude3.5 and Cursor. This article documents the implementation of the classic Minesweeper features, hoping to help those who want to code with AI assistance.
+description: "Build a Minesweeper game from scratch with Claude3.5 and Cursor. Follow the basic features, from board setup to revealing cells and marking mines."
 ---
 
 Minesweeper is such a classic game that I used to play on Windows computers. Now that I've switched to Mac, I haven't played it for a while. Recently, I've been heavily experimenting with Cursor and Claude3.5, writing quite a bit of code with them. So I decided to build a Minesweeper game from scratch using Claude3.5 to see how it would turn out.

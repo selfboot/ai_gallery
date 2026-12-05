@@ -3,7 +3,7 @@ title: Adding Blog Functionality
 date: '2024-08-13'
 tags: ['claude']
 keywords: ['Claude3.5 frontend assistance', 'custom blog', 'complete blog functionality']
-description: Introducing blog functionality to the site. The site itself is implemented based on Next.js. Initially, I wanted to use Nextra as a documentation blog theme, but it doesn't support Next.js App Router. With Claude's help, I eventually implemented a simple Markdown blog system that supports Github themes, multilingual switching, comments and table of contents, RSS, and is SEO-friendly. With Claude's assistance, I can add any desired functionality at any time, completely autonomously.
+description: "Follow how I added a Markdown blog to the Next.js App Router with Claude, including multilingual posts, a table of contents, comments, and an RSS feed."
 ---
 
 I've finally introduced blog functionality to the site. You can create Markdown articles in the `src/posts` directory, with support for multiple languages, comments, table of contents, and other features. I also experienced the joy of frontend development from scratch, and although some areas are still not perfect, it already meets basic needs.

@@ -3,7 +3,7 @@ title: 支持博客功能
 date: '2024-08-13'
 tags: ['claude']
 keywords: ['Claude3.5 辅助前端', '自定义博客', '完整博客功能']
-description: 为站点引入博客功能。站点本身基于 nextjs 实现，本来想用 nextra 作为文档博客主题，但是不支持 nextjs 的 approuter。于是在 Claude 帮忙下，最终实现了一个简单的 markdown 博客系统，支持 Github 主题，多语言切换、支持评论和目录，支持 RSS 以及 SEO 友好。在 Claude 的帮助下，随时可以添加想要的功能，完全自主。
+description: "记录为 Next.js App Router 增加博客功能的过程。用 Claude 搭建支持中英文的 Markdown 博客，并接入文章目录、评论和 RSS。"
 ---
 
 终于为站点引入了博客功能。可以在 `src/posts` 目录下创建 Markdown 文章，同时支持多语言，支持评论和目录以及其他功能。也体验了一把前端造轮子的乐趣，虽然有些地方还不够完善，但是已经可以满足基本需求了。

@@ -3,7 +3,7 @@ title: How to Implement Gomoku with Claude3.5
 date: '2024-10-16 22:00:00'
 tags: ['claude']
 keywords: ['Claude3.5 assisted frontend', 'Online Gomoku', 'Free Gomoku']
-description: Implement a complete single-player Gomoku game using Claude3.5, supporting various forbidden move rules. This article will provide answers on how to better utilize AI to solve complex problems and have AI write test cases to ensure logical correctness.
+description: "See how I implemented single-player Gomoku with Claude3.5, turned forbidden moves into test cases, and checked tricky board positions."
 ---
 
 Gomoku is a relatively simple board game with straightforward rules. If we were to implement it using Claude3.5, a simple version of Gomoku could probably be created with just one sentence. However, after carefully studying the forbidden move rules of Gomoku, it turns out to be quite complex. The rules of Gomoku include various forbidden move rules, such as the three-three forbidden move, four-four forbidden move, and overline forbidden move.

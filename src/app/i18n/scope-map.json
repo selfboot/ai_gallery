@@ -1714,6 +1714,7 @@
         "award_2",
         "award_3",
         "award_alt",
+        "awards",
         "backgroundColor",
         "backgroundOpacity",
         "backgroundremover",
@@ -1807,6 +1808,7 @@
         "colorpalette_workspace_hint",
         "colorpalette_workspace_title",
         "columns",
+        "courtwssd",
         "courtwssd_clear",
         "courtwssd_close_preview",
         "courtwssd_confirm",
@@ -4052,6 +4054,7 @@
     },
     "tools/awards": {
       "keys": [
+        "awards",
         "awards_description",
         "awards_title",
         "simsun",
@@ -4235,6 +4238,7 @@
     "tools/courtwssd": {
       "keys": [
         "block",
+        "courtwssd",
         "courtwssd_clear",
         "courtwssd_close_preview",
         "courtwssd_confirm",

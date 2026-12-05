@@ -3,7 +3,7 @@ title: Markdown Style Demo
 date: '2024-08-12'
 tags: ['demo']
 keywords: ['custom blog', 'markdown style example']
-description: This blog supports markdown style, here is the supported style display. You can use markdown syntax such as title, emphasis, list, link, image, quote, code, table, horizontal rule, etc.
+description: "Preview the blog’s Markdown styles in one demo. See how headings, emphasis, lists, links, images, block quotes, code blocks, and tables are rendered."
 ---
 
 This is a demo post written in markdown. You can use markdown syntax to write and format your posts.

@@ -3,7 +3,7 @@ title: How to Create a ChartRace Generate Tool with Claude3.5
 date: '2024-09-28 19:00:00'
 tags: ['claude']
 keywords: ['Claude3.5 assisted frontend', 'Racing chart tool', 'Dynamic chart generation tool']
-description: This article uses Claude3.5 to implement a chart race tool that supports uploading data to generate dynamic racing charts, customizing column names, and previewing data. It's free and open source.
+description: "Build a ChartRace generator with Claude3.5. Follow how uploaded data, column mapping, and a preview become an animated bar chart race."
 ---
 
 From time to time, I see some beautiful racing chart pages online, showing how data changes over time, which looks really cool. After researching, I found that there are ready-made JS libraries that can generate such charts, but I couldn't find a suitable tool that could automatically generate racing charts after uploading data.

@@ -3018,10 +3018,10 @@
     }
   },
   "gendocx_temp": {
-    "award_1": "Generate awards online in batches, here is a good certificate template, just fill in the name, date and other information in the Excel template, you can automatically generate a large number of certificates, suitable for school teachers to use.",
-    "award_2": "Generate awards in batches online. A complete award certificate template can be used directly. Just fill in the name and date in the template to automatically generate a large number of award certificates. It is suitable for school teachers.",
-    "award_3": "Generate awards in batches online. The pictures are very classic, with the classic award certificate screen plus two five-pointed stars on the left and right. Just fill in the name and date in the template to automatically generate a large number of award certificates. It is suitable for school teachers.",
-    "certificate_1": "Generate honorary certificates in batches online, a very useful honorary certificate template, fill in the name, date, company name, etc. in the Excel template, and you can automatically generate a large number of honorary certificates, suitable for workplace use."
+    "award_1": "Use free online certificate batch generator template 1 for school awards. Fill in student names and dates in Excel to generate a certificate for each row.",
+    "award_2": "Use template 2 in the free online certificate batch generator. Preview the award design and fill in the Excel sheet with your students’ names and dates.",
+    "award_3": "Use template 3 in the free online certificate batch generator for a star-bordered school award. Enter names and dates in the matching Excel sheet.",
+    "certificate_1": "Generate honorary certificates with free online batch template 1. Enter names, dates, and company details in Excel to prepare a set of workplace awards."
   },
   "imagemetadata_upload_title": "Upload Images",
   "imagemetadata_upload_hint": "Upload image files (multiple selection supported)",
@@ -3247,6 +3247,12 @@
   "pdfprotect_no_results": "Please protect PDF files first.",
   "pdfprotect_confirm": "OK",
   "seo": {
+    "awards": {
+      "description": "Create a student award certificate online. Enter a name, school, date, and award title, preview the certificate, and download it as a PNG image."
+    },
+    "courtwssd": {
+      "description": "Paste a court delivery link into the Court Delivery PDF Downloader. Preview the documents and download individual PDFs, a ZIP, or one merged file."
+    },
     "index": {
       "title": "AI Gallery",
       "description": "Claude3.5 provides online visualization tools for algorithms, data structures, and games. Explore interactive visualizations of trie, linked list, stack, rate limiting, pathfinding, hash table, and more.",
@@ -3254,7 +3260,7 @@
     },
     "blog": {
       "title": "The Blogs About How I Use AI",
-      "description": "This is the index page of a series of articles, sharing how I use Cursot and Claude3.5 to write code and generate various fun websites. It includes various classic and interesting games, visualizations of common algorithms, and many useful tools.",
+      "description": "Read how I use AI to build games, algorithm visualizations, and browser tools. The blog follows real projects made with Cursor and Claude3.5.",
       "keywords": "AI write code blog, Claude3.5 blog, Cursor coding blog"
     },
     "algorithms": {
@@ -3269,57 +3275,57 @@
     },
     "tools": {
       "title": "Various Free Online Tools",
-      "description": "This page provides various tools, including batch generation of certificates and awards based on Excel templates, subtitle concatenation, and bar chart competitions.",
+      "description": "Browse free online tools for PDFs, images, Word, and Excel. Find a tool to merge documents, resize a batch of photos, or compare spreadsheet exports.",
       "keywords": "Free online tool, batch generate certificates, batch generate awards, subtitle concatenation, bar chart competition"
     },
     "linkedlist": {
       "title": "Linked List Visualization",
-      "description": "Interactive linked list visualization tool. Explore dynamic animations of linked list operations including insertion, deletion, and traversal. Ideal for students, developers, and algorithm enthusiasts to understand data structure concepts visually.",
+      "description": "Use the linked list visualization to insert and delete nodes. Follow the links during traversal and see which pointers change after each operation.",
       "keywords": "linked list visualization, linked list operations, linked list animation"
     },
     "hashtable": {
       "title": "Visual Demonstration of Hash Table Operations",
-      "description": "Hash tables are used to efficiently store key-value pairs. This page uses a grid layout to simulate the internal structure of a hash table, visually demonstrating the basic operations of a hash table, including insertion, deletion, and search. It supports selecting different hash functions and setting the size of the hash table, helping to understand the working principle of hash tables.",
+      "description": "See hash table operations in action. Choose a hash function and table size, insert key-value pairs, and follow a search or deletion through the table.",
       "keywords": "Hash table visualization, hash table operations, hash table data structure, visualizing hash table operations作"
     },
     "astar": {
       "title": "Astar Visualization",
-      "description": "Learn and understand the A* pathfinding algorithm through interactive visualization. Explore how A* works and enhance your algorithm knowledge. Source code is available.",
+      "description": "Explore Astar visualization on an interactive grid. Move the start and goal, place obstacles, and watch A* find a shortest path around them.",
       "keywords": "A* algorithm, A-star algorithm, pathfinding algorithm, algorithm visualization, learn A* algorithm, algorithm education"
     },
     "bfs_path": {
       "title": "BFS Visualization",
-      "description": "Learn and understand the BFS pathfinding algorithm through interactive visualization. Explore how breadth-first search works and enhance your algorithm knowledge. Source code is available",
+      "description": "Run a BFS visualization on a grid. Place obstacles and watch breadth-first search visit cells layer by layer to find a shortest path to the goal.",
       "keywords": "BFS algorithm, breadth-first search, pathfinding algorithm, algorithm visualization, learn BFS, algorithm education"
     },
     "stack": {
       "title": "Stack Data Structure: Principles and Interactive Visualization Tutorial",
-      "description": "Explore interactive Stack Visualization tool designed to help you understand and visualize the basic operations of a stack data structure in real-time. Perfect for students, educators, and programming enthusiasts looking to enhance their understanding of stack operations such as push, pop, and peek.",
+      "description": "Explore the stack data structure with an interactive visualization. Push values onto the stack, peek at the top, and pop them in reverse order.",
       "keywords": "stack visualization, stack data structure, visualize stack operations, stack push, stack pop, stack peek, real-time stack visualization, stack tutorial, learn stack, data structure visualization"
     },
     "dijkstra": {
       "title": "Dijkstra Shortest Path Algorithm Visualization",
-      "description": "Dijkstra's algorithm is a classic algorithm for computing the shortest path from a single source in a weighted graph. This page describes the algorithm's principles and implementation steps, and provides interactive tools that allow you to set the graph's vertices and edges, weights, and visually observe the algorithm's execution process.",
+      "description": "Run Dijkstra's shortest path algorithm on a weighted graph. Set vertices and weights and watch the visualization update distances from the source.",
       "keywords": "Dijkstra Algorithm Visualization, Shortest Path Algorithm"
     },
     "trie": {
       "title": "Trie Visualization",
-      "description": "Interactive visualization of prefix tree operations. Explore trie data structure animations for insert, search and delete. Learn algorithmic concepts through step-by-step visual explanations.",
+      "description": "Explore a trie in an interactive prefix tree visualization. Insert words with a common prefix, trace a search, and see what changes when a word is deleted.",
       "keywords": "prefix tree, trie, data structure, algorithm visualization, interactive animation, computer science education, coding tutorial"
     },
     "heap": {
       "title": "Heap Visualization",
-      "description": "Learn and understand the heap algorithm through interactive visualization. Explore how heap sort works and enhance your algorithm knowledge. Source code is available.",
+      "description": "Use the heap visualization to explore min-heaps and max-heaps. Follow values through the tree and watch how the heap restores order after an operation.",
       "keywords": "heap algorithm, heap sort, algorithm visualization, learn heap sort, data structures, algorithm education"
     },
     "ratelimit": {
       "title": "Window Rate Limiter",
-      "description": "Explore interactive visualizations of fixed window and sliding window rate limiting techniques. Understand how these crucial API traffic management methods work in real-time. ",
+      "description": "Compare fixed and sliding window rate limiters. Send requests near a window boundary and watch which requests count toward the limit.",
       "keywords": "rate limiting, fixed window, sliding window, API traffic management, request throttling, rate limit visualization"
     },
     "tokenbucket": {
       "title": "Token Bucket Visualization",
-      "description": "Explore an interactive visualization of the Token Bucket algorithm, a key technique for network traffic shaping and rate limiting. Learn how this algorithm manages data flow, prevents system overload, and ensures fair resource allocation in computer networks and APIs",
+      "description": "See how token bucket rate limiting works. Watch tokens accumulate and see which requests pass or fail as the bucket fills and empties.",
       "keywords": "Token Bucket algorithm, rate limiting, algorithm visualization, interactive learning"
     },
     "game2048": {
@@ -3329,12 +3335,12 @@
     },
     "chess": {
       "title": "Free Chinese Chess Online",
-      "description": "Master the art of Xiangqi with our online Chinese Chess game. ",
+      "description": "Play free Chinese chess online (Xiangqi) with a friend on the same device or face the AI at three difficulty levels. See legal moves and undo a turn.",
       "keywords": "Chinese Chess, Xiangqi online, free Xiangqi game, play Chinese Chess, online Xiangqi"
     },
     "tetris": {
       "title": "Free Tetris Game Online",
-      "description": "Experience the classic Tetris game online. Challenge your reflexes and strategic thinking. No download required. Start playing Tetris now and enjoy endless fun.",
+      "description": "Play a free Tetris game online in your browser. Rotate and place falling blocks to fill horizontal lines and keep the stack below the top.",
       "keywords": "Tetris, play Tetris online, free Tetris game, classic Tetris, online puzzle games, Tetris strategy"
     },
     "gomoku": {
@@ -3349,82 +3355,82 @@
     },
     "sudoku": {
       "title": "Free Sudoku Game Online",
-      "description": "Open-source React Sudoku game. Play Sudoku online and challenge your logical thinking! Offers multiple difficulty levels, from easy to expert, suitable for players of all skill levels. Features include real-time error checking, a hint system, and a timer. Unique keyboard and mouse input support ensures a smooth gaming experience.",
+      "description": "Play free Sudoku online at levels from easy to expert. Enter numbers by mouse or keyboard, check errors as you go, and ask for a hint when stuck.",
       "keywords": "Sudoku, Play sudoku online, Free sudoku game, Sudoku strategy, Sudoku Claude write, Online sudoku game"
     },
     "chartrace": {
       "title": "Online BarChartRace Generation Tool",
-      "description": "BarChartRace is a dynamic bar chart that shows how data changes over time. This page allows you to customize data and time, generate dynamic bar charts, and supports a large number of custom settings.",
+      "description": "Create an online BarChartRace with your own data. Map the time, category, and value columns and preview how the bars change rank over time.",
       "keywords": "BarChartRace, data visualization, data visualization tool, CSV to BarChartRace, Excel to BarChartRace",
       "dynamicCharts": {
         "title": "Dynamic Charts of Key Data",
-        "description": "This collection features a series of important indicator data that change over time. Each chart showcases key data trends from different fields, allowing you to visually understand the historical changes and future directions of various indicators.",
+        "description": "Explore dynamic charts of population, income, and GDP. Pick a dataset and see how countries or Chinese provinces change rank over time.",
         "keywords": "dynamic bar charts,data visualization,historical indicator data changes"
       },
       "population-growth": {
         "title": "World Population Growth",
-        "description": "Since 1800, the world population has undergone a phase of rapid growth, particularly the 'population explosion' phenomenon in the mid-20th century, which quickly brought the global population close to today's scale of several billion. The rapid growth in Asia has significantly increased its share in the global population distribution.",
+        "description": "Explore world population growth from 1800 to 2015. Watch countries move through the rankings as their populations change in the animated chart.",
         "keywords": "World Population Growth, Population Statistics, Data Visualization, BarChartRace"
       },
       "income-growth": {
         "title": "World Income Growth",
-        "description": "The change in global income has experienced a hugely unbalanced development. Initially, income growth was dominated by developed countries driven by the Industrial Revolution. Later, the rise of emerging economies brought about a transformation in the income landscape, but significant global income disparities still persist. There are notable differences in income growth rates across different regions.",
+        "description": "Explore world income growth from 1800 to 2015. Follow countries through the animated rankings and compare how income changed over two centuries.",
         "keywords": "World Income Growth, Income Statistics, Data Visualization, BarChartRace"
       },
       "china_gdp": {
         "title": "China GDP Growth",
-        "description": "China's GDP growth from 2004 to 2023: Visualize the economic transformation across provinces. See how growth rates evolved, from rapid expansion to a focus on quality development. Explore regional differences, the impact of major cities, and China's economic resilience in the face of global challenges.",
+        "description": "Explore China GDP growth by province from 2004 to 2023. Follow the animated bar chart to compare provincial GDP and see how the rankings changed.",
         "keywords": "China GDP Growth, GDP Statistics, Data Visualization, BarChartRace"
       },
       "china_population": {
         "title": "China Population Growth",
-        "description": "The population trends in China's provinces reveal significant regional disparities. While coastal regions like Beijing, Guangdong, and Shanghai continue to see population growth, northeastern provinces such as Heilongjiang and Jilin are experiencing population decline. Urbanization and economic development gaps will likely influence future demographic shifts. ​",
+        "description": "Explore China population growth by province from 2004 to 2023. Compare regional population totals and watch how the ranking changes over time.",
         "keywords": "China Population Growth, Population Statistics, Data Visualization, BarChartRace"
       },
       "china_income": {
         "title": "China Province Income Change",
-        "description": "This analysis employs linear dynamic charts and animated bar graphs to vividly illustrate the fiscal revenue trends of Chinese provinces from 2004 to 2023. Through these intuitive visualization tools, we clearly present significant regional economic disparities, sustained growth patterns, a slowdown in growth rates, the impact of regional development policies, and the influence of economic diversification on fiscal revenues. The dynamic charts not only display static data but also showcase the dynamic process of fiscal revenue changes, providing readers with a deeper and more comprehensive understanding. ",
+        "description": "The China Province Income Change chart tracks fiscal revenue from 2004 to 2023. Follow the bars to see when provinces changed rank.",
         "keywords": "China Province Income Growth, Fiscal Revenue, Data Visualization, BarChartRace"
       },
       "china_outcome": {
         "title": "China Province Expenditure Change",
-        "description": "This analysis employs linear dynamic charts and animated bar graphs to vividly illustrate the fiscal expenditure trends across Chinese provinces from 2004 to 2023. Through these intuitive visualization tools, we clearly present the continuous growth in fiscal spending, regional disparities, policy impacts, and economic development characteristics. The dynamic charts not only display static data but also showcase the evolving process of fiscal expenditures, allowing readers to visually grasp the changes in fiscal strength and policy orientations across provinces. ",
+        "description": "Explore China province expenditure changes from 2004 to 2023. Follow the animated rankings to compare fiscal spending across provinces year by year.",
         "keywords": "China Province Expenditure Growth, Fiscal Expenditure, Data Visualization, BarChartRace"
       },
       "china_population_more": {
         "title": "China Province Population Birth Rate Change(2012-2023)",
-        "description": "In recent years, China's birth rate has declined from 12.10‰ in 2012 to 6.39‰ in 2023. Major cities like Beijing and Shanghai report lower birth rates, likely due to urbanization, high living costs, and lifestyle changes. In contrast, Tibet maintains a higher birth rate, influenced by cultural and policy factors. The 2016 universal two-child policy did not significantly boost birth rates, suggesting limited impact. Economically advanced regions such as Guangdong and Zhejiang also show lower birth rates, possibly due to increased living pressures and child-rearing costs.",
+        "description": "Track the change in birth rates across China's provinces from 2012 to 2023. Compare regional trends year by year in an animated bar chart.",
         "keywords": "China Province Population Birth Rate Change, Population Birth Rate Line Chart, Population Birth Rate Data Visualization"
       }
     },
     "skiplist": {
       "title": "Skip List Visualization",
-      "description": "Interactive visualization of skip list operations. Explore skip list data structure animations for insert, search and delete. Learn algorithmic concepts through step-by-step visual explanations.",
+      "description": "Use the skip list visualization to search, insert, and delete keys. Follow the search across upper levels before it drops to the ordered list below.",
       "keywords": "skip list, data structure, algorithm visualization, interactive animation, computer science education, coding tutorial"
     },
     "subtitles": {
       "title": "Image Subtitle Stitching Generator",
-      "description": "Easily add beautiful captions to your pictures. You can customize the font, size, color, and position of the subtitle. You can also add gradient backgrounds and special effects. No software download required, process images in your local browser, free and safe.",
+      "description": "Use the image subtitle stitching generator to add captions to a picture. Adjust the font, color, and subtitle height, then download the result.",
       "keywords": "Image subtitle tool, Online subtitle maker, video subtitle stitching generator"
     },
     "dpcoin": {
       "title": "Dynamic Programming Coin Change Visualization",
-      "description": "Explore the coin change problem of dynamic programming algorithms. The idea of dynamic programming can disassemble molecular problems and use the solutions of sub-problems to solve complex problems. This page describes the ideas and solutions of dynamic programming, and uses visual tools to help you understand the process of solving the coin change problem.",
+      "description": "Explore dynamic programming with a coin change visualization. Pick the coin values and target amount, then see how smaller sums lead to a solution.",
       "keywords": "Dynamic programming detailed explanation, coin change visualization, dynamic programming coin change"
     },
     "hashring": {
       "title": "Interactive Consistent HashRing Visualization",
-      "description": "Explore and understand consistent hashing with our interactive visualizer. Perfect for developers, students, and distributed systems enthusiasts. Simulate node addition, removal, and key distribution in real-time.",
+      "description": "Explore consistent hashing in an interactive hash ring visualization. Add or remove nodes and see which keys move to a different node.",
       "keywords": "consistent hashing, load balancing, algorithm visualization, hash rings, virtual nodes, hash visualization"
     },
     "bloomfilter": {
       "title": "Bloom Filter Visualization",
-      "description": "Dynamic and user-friendly Bloom filter demonstration page, intuitively displaying the insertion and search operations of the Bloom filter, helping to understand the working principle of the Bloom filter. Uses a grid to simulate a bit array, supports setting various hash functions, supports setting various key quantities, making it convenient to understand the working principle of the Bloom filter.",
+      "description": "Try a Bloom filter visualization with different hash functions. Insert a key, inspect the bits it sets, and see why a lookup can return a false positive.",
       "keywords": "Bloom filter, bloom filter operation, bloom filter visualization"
     },
     "jumphash": {
       "title": "JumpHash Visualization",
-      "description": "Explore the JumpHash algorithm through interactive visualization. Learn how JumpHash works and understand its applications in real-time. Source code is available.",
+      "description": "Try the JumpHash visualization with your own keys. Change the bucket count and watch which keys move when jump consistent hashing reassigns them.",
       "keywords": "JumpHash, algorithm visualization, Consistent hash, JumpHash visualization"
     },
     "kmp": {
@@ -3434,87 +3440,87 @@
     },
     "hanoitower": {
       "title": "Hanoi Tower",
-      "description": "Experience the classic Tower of Hanoi puzzle in an interactive web application. Challenge yourself with adjustable disk numbers, choose between manual and automatic modes, and receive hints to solve the puzzle. ",
+      "description": "Play the Tower of Hanoi puzzle online. Choose the number of disks, move them between pegs by hand, or follow the automatic solution step by step.",
       "keywords": "Tower of Hanoi, Hanoi Tower, Tower of Hanoi online, Tower of Hanoi puzzle"
     },
     "binarysearchtree": {
       "title": "Binary Search Tree Visualization",
-      "description": "Explore the binary search tree algorithm with interactive visualizations. You can set the number of nodes and initialization methods, and then visually see the process of inserting, searching, and deleting nodes, which can deepen your understanding of the working principle of the binary search tree.",
+      "description": "Use the binary search tree visualization to insert, search for, and delete keys. Follow each comparison from the root to the affected node.",
       "keywords": "Binary Search Tree, algorithm visualization, binary search tree operation, binary search tree visualization"
     },
     "bplustree": {
       "title": "B+ Tree Visualizer | Insertion, Node Splits and Range Scans",
-      "description": "Explore an order-4 B+ tree online. Step through leaf splits, internal node splits and root growth, look up a key, or follow linked leaves during an inclusive range scan.",
+      "description": "Insert keys in an order-4 B+ tree visualizer. Watch leaf and internal node splits, then run a range scan along the linked leaves.",
       "keywords": "B+ tree visualizer,B plus tree insertion animation,B+ tree node split,range scan,linked leaves,database index"
     },
     "lru": {
       "title": "LRU Cache Visualizer | Step Through Hits and Evictions",
-      "description": "Access your own keys and step through an LRU cache hit, insertion or eviction. Follow hash map references to the doubly linked list and see which key leaves next.",
+      "description": "Step through LRU cache hits and evictions in the visualizer. Access a key, follow its hash map entry, and see which list node will leave next.",
       "keywords": "LRU cache visualizer,least recently used cache,LRU eviction animation,hash map,doubly linked list"
     },
     "kruskal": {
       "title": "Kruskal’s Algorithm Visualizer | Minimum Spanning Tree Step by Step",
-      "description": "Draw a weighted graph or generate a random network of up to 100 vertices. Watch Kruskal’s algorithm build the minimum spanning tree and trace each rejected cycle.",
+      "description": "Step through Kruskal’s algorithm on a weighted graph. Watch the minimum spanning tree grow and see which edges would form a cycle.",
       "keywords": "Kruskal algorithm visualizer,minimum spanning tree visualization,MST animation,minimum spanning forest,cycle detection"
     },
     "huffman": {
       "title": "Huffman Coding Visualizer | Encode Text and Compare Compression Ratios",
-      "description": "Build a Huffman tree, encode each symbol and decode each bit. Compare compression ratio, space saved and average code length against fixed-width coding or UTF-8.",
+      "description": "Encode text in the Huffman coding visualizer, inspect each symbol's bit string, and compare the compression ratio with fixed-width coding or UTF-8.",
       "keywords": "Huffman coding visualizer,Huffman tree generator,Huffman encoding example,Huffman compression ratio,average code length,Huffman decoding"
     },
     "avltree": {
       "title": "AVL Tree Visualization: Dynamic Balancing and 4 Rotation Cases",
-      "description": "Online AVL tree visualization for insert, delete, search, and traversal. Learn imbalance detection and LL/LR/RR/RL rebalancing step by step while understanding how AVL keeps O(log n) performance.",
+      "description": "Use the AVL tree visualization to insert or delete keys and watch all four rotation cases restore balance, from a single LL turn to an LR double rotation.",
       "keywords": "AVL tree visualization, balanced BST, dynamic balancing, LL LR RR RL rotation, AVL insertion deletion"
     },
     "cube": {
       "title": "Free 3D Cube Game Online",
-      "description": "Classic Rubik's Cube puzzle game, play 3D Rubik's Cube online for free. Supports random scrambling, rotating view, sliding Rubik's Cube, and getting Rubik's Cube playing tips. Open source code, play Rubik's Cube online for free",
+      "description": "Play a free 3D cube game online. Scramble the Rubik’s Cube, rotate the view to inspect each face, and use hints to work through the puzzle.",
       "keywords": "3D Cube, play 3D Cube online, Free 3D Cube game, 3D Cube strategy, 3D Cube Claude write"
     },
     "gendocx": {
       "title": "Batch Online Word Document Generator",
-      "description": "Upload Excel files and Word templates, generate Word documents in batch, and download all or individually. Beautiful interface, simple operation, batch generation of large number of Word documents.",
+      "description": "Fill a Word template with Excel rows using the batch online Word document generator. Download individual documents or collect all the results at once.",
       "keywords": "Word document generator, Excel to Word, batch Word generation, Word document download"
     },
     "sliding": {
       "title": "Online Digital Sliding Puzzle",
-      "description": "A classic free online digital puzzle game. It supports random generation of starting layouts of different difficulty and size, supports customizing the numbers of each grid, and supports obtaining intelligent solutions! The code is open source and can be played online for free!",
+      "description": "Play a digital sliding puzzle online. Pick a board size and difficulty, arrange your own starting tiles, or get a solution for the current layout.",
       "keywords": "Digital sliding puzzle, Online digital sliding puzzle, Free digital sliding puzzle"
     },
     "sokoban": {
       "title": "Free Online Sokoban Game",
-      "description": "A high-difficulty Sokoban game with levels of various difficulties, also supports customizing game levels and sharing with friends to play together. Use your brain to push the box around the obstacle and to the designated location. Puzzle games, suitable for all ages, exercise thinking skills.",
+      "description": "Play Sokoban online for free. Push boxes around obstacles onto their goals, try levels of different sizes, or create a puzzle to share with friends.",
       "keywords": "Free Online Sokoban, Customize Sokoban, Sokoban Hardest Level"
     },
     "unblockme": {
       "title": "Classic Unblock Me Slice Puzzle",
-      "description": "Play the classic Unblock Me (Huarong Dao) puzzle online for free. Drag blocks smoothly, undo any move, and challenge 250 curated levels with best-score tracking and responsive design.",
+      "description": "Play the classic Unblock Me sliding block puzzle online. Drag blocks to clear the exit, undo moves, and track your best scores across 250 levels.",
       "keywords": "Unblock Me Online, Unblock Me Puzzle, Free Sliding Block Game"
     },
     "sokoban_more": {
       "title": "Many Online Sokoban Game Levels",
-      "description": "Sokoban Game Levels, contains various levels, with preview images, can quickly select different levels. Supports filtering uncompleted levels, filtering different map sizes",
+      "description": "Browse online Sokoban game levels by preview image. Filter by map size or unfinished puzzles and open the board you want to solve next.",
       "keywords": "Online Sokoban Game Levels, Sokoban Preview, Select Sokoban Level"
     },
     "minesweeper": {
       "title": "Free Online Minesweeper Game",
-      "description": "Powerful classic minesweeper game with a high degree of customization, convenience and speed. Support custom checkerboard size and number of mines, support right-click to mark mines, double-click automatic demining and other operations.",
+      "description": "Play free online Minesweeper with a custom board size and mine count. Reveal cells, flag suspected mines, and use the numbers to plan your next move.",
       "keywords": "Minesweeper, Free Minesweeper Game, Online Minesweeper"
     },
     "maze": {
       "title": "Various types of mazes are generated online for free, and the maze is supported to find paths",
-      "description": "This page supports various types of online maze generation, and supports the generation of square, circle, triangle, and honeycomb maze maps. It also supports playing mazes online and finding maze paths, which can be found by just moving the mouse. It also supports hinting at the optimal path of the maze, downloading the maze, etc.",
+      "description": "Generate a free online maze with square, circular, triangular, or honeycomb cells. Trace a path with the mouse, reveal a hint, or download the maze.",
       "keywords": "Online Maze Generator, Maze Path Finding, Maze Game Online, Online Maze Download"
     },
     "lasermaze": {
       "title": "Laser Maze Reflection Puzzle",
-      "description": "Guide a 45-degree laser beam through movable mirrors to hit every target ring. Drag reflective blocks across the grid, experiment with bounce routes, and solve handcrafted plus procedural levels.",
+      "description": "Solve a laser maze reflection puzzle by moving mirrors across the grid. Trace each 45-degree bounce until the beam passes through every target ring.",
       "keywords": "laser maze, reflection puzzle, mirror game"
     },
     "gendocx_temp": {
       "title": "Free Online Batch Generation of Word Document Templates",
-      "description": "A large number of commonly used Word templates, simply provide an Excel data file, and all documents can be automatically generated. The tool also supports downloading Word templates and Excel files, simple operation, powerful function.",
+      "description": "Browse free online Word document templates for batch generation. Pick a certificate design, fill in its Excel sheet, and generate documents from the rows.",
       "keywords": "Word Document Templates, Online Batch Generation of Word, Batch Generation of Word, Word Document Download"
     },
     "retire": {
@@ -3524,17 +3530,17 @@
     },
     "loanrate": {
       "title": "Free Online Loan Rate Calculator, Compare Different Loan Repayment Methods",
-      "description": "Calculate your loan repayment amount, interest, and repayment plan for different loan repayment methods. Compare the differences between different loan repayment methods, and download the repayment plan table.",
+      "description": "Use a free online loan rate calculator to compare repayment methods. Review payments and total interest, then download the repayment schedule.",
       "keywords": "Online Loan Rate Calculator, Loan Repayment Calculator, Loan Repayment Method Comparison"
     },
     "iit": {
       "title": "China Individual Income Tax Calculator with Monthly & Annual Forecast",
-      "description": "Enter gross monthly salary, personal social insurance and housing fund, and special additional deductions to estimate monthly IIT withholding and full-year tax.",
+      "description": "Estimate China individual income tax from salary, insurance, housing fund, and deductions. Compare monthly withholding with the annual forecast.",
       "keywords": "China IIT calculator, individual income tax, monthly tax estimate, annual tax forecast, special additional deductions"
     },
     "tangram": {
       "title": "Free Online Tangram Puzzle Game",
-      "description": "Free online Tangram puzzle game, through dragging the Tangram, to make various shapes. Currently supports multiple target shapes, including buildings, animals, and vehicles. You can choose a target shape or create your own, to exercise your spatial imagination.",
+      "description": "Play a free online tangram puzzle game. Arrange the seven pieces into an animal, building, or vehicle, or create a target shape of your own.",
       "keywords": "Tangram Puzzle Game, Online Tangram Puzzle, Free Tangram Puzzle"
     },
     "datecalculator": {
@@ -3544,7 +3550,7 @@
     },
     "wordimages": {
       "title": "Extract Images from Multiple Word Documents",
-      "description": "Preview embedded pictures from multiple DOCX files and download one ZIP with a folder for each document.",
+      "description": "Extract images from multiple Word documents at once. Preview the pictures embedded in each DOCX and download one ZIP with a folder per document.",
       "keywords": "extract images from multiple Word documents, DOCX image extractor, export embedded Word pictures"
     },
     "mergeword": {
@@ -3554,227 +3560,227 @@
     },
     "splitword": {
       "title": "Free Online Word Split Tool",
-      "description": "Split Word documents by single page, odd/even pages, page range, fixed page count, page breaks, or Heading 1. Configure custom output naming and process fully in browser.",
+      "description": "Split Word documents online for free by page range, page breaks, or Heading 1. Choose how to name the output files and process the DOCX locally.",
       "keywords": "Word split tool, split docx online, split Word by pages, heading based Word split"
     },
     "wordformat": {
       "title": "Apply Word Template Styles Online - Batch Format DOCX Files",
-      "description": "Upload a .docx template and batch apply its Word styles, headings, body text, fonts, colors, paragraph spacing, page margins, table styles, and numbering to other DOCX files online. Ideal for company report formatting, contract templates, thesis drafts, training documents, and multi-author Word files. Everything runs locally in your browser without server upload.",
+      "description": "Apply Word template styles to a batch of DOCX files online. Match headings, fonts, paragraph spacing, and page margins to your template.",
       "keywords": "apply Word template styles, Word template formatting, batch format DOCX, batch apply Word styles, docx style formatter, unify Word formatting, online Word format painter, company report formatting, contract template formatting, thesis formatting, Word heading styles, docx page margins, browser-based Word tool"
     },
     "mergepdf": {
       "title": "Free Online PDF Merge Tool",
-      "description": "Merge multiple PDF files in browser, support drag-and-drop sorting and automatic download of one merged PDF.",
+      "description": "Use this free online PDF merge tool to combine PDF files in your browser. Drag the files into order, then download the merged PDF.",
       "keywords": "PDF merge tool, merge PDF online, combine PDF files, free PDF merger"
     },
     "splitpdf": {
       "title": "Free Online PDF Split Tool",
-      "description": "Split PDFs by single page, odd/even pages, page ranges, fixed page count, page-break mode, or top-level bookmarks. Configure custom output naming and process fully in browser.",
+      "description": "Split PDFs online for free by page range, odd or even pages, fixed page count, or top-level bookmarks. Choose the names of the output files.",
       "keywords": "PDF split tool, split PDF online, split PDF by pages, PDF bookmark split"
     },
     "imagepdf": {
       "title": "Free Online Image to PDF Tool for Multiple Images and Page Numbers",
-      "description": "Upload JPG, PNG, or WebP images, reorder them online, choose A4, Letter, A3, A5, or image-sized pages, fit images proportionally, compress large images, and add page numbers. Runs locally in your browser.",
+      "description": "Convert multiple images to PDF online for free. Reorder JPG, PNG, or WebP files, choose a page size, and add page numbers before exporting.",
       "keywords": "image to PDF, combine images into PDF, JPG to PDF, PNG to PDF, WebP to PDF, online image to PDF, photo to PDF"
     },
     "imagecompress": {
       "title": "Free Online Image Compression Tool for JPG PNG and WebP",
-      "description": "Batch compress JPG, PNG, and WebP images online. Auto convert to WebP, adjust image quality, limit maximum size, download single images, or export all results as a ZIP. Runs locally in your browser.",
+      "description": "Compress JPG, PNG, and WebP images online for free. Adjust quality and maximum size, preview the results, and download the batch as a ZIP.",
       "keywords": "image compression, compress images online, JPG compression, PNG compression, WebP compression, batch image compression, free image compressor"
     },
     "backgroundremover": {
       "title": "Free Online Image Background Remover, AI Cutout to Transparent PNG",
-      "description": "Remove backgrounds from JPG, PNG, and WebP images online. AI detects the foreground subject and exports transparent PNG files with batch processing, before-and-after previews, single downloads, and ZIP export.",
+      "description": "Use a free online AI image background remover for JPG, PNG, and WebP. Preview each cutout and download transparent PNGs individually or in a ZIP.",
       "keywords": "background remover, remove background, image background remover, AI background remover, cut out image, transparent PNG, product photo background remover, portrait background remover, free background remover"
     },
     "imageblur": {
       "title": "Free Online Image Blur and Redaction Tool for Privacy",
-      "description": "Blur, pixelate, or cover selected image areas online with mosaic, blur, black box, white box, or custom color redaction. Select multiple regions, move and resize boxes, and hide faces, phone numbers, addresses, license plates, screenshots, and private details locally in your browser.",
+      "description": "Blur or redact images online for free. Draw boxes over faces, phone numbers, or addresses and apply a blur, pixel mosaic, or solid color locally.",
       "keywords": "image blur tool, image redaction tool, pixelate image, blur faces online, mosaic image, redact screenshot, hide private information, blur license plate, blur phone number, online image privacy tool"
     },
     "imagecompare": {
       "title": "Free Online Image Compare Tool for Pixel Diff and Visual Regression",
-      "description": "Compare two images online with pixel-level difference detection, highlighted diff maps, slider comparison, threshold control, anti-aliasing ignore, alignment modes for different dimensions, and diff statistics. Useful for design comparison, screenshot comparison, UI visual regression testing, before-after image edits, and visual QA. Runs locally in your browser.",
+      "description": "Compare images online for free with a pixel diff for visual regression checks. Adjust the threshold, review highlighted pixels, or use the comparison slider.",
       "keywords": "image compare, image diff, pixel diff, screenshot compare, design comparison, visual regression testing, compare two images online, highlight image differences, UI regression test, online image comparison tool"
     },
     "screenshotsize": {
       "title": "Free Online Social Media Image Size Generator",
-      "description": "Batch crop or fit images online for Xiaohongshu, WeChat cover, Twitter/X, YouTube thumbnail, and OpenGraph sharing sizes. Supports live preview, cover crop, contain padding, focus adjustment, multi-image export, and ZIP download with local browser processing.",
+      "description": "Generate social media image sizes online for free. Crop or fit photos for WeChat covers, Xiaohongshu posts, YouTube thumbnails, and X sharing cards.",
       "keywords": "social media image size, batch social image resize, Xiaohongshu image size, WeChat cover size, Twitter image size, X image size, YouTube thumbnail size, OpenGraph image size, social image crop, cover image generator, resize image for social media"
     },
     "imagegrid": {
       "title": "Free Online Image Grid Splitter for Instagram Grid and Social Media Tiles",
-      "description": "Split one image online into a Xiaohongshu nine-grid, Instagram 3x3 profile grid, 3x1 panorama row, or 3x2 poster wall. Supports fixed tile size, cover crop, contain padding, focus control, tile preview, single downloads, and ZIP export. Runs locally in your browser.",
+      "description": "Use a free online image grid splitter for Instagram and other social tiles. Split a photo into a 3×3 grid or panorama and download the tiles in order.",
       "keywords": "image grid splitter, Instagram grid maker, Instagram 3x3 grid, nine grid image splitter, Xiaohongshu grid image, split image into tiles, social media image grid, 3x3 image splitter, image tile splitter, online image grid tool"
     },
     "qrcodebatch": {
       "title": "Free Online Excel / CSV Batch QR Code Generator with PNG SVG PDF Export",
-      "description": "Upload Excel or CSV data, choose one content column and one title column, then batch generate QR code cards with automatic names and numbering. Export all QR cards as PNG ZIP, SVG ZIP, or printable PDF. Local browser processing with no server upload.",
+      "description": "Generate QR codes in batches from Excel or CSV online for free. Choose the content and title columns and export cards as PNG, SVG, or printable PDF.",
       "keywords": "batch qr code generator, excel to qr code, csv to qr code, bulk qr code generator, qr code pdf export, qr code labels, restaurant table qr code, product tag qr code, google review qr code, wifi qr card"
     },
     "colorpalette": {
       "title": "Free Online Image Color Palette Extractor for HEX RGB HSL",
-      "description": "Upload an image and extract dominant colors, supporting colors, and a full palette with HEX, RGB, HSL, CSS variables, and JSON. Useful for design palettes, frontend theme colors, marketing visuals, brand color systems, and image color extraction with local browser processing.",
+      "description": "Extract an image color palette online for free. Sample dominant colors as HEX, RGB, or HSL, then copy CSS variables or export the palette as JSON.",
       "keywords": "image color picker, image palette extractor, extract dominant color, image dominant color, HEX color picker, RGB color picker, HSL color picker, CSS variables generator, design color palette, frontend color tool, online color extractor"
     },
     "svgpng": {
       "title": "Free Online SVG to PNG / JPG Converter, svg to png",
-      "description": "Convert SVG to PNG or SVG to JPG online with SVG file upload, pasted SVG source, custom width and height, scale, transparent background, background color, and JPG quality. Uses local browser Canvas export with no server upload. Useful for icons, logos, illustrations, OpenGraph images, and frontend assets.",
+      "description": "Convert SVG to PNG or JPG online for free. Upload an SVG or paste its source, set the size and background, and export the image in your browser.",
       "keywords": "SVG to PNG, SVG to JPG, svg to png, svg to jpg, online SVG to PNG, online SVG to JPG, SVG image converter, export SVG to PNG, export SVG to JPG, frontend SVG converter, logo to PNG"
     },
     "imagecrop": {
       "title": "Free Online Batch Image Crop Tool for Mixed Image Sizes",
-      "description": "Batch crop JPG, PNG, and WebP images online with percentage-based edge cropping or fixed aspect ratio cropping. Good for mixed image sizes, avatar crops, product image crops, and cover image cleanup. Runs locally in your browser.",
+      "description": "Batch crop mixed image sizes online for free. Trim each edge by a percentage or apply a fixed aspect ratio to JPG, PNG, and WebP files.",
       "keywords": "batch image crop, crop images online, crop mixed image sizes, aspect ratio image crop, batch photo crop, avatar image crop, product image crop, center crop images, bulk image crop"
     },
     "heicconvert": {
       "title": "Free Online HEIC to JPG Converter with Compression",
-      "description": "Batch convert iPhone HEIC and HEIF photos to JPG, PNG, or WebP online with quality compression, maximum side limit, preview, single downloads, and ZIP export. Runs locally in your browser.",
+      "description": "Use a free online HEIC to JPG converter with batch compression. Preview iPhone HEIC or HEIF photos, adjust quality, and download the images as a ZIP.",
       "keywords": "HEIC to JPG, HEIF to JPG, iPhone photo to JPG, HEIC to PNG, HEIC to WebP, batch HEIC converter, online HEIC converter, compress HEIC photos, convert HEIC photos"
     },
     "imageconvert": {
       "title": "Free Online Image Format Converter for JPG PNG WebP and AVIF",
-      "description": "Batch convert JPG, PNG, WebP, and AVIF images online. Supports PNG to JPG, JPG to WebP, WebP to PNG, AVIF conversion, single image downloads, and ZIP export. Runs locally in your browser.",
+      "description": "Use a free online image format converter for JPG, PNG, WebP, and AVIF. Convert a single picture or batch several files and download them in a ZIP.",
       "keywords": "image format converter, PNG to JPG, JPG to WebP, WebP to PNG, JPG to PNG, PNG to WebP, AVIF converter, AVIF to PNG, online image converter"
     },
     "imageresize": {
       "title": "Free Online Batch Image Resize Tool for JPG PNG and WebP",
-      "description": "Batch resize JPG, PNG, and WebP images online with exact width and height, proportional fit resizing, percentage scaling, single downloads, and ZIP export. Runs locally in your browser.",
+      "description": "Batch resize JPG, PNG, and WebP images online for free. Enter exact dimensions, fit proportionally, or scale by percentage and download a ZIP.",
       "keywords": "batch image resize, resize images online, image resizer, image dimension changer, exact image resize, proportional image resize, JPG resize tool, PNG resize tool, WebP resize tool, bulk image resize"
     },
     "imagewatermark": {
       "title": "Free Online Image Watermark Tool for Text and Logo Watermarks",
-      "description": "Batch add text watermarks or image logo watermarks to JPG, PNG, and WebP images online. Supports opacity, rotation, position, tiled watermark layout, single downloads, and ZIP export. Runs locally in your browser.",
+      "description": "Watermark images online for free with text or a logo. Set position, rotation, and opacity, then download individual pictures or the full batch.",
       "keywords": "image watermark tool, add watermark to image, batch image watermark, text watermark image, logo watermark image, add logo to photo, tile watermark across image, online image watermark"
     },
     "imagesizeconvert": {
       "title": "Free Online Target Size Image Compressor for KB and MB Limits",
-      "description": "Batch compress JPG, PNG, and WebP images to a target KB or MB size online. Automatically adjusts quality, optionally scales dimensions when needed, and supports single downloads and ZIP export. Runs locally in your browser.",
+      "description": "Compress images to a target size in KB or MB online for free. Adjust JPG, PNG, or WebP files to fit upload limits, then download the results.",
       "keywords": "compress image to target size, compress image to KB, compress image to MB, batch image size compressor, reduce image size online, compress JPG to 200KB, compress PNG to 1MB, compress WebP to target size, target file size image compressor"
     },
     "imagemetadata": {
       "title": "Free Online Image Metadata Viewer and Editor for EXIF IPTC and XMP",
-      "description": "View image metadata online for JPG, PNG, WebP, AVIF, HEIC, HEIF, and TIFF files. Inspect EXIF, GPS, IPTC, XMP, ICC, camera details, capture time, and color profile fields, then edit common JPEG EXIF fields locally in your browser.",
+      "description": "View EXIF, IPTC, and XMP image metadata online for free. Inspect GPS and camera details across formats and edit supported JPEG EXIF fields locally.",
       "keywords": "image metadata viewer, image metadata editor, EXIF viewer, EXIF editor, photo metadata, photo GPS metadata, XMP viewer, IPTC viewer, ICC profile viewer, online image metadata tool, JPEG EXIF editor"
     },
     "favicon": {
       "title": "Free Online Favicon Generator for PNG JPG and WebP",
-      "description": "Generate favicon.ico, favicon PNG files, apple-touch-icon, Android Chrome icons, site.webmanifest, and HTML icon tags from a PNG, JPG, or WebP image. Download all favicon files as a ZIP with local browser processing.",
+      "description": "Generate favicons online for free from PNG, JPG, or WebP. Download favicon.ico, touch icons, a web manifest, and HTML tags together in one ZIP.",
       "keywords": "favicon generator, favicon.ico generator, PNG to favicon, JPG to favicon, website icon generator, apple touch icon generator, favicon package, online favicon maker, generate favicon from image"
     },
     "imagesprite": {
       "title": "Free Online CSS Sprite Generator with CSS Coordinates",
-      "description": "Batch upload PNG, WebP, or JPG icons and merge them into sprite.png with generated sprite.css and sprite.json coordinates. Supports grid, horizontal, and vertical layouts, spacing, transparent background, and retina scale with local browser processing.",
+      "description": "Build a CSS sprite online for free. Pack PNG, JPG, or WebP icons into one sheet and download the sprite image with CSS coordinates and JSON data.",
       "keywords": "CSS sprite generator, image sprite generator, generate sprite sheet, sprite CSS coordinates, background-position generator, PNG to sprite, WebP to sprite, frontend sprite tool, online sprite maker"
     },
     "difftext": {
       "title": "Free Online Text Diff Tool for Line and Word Differences",
-      "description": "Compare two pieces of text online with line diff, word diff, split view, unified view, copied diff reports, and TXT export. Useful for code review, copywriting edits, contracts, config files, and Markdown documents with local browser processing.",
+      "description": "Use a free online text diff tool to compare drafts by line or word. Review changes side by side or in a unified view, then copy the diff report.",
       "keywords": "text diff, online text compare, compare text online, code diff, copywriting diff, contract comparison, line diff, word diff, diff checker, text comparison tool"
     },
     "csvdiff": {
       "title": "Free Online CSV Diff Tool for Spreadsheet Exports and Tables",
-      "description": "Compare two CSV or TSV files online with delimiter detection, header row toggle, cell trimming, side-by-side diff preview, pasted text input, upload support, and TXT report export. Useful for product lists, price tables, CRM exports, inventory CSV files, and spreadsheet-like data with local browser processing.",
+      "description": "Use a free online CSV diff tool to compare spreadsheet exports or TSV tables. Inspect changed cells side by side and download a text report.",
       "keywords": "csv diff, compare csv online, csv compare tool, csv difference checker, tsv diff, spreadsheet diff, compare table exports, inventory csv compare, csv file comparison"
     },
     "jsondiff": {
       "title": "Free Online JSON Diff Tool for API Responses and Config Files",
-      "description": "Compare two JSON objects online with validation, pretty formatting, key sorting, side-by-side diff preview, and TXT report export. Useful for API responses, request payloads, package.json, translation dictionaries, feature flags, and config files with local browser processing.",
+      "description": "Compare JSON online for free to spot changes in API responses and config files. Sort keys, review the diff side by side, and export a text report.",
       "keywords": "json diff, compare json online, json compare tool, json difference checker, api response diff, json config compare, package.json diff, json formatter and diff, online json comparison"
     },
     "wordcount": {
       "title": "Free Online Word Counter for Chinese Characters, English Words, and Social Limits",
-      "description": "Count Chinese characters, English words, total characters, no-space characters, paragraphs, sentences, reading time, and social media length limits online. Useful for SEO titles, meta descriptions, Xiaohongshu titles, WeChat titles, English articles, Chinese copy, and marketing content with local browser processing.",
+      "description": "Count Chinese characters and English words online for free. Check social media length limits, characters without spaces, and estimated reading time.",
       "keywords": "word counter, online word count, character counter, Chinese character counter, English word counter, paragraph counter, sentence counter, reading time estimator, SEO title length, meta description length, social media character limit, Xiaohongshu title length"
     },
     "textdedupe": {
       "title": "Free Online Text Dedupe Tool for Line Deduplication and Duplicate Stats",
-      "description": "Remove duplicate text lines online with empty-line removal, trimming, case-sensitive matching, first occurrence order, sorted output, and duplicate statistics. Useful for keyword dedupe, URL dedupe, email cleanup, list dedupe, SKU dedupe, ID list cleanup, and log cleanup with local browser processing.",
+      "description": "Remove duplicate text lines online for free. Keep the first occurrence, trim spaces, and review duplicate counts for URLs, keywords, or email lists.",
       "keywords": "text dedupe, line dedupe, online text dedupe, remove duplicate lines, delete duplicate lines, keyword dedupe, URL dedupe, email dedupe, list dedupe, ID dedupe, log dedupe, duplicate statistics"
     },
     "yamljson": {
       "title": "Free Online YAML JSON Converter for Developer Config Files",
-      "description": "Convert YAML to JSON and JSON to YAML online with auto detection, formatting, compact JSON, YAML indentation, key sorting, copy, and download. Useful for Kubernetes, Docker Compose, GitHub Actions, CI/CD, package.json, API payloads, and developer configuration files. Processing runs locally in your browser.",
+      "description": "Convert YAML to JSON or JSON to YAML online for free. Format config files, adjust indentation, sort keys, and copy or download the result.",
       "keywords": "YAML to JSON, JSON to YAML, YAML JSON converter, online YAML to JSON, online JSON to YAML, config file converter, YAML formatter, JSON formatter, Docker Compose JSON, Kubernetes YAML JSON, developer tool"
     },
     "jwtdecode": {
       "title": "Free Online JWT Decoder for Header, Payload, and Expiration Time",
-      "description": "Decode JWT tokens locally online. Inspect Header and Payload JSON, view alg, typ, kid, exp, iat, nbf, iss, aud, sub, and convert expiration timestamps into human-readable time. Includes random examples, copy, and JSON download. Decoding only; signature is not verified.",
+      "description": "Decode JWTs online for free. Read the header and payload, inspect claims and expiration time, and export JSON locally without verifying the signature.",
       "keywords": "JWT decoder, JWT decode, decode JWT online, JSON Web Token decoder, JWT expiration checker, JWT Header Payload decoder, online JWT parser, jwt token decoder, JWT claims viewer"
     },
     "pdforganize": {
       "title": "Free Online PDF Page Delete, Rotate, and Reorder Tool",
-      "description": "Upload a PDF, preview page thumbnails, drag to reorder pages, delete unwanted pages, rotate page orientation, and export a new PDF locally in your browser without uploading.",
+      "description": "Delete, rotate, and reorder PDF pages online for free. Review the thumbnails, drag pages into reading order, and export the revised PDF locally.",
       "keywords": "delete PDF pages, reorder PDF pages, rotate PDF pages, organize PDF online, PDF page manager, rearrange PDF pages"
     },
     "pdfimage": {
       "title": "Free Online PDF to Image Converter for JPG and PNG",
-      "description": "Convert every PDF page to JPG or PNG images online. Choose image clarity and JPG quality, download single pages, or export all images as a ZIP. Useful for contracts, invoices, and reports with local browser processing.",
+      "description": "Convert PDF pages to JPG or PNG images online for free. Choose clarity and JPG quality, then download individual pages or all images in a ZIP.",
       "keywords": "PDF to image, PDF to JPG, PDF to PNG, export PDF pages as images, online PDF to JPG, PDF page image export, convert PDF pages to images"
     },
     "pdfprintfix": {
       "title": "Free Online PDF Print Orientation Fixer for Scanned PDFs",
-      "description": "Fix scanned PDFs that look portrait on screen but print sideways or landscape. Flatten page rotation into the PDF itself so the visible orientation and printed orientation stay consistent. Local browser processing with no server upload.",
+      "description": "Fix the print orientation of scanned PDFs online for free. Flatten page rotation so pages displayed upright on screen also print the right way up.",
       "keywords": "pdf print orientation fixer, fix rotated pdf for printing, scanned pdf prints sideways, flatten pdf rotation, pdf orientation mismatch, portrait pdf prints landscape, pdf print rotation fix"
     },
     "pdfcompress": {
       "title": "Free Online Batch PDF Compression Tool to Compress PDF Size",
-      "description": "Batch compress PDF size online with text-preserving and smaller-file modes for contracts, reports, scanned PDFs, invoices, and upload limits. Local browser processing with no server upload.",
+      "description": "Batch compress PDFs online for free to meet upload limits. Choose a text-preserving or smaller-file mode for scanned documents, invoices, and reports.",
       "keywords": "PDF compression, batch PDF compression, compress PDF size, online PDF compression, PDF file compressor, free PDF compressor, reduce PDF size, scanned PDF compression"
     },
     "pdfaddimage": {
       "title": "Free Online Insert Images into PDF Tool with Page Numbers",
-      "description": "Insert JPG, PNG, or WebP images into a PDF from a specified page position. Auto arrange multiple images per page or use one image per page, with optional PDF page numbers. Local browser processing.",
+      "description": "Insert images into a PDF online for free. Choose where the new pages go, arrange multiple photos per page, and add page numbers before exporting.",
       "keywords": "insert images into PDF, add images to PDF, add image pages to PDF, add page numbers to PDF, image to PDF pages, online PDF image editor"
     },
     "pdfsign": {
       "title": "Free Online PDF Signature Tool with Background Removal",
-      "description": "Add a handwritten signature image to PDF online with background removal, transparent PNG preview, drag-and-resize placement on any page, browser signature saving, and local signed PDF export.",
+      "description": "Sign a PDF online for free with a handwritten signature image. Remove the background, preview the signature, and drag it into position on the page.",
       "keywords": "add signature to PDF, PDF signature image, sign PDF online, handwritten signature PDF, remove signature background, transparent signature PDF, drag signature onto PDF, online PDF signing tool, contract PDF signature"
     },
     "pdfwatermark": {
       "title": "Free Online PDF Watermark Tool for Text and Image Watermarks",
-      "description": "Add text watermarks or image watermarks to PDF online with opacity, rotation, position, and page range controls. Useful for contracts, quotes, internal files, draft PDFs, and sample documents with local browser processing.",
+      "description": "Add text or image watermarks to PDFs online for free. Choose position, rotation, opacity, and a page range before exporting the watermarked file.",
       "keywords": "PDF watermark tool, add watermark to PDF, text watermark PDF, image watermark PDF, logo watermark PDF, confidential watermark PDF, draft watermark PDF, sample watermark PDF, online PDF watermark"
     },
     "pdfpagenumber": {
       "title": "Free Online PDF Page Number Tool with Position, Style, and Start Number",
-      "description": "Batch add page numbers to PDF files online with page number position, display style, font size, color, weight, starting number, and target page range controls. Local browser processing with no server upload.",
+      "description": "Add page numbers to PDFs online for free. Pick the position, style, starting number, and page range before downloading your numbered documents.",
       "keywords": "add page numbers to PDF, PDF page number tool, batch PDF page numbering, PDF footer page numbers, start page number PDF, PDF page numbering online, number PDF pages"
     },
     "pdfprotect": {
       "title": "Free Online PDF Password Protect Tool",
-      "description": "Add an open password to PDF files online with batch PDF encryption, user password and optional owner password settings. Local browser processing with no server upload.",
+      "description": "Password protect PDFs online for free. Set an opening password for each batch of files, optionally add an owner password, and encrypt them locally.",
       "keywords": "password protect PDF, encrypt PDF, add password to PDF, PDF password tool, protect PDF online, batch PDF encryption, PDF open password"
     },
     "pdfwhiteout": {
       "title": "Free Online PDF Eraser Tool to Cover Selected PDF Areas",
-      "description": "Add white blocks to selected PDF areas online to erase or cover text, numbers, names, addresses, and other visible content. Draw regions, move and resize them, and export a new PDF locally in your browser.",
+      "description": "Use the free online PDF eraser to cover selected areas with white blocks. Draw and resize a box over visible content, then export the edited PDF.",
       "keywords": "PDF eraser tool, PDF whiteout tool, cover PDF text, white block on PDF, hide PDF content, PDF white rectangle, cover selected PDF area, PDF content masking"
     },
     "excelcompare": {
       "title": "Free Online Excel Column Comparison Tool for Matches and Differences",
-      "description": "Upload one or two Excel files and compare selected columns online. Find values in both columns, only in column A, and only in column B, with trim-space and containment matching. Runs locally in your browser.",
+      "description": "Compare two Excel columns online for free, even across files. Find matching values and see which entries appear only in the first or second column.",
       "keywords": "Excel column comparison, compare Excel columns online, find matching Excel values, find Excel differences, Excel compare tool"
     },
     "exceldedupe": {
       "title": "Free Online Excel Deduplication Tool for Duplicate Rows",
-      "description": "Upload an Excel file and deduplicate rows online by one column or multiple columns. Find duplicate rows and export deduplicated rows, duplicate rows, and duplicate value statistics. Runs locally in your browser.",
+      "description": "Use a free online Excel deduplication tool to find duplicate rows by one or more columns. Export the cleaned rows, repeated values, or counts.",
       "keywords": "Excel deduplication, remove duplicates from Excel, find duplicate Excel rows, online Excel duplicate checker, Excel multi-column dedupe"
     },
     "excelclean": {
       "title": "Free Online Excel Field Cleaning Tool for Messy Data",
-      "description": "Upload Excel and clean messy fields online. Trim spaces, remove all spaces, convert full-width characters, change case, remove line breaks and invisible characters, normalize date formats, and validate phone, ID, and email formats.",
+      "description": "Clean messy Excel fields online for free. Trim spaces, convert full-width characters, normalize dates, and check email or phone number formats.",
       "keywords": "Excel data cleaning, Excel trim spaces, Excel date format converter, Excel full-width to half-width, Excel format validation, phone email ID validation, online Excel cleaning tool"
     },
     "excelsplitmerge": {
       "title": "Free Online Excel Column Merge and Split Tool",
-      "description": "Upload Excel to merge multiple columns into one column, split one column by comma, space, newline, tab, semicolon, or custom delimiters, and extract name, phone, and address fields. Runs locally in your browser.",
+      "description": "Merge or split Excel columns online for free. Join selected fields, split cells by a delimiter, or extract names, phone numbers, and addresses.",
       "keywords": "Excel merge columns, Excel split column, Excel text to columns tool, split name phone address Excel, Excel delimiter split, online Excel merge split"
     },
     "exceljson": {
       "title": "Free Online CSV / Excel to JSON Converter with JSONL to Excel",
-      "description": "Convert Excel to JSON, CSV to JSON, and JSON / JSONL to Excel online. Use the first row as field names, copy JSON results, and download JSON, JSONL, or xlsx files. Runs locally in your browser.",
+      "description": "Convert CSV or Excel to JSON online for free. Use column headers as field names, export JSONL, or turn a JSON or JSONL file into an Excel sheet.",
       "keywords": "Excel to JSON, CSV to JSON, JSON to Excel, JSONL to Excel, online JSON to Excel, Excel JSON converter, CSV JSON converter"
     }
   },

@@ -3,7 +3,7 @@ title: Best Use Cases for Claude3.5 - Optimizing Sokoban Level Thumbnails
 date: '2024-12-18 20:00:00'
 tags: ['claude', 'sokoban']
 keywords: ['Claude3.5 Frontend Development', 'Canvas SVG Optimization', 'Free Online Sokoban']
-description: A case study of optimizing Sokoban level thumbnails demonstrates Claude3.5's effectiveness in frontend development. From initial canvas implementation to device pixel ratio optimization, and finally to SVG solution, showcasing different stages of AI-assisted technical iterations.
+description: "See how Claude3.5 helped optimize Sokoban level thumbnails. Compare the canvas rendering, device pixel ratio adjustments, and the switch to SVG."
 ---
 
 My online Sokoban game has [numerous levels](https://gallery.selfboot.cn/en/games/sokoban/more), where the level thumbnails were initially generated using canvas. Since Claude3.5 generated most of the code, I didn't pay much attention to the thumbnail quality at first.

@@ -3,7 +3,7 @@ title: Visualizing Binary Search Trees with Claude 3.5
 date: '2024-09-08 14:00:00'
 tags: ['claude']
 keywords: ['Claude 3.5 for frontend assistance', 'Binary Search Tree', 'Algorithm Visualization']
-description: A binary search tree is a special type of binary tree where the value of each node in the left subtree is less than the node's value, and the value of each node in the right subtree is greater than the node's value. This article uses Claude 3.5 to implement a visualization of a binary search tree, supporting insert, delete, and search operations.
+description: "See how I built a binary search tree visualization with Claude 3.5. Follow the comparisons and tree changes behind search, insertion, and deletion."
 ---
 
 While reviewing the [LevelDB source code](https://selfboot.cn/en/tags/leveldb/), I came across the skip list implementation. The skip list paper mentioned binary search trees, which inspired me to create a visualization for binary search trees. So, I started to leverage Claude 3.5 to help me implement it.
