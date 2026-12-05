@@ -230,6 +230,9 @@ importers:
       '@types/jest':
         specifier: ^29.5.14
         version: 29.5.14
+      acorn:
+        specifier: 8.19.0
+        version: 8.19.0
       eslint:
         specifier: ^9.39.0
         version: 9.39.5(jiti@1.21.7)

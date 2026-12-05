@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 const LOCALES = ['en', 'zh'];
 const PUBLIC_FILE_PATHS = new Set([
+  '/90d513c720ec40e3a57f488239db260c.txt',
   '/90d513c720ec40e3a57f488239db260c.txt ',
   '/90d513c720ec40e3a57f488239db260c.txt%20',
   '/BingSiteAuth.xml',

@@ -2,31 +2,48 @@ name: Submit New URLs to Bing
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview URLs without sending or advancing the checkpoint
+        type: boolean
+        default: true
+
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
 
 jobs:
   submit-urls:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     permissions:
-      contents: read
+      contents: write # Fast-forward the dedicated indexnow-state branch.
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+      - uses: pnpm/action-setup@v2
         with:
           version: 9.9.0
-          
-      - name: Install dependencies
-        run: pnpm install
-        
-      - name: Submit new URLs to Bing
-        run: node scripts/submit-to-bing.mjs
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Plan and submit
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          args=(--ci --audit "$RUNNER_TEMP/indexnow")
+          if [[ "$DRY_RUN" == true ]]; then args+=(--dry-run); fi
+          node scripts/submit-to-bing.mjs "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: indexnow-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/indexnow
+          if-no-files-found: ignore

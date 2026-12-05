@@ -25,6 +25,8 @@ jobs:
       run: pnpm --version
     - name: Install dependencies
       run: pnpm install --frozen-lockfile
+    - name: Test IndexNow change tracking and submission
+      run: node --test scripts/__tests__/indexnow.test.mjs
     - name: Run tests
       run: pnpm test -- --coverage
     - name: Upload results to Codecov

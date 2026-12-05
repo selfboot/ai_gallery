@@ -40,3 +40,5 @@ out/
 
 # Generated
 src/generated/
+
+/public/files/site-revision.txt
