@@ -156,15 +156,25 @@ test("CLI uses a durable checkpoint, verifies production before POST and resumes
   const run = (head, status, ...args) => spawnSync(process.execPath, ["--import", fake, cli, "--ci", "--audit", "audit", ...args], {
     cwd: repo.cwd, encoding: "utf8", env: { ...process.env, GITHUB_SHA: head, GITHUB_REF: "refs/heads/main", MOCK_STATUS: String(status) },
   });
-  const state = () => JSON.parse(repo.git("--git-dir=" + remote, "show", "indexnow-state:state.json"));
+  const state = () => JSON.parse(repo.git("--git-dir=" + remote, "show", "refs/notes/indexnow-state:state.json"));
   assert.equal(run(repo.initial, 200, "--dry-run").status, 0);
   assert.throws(state);
   assert.equal(run(repo.initial, 403).status, 1);
   assert.equal(state().submitted, null);
   assert.equal(state().bootstrap, repo.initial);
+  // Recreate the original remote layout after a partial submission.
+  const notes = "refs/notes/indexnow-state";
+  const legacy = "refs/heads/indexnow-state";
+  const remoteGit = (...args) => repo.git("--git-dir=" + remote, ...args);
+  assert.equal(remoteGit("for-each-ref", "--format=%(refname)", "refs/heads"), "refs/heads/main");
+  const oldTip = remoteGit("rev-parse", notes);
+  remoteGit("update-ref", legacy, oldTip);
+  remoteGit("update-ref", "-d", notes);
   const success = run(repo.initial, 202);
   assert.equal(success.status, 0, success.stderr);
   assert.equal(state().submitted, repo.initial);
+  assert.equal(remoteGit("rev-parse", notes + "^"), oldTip);
+  assert.equal(remoteGit("rev-parse", legacy), oldTip);
   assert.equal(run(repo.initial, 403).status, 0);
   assert.equal(readFileSync(join(repo.cwd, "calls"), "utf8").trim().split("\n").length, 2);
   repo.write(app + "games/minesweeper/logic.js", "updated");

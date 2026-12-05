@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      contents: write # Fast-forward the dedicated indexnow-state branch.
+      contents: write # Fast-forward refs/notes/indexnow-state.
     steps:
       - uses: actions/checkout@v4
         with:

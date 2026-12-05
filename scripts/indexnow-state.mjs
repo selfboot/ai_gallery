@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 
-const REF = "refs/heads/indexnow-state";
+const REF = "refs/notes/indexnow-state";
+const LEGACY_REF = "refs/heads/indexnow-state";
 function git(args, input) {
   return execFileSync("git", args, { input, encoding: "utf8", timeout: 30_000 }).trim();
 }
@@ -9,14 +10,19 @@ export function mainRevision() {
   return git(["ls-remote", "--exit-code", "origin", "refs/heads/main"]).split("\t")[0];
 }
 
-// The state branch contains a single JSON file. Each push must fast-forward the
-// state we read, so even an overlapping or interrupted runner cannot rewind it.
+// Keep the checkpoint outside the branch and tag namespaces watched by build services.
+// On migration, use the legacy commit as the first parent but lease an absent new ref.
 export function openState() {
   let previous;
+  let expected = "";
   let state = { submitted: null, bootstrap: null, retryAt: 0 };
-  if (git(["ls-remote", "origin", REF])) {
-    git(["fetch", "--no-tags", "origin", REF]);
+  const remoteRefs = git(["ls-remote", "--refs", "origin", REF, LEGACY_REF])
+    .split("\n").map(line => line.split("\t")[1]);
+  const source = remoteRefs.includes(REF) ? REF : LEGACY_REF;
+  if (remoteRefs.includes(source)) {
+    git(["fetch", "--no-tags", "origin", source]);
     previous = git(["rev-parse", "FETCH_HEAD"]);
+    if (source === REF) expected = previous;
     state = JSON.parse(git(["show", previous + ":state.json"]));
     const sha = /^[0-9a-f]{40}$/;
     if (!(sha.test(state.submitted) || state.submitted === null && sha.test(state.bootstrap)) ||
@@ -31,7 +37,8 @@ export function openState() {
       const commit = git(["-c", "user.name=github-actions[bot]", "-c",
         "user.email=41898282+github-actions[bot]@users.noreply.github.com",
         "commit-tree", tree, ...parents, "-m", "Update IndexNow submission state"]);
-      git(["push", "--force-with-lease=" + REF + ":" + (previous ?? ""), "origin", commit + ":" + REF]);
+      git(["push", "--force-with-lease=" + REF + ":" + expected, "origin", commit + ":" + REF]);
+      expected = commit;
       previous = commit;
       Object.assign(state, next);
     },
