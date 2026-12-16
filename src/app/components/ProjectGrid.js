@@ -16,7 +16,11 @@ const ProjectCard = async ({ title, description, image, images, localImages, lin
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
       <ResponsiveWebPImage src={cover} fallbackSrc={localImages?.[lang]} alt={dict[title] || title} isGif={isGif} priority={false} />
       <div className="p-4">
-        <h3 className="text-lg font-semibold mb-2">{dict[title] || title}</h3>
+        <h3 className="text-lg font-semibold mb-2">
+          <Link href={localizedLink} prefetch={false} className="hover:text-blue-700 hover:underline">
+            {dict[title] || title}
+          </Link>
+        </h3>
         <p className="text-gray-600 mb-4">{dict[description] || description}</p>
         <Link
           href={localizedLink}

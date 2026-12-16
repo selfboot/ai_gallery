@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import template from './templates';
 
+const englishFields = { name: 'Student name', school: 'School', date: 'Date', title: 'Award title' };
+
 export default function GenAwards({ lang }) {
   const [textValues, setTextValues] = useState({});
 
@@ -32,7 +34,7 @@ export default function GenAwards({ lang }) {
     <div className="max-w-4xl mx-auto p-4">
       <div className="mb-8">
         <h2 className="text-2xl font-bold mb-4">
-          {template.name}生成器
+          {lang === 'en' ? 'Certificate preview' : '奖状预览'}
         </h2>
 
         {/* 预览区域 */}
@@ -47,7 +49,7 @@ export default function GenAwards({ lang }) {
           {/* 底图 */}
           <img
             src={template.imageUrl}
-            alt={template.name}
+            alt={lang === 'en' ? 'Student award template' : template.name}
             className="absolute top-0 left-0 w-full h-full object-contain"
           />
 
@@ -79,10 +81,11 @@ export default function GenAwards({ lang }) {
       <div className="bg-white p-6 rounded-lg shadow-md space-y-4">
         {template.textPositions.map(position => (
           <div key={position.id} className="flex flex-col space-y-2">
-            <label className="text-sm font-medium text-gray-700">
-              {position.id}
+            <label htmlFor={`award-${position.id}`} className="text-sm font-medium text-gray-700">
+              {lang === 'en' ? englishFields[position.id] : position.label}
             </label>
             <input
+              id={`award-${position.id}`}
               type="text"
               value={textValues[position.id] || ''}
               onChange={(e) => {
@@ -100,7 +103,7 @@ export default function GenAwards({ lang }) {
           onClick={handleExport}
           className="w-full mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
-          导出图片
+          {lang === 'en' ? 'Download PNG' : '下载 PNG 图片'}
         </button>
       </div>
     </div>

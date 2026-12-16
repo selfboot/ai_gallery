@@ -280,7 +280,7 @@ export default function TemplateDocx({ lang, template }) {
                 <div className="h-full flex items-center justify-center">
                   <img
                     src={template.previewImage}
-                    alt={t(template.previewImageAlt)}
+                    alt={template.alt}
                     className="max-w-full max-h-full object-contain p-4"
                   />
                 </div>

@@ -1,9 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPage, galleryUrl, locations } from './check-indexing.mjs';
+import { checkPage, discoveryIssues, galleryUrl, locations, pageContent } from './check-indexing.mjs';
 import { crawlerRanges, summarize } from './googlebot.mjs';
 
 const page = 'https://gallery.selfboot.cn/zh/blog/mazegame';
+
+test('initial HTML must contain a heading and content beyond navigation and hydration scripts', () => {
+  const shell = pageContent(page, '<main><h1>Maze</h1><script>guide</script><nav>More</nav><div class="hidden">text</div></main>');
+  assert.equal(shell.hasBody, false);
+  assert.equal(shell.heading, 'Maze');
+  assert.equal(pageContent(page, '<main><p>Guide</p></main>').heading, undefined);
+});
+
+test('discovery follows visible local links, reports duplicate titles and detects isolated cycles', () => {
+  const home = galleryUrl('/zh/games');
+  const tool = galleryUrl('/zh/tools');
+  const record = (url, title, links) => pageContent(url,
+    '<title>' + title + '</title><main><h1>' + title + '</h1><p>Guide</p>' + links + '</main>');
+  const pages = new Map([
+    [home, record(home, 'Games', '<a rel="alternate" href="/zh/tools">Tools</a><a class="hidden" href="/zh/blog/mazegame">Maze</a>')],
+    [tool, record(tool, 'Tools', '<a href="/zh/blog/mazegame">Maze</a>')],
+    [page, record(page, 'Tools', '<a href="/zh/tools">Back</a>')],
+  ]);
+  const issues = discoveryIssues(pages);
+  assert.equal(issues.filter(issue => issue.startsWith('Unreachable')).length, 2);
+  assert.ok(issues.some(issue => issue.startsWith('Duplicate title')));
+  pages.set(home, record(home, 'Games', '<a href="tools#start">Tools</a>'));
+  pages.set(page, record(page, 'Maze', ''));
+  assert.deepEqual(discoveryIssues(pages), []);
+});
 
 test('only follows Gallery pages and refuses foreign redirects and private paths', () => {
   assert.equal(galleryUrl('/zh/blog/mazegame'), page);

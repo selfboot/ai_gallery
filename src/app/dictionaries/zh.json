@@ -488,18 +488,9 @@
   "exportGif": "导出 GIF",
   "generatingGif": "正在生成 GIF...",
   "hint": "提示",
-  "dynamicChartsIndexTitle": "重要数据动态图表",
+  "dynamicChartsIndexTitle": "人口与经济数据动态图表",
   "personalGenerate": "定制图表",
-  "dynamicChartsIndexDoc": [
-    "这里汇集了一系列随时间变化的重要指标数据，每个图表都展示了不同领域的关键数据趋势，让您能够直观地了解各种指标的历史变化和未来走向。\n\n",
-    "图表涵盖了多个领域，包括但不限于：\n",
-    "- 人口统计：展示世界各国人口增长趋势\n",
-    "- 经济指标：呈现GDP、通货膨胀率等经济数据的变化\n",
-    "- 科技发展：显示互联网用户数量、智能手机普及率等技术指标的演变\n",
-    "- 社会发展：展示教育水平、医疗保健覆盖率等社会进步指标\n\n",
-    "每个图表都采用了动态条形图的形式，让数据的变化过程更加直观和生动。部分公开数据还提供了下载链接，方便您进行进一步的分析和研究。\n\n",
-    "也可以用自己的私有数据，生成定制化的动态图表。"
-  ],
+  "dynamicChartsIndexDoc": "这里可以比较各国人口和收入的变化，也可以查看中国各省的 GDP、人口、出生率和财政收支。打开图表后，可以对照折线图和动态排名，也可以下载原始数据。",
   "ChartsIndexTableTitle": "标题",
   "ChartsIndexTableIntro": "介绍",
   "ChartsIndexTableDataSource": "数据源",
@@ -2861,7 +2852,7 @@
   "download_maze": "下载迷宫",
   "more_templates": "更多模板",
   "custom_template": "自定义模板",
-  "gendocx_templates": "在线批量生成 word 模板",
+  "gendocx_templates": "Excel 批量生成 Word 奖状和证书模板",
   "gendocx_template_preview": "模板效果预览",
   "gendocx_upload_excel": "上传 Excel文件",
   "award_alt": "奖状效果预览图",
@@ -3251,6 +3242,7 @@
   "pdfprotect_confirm": "确定",
   "seo": {
     "awards": {
+      "title": "在线制作学生奖状，下载 PNG 图片",
       "description": "在线制作三好学生奖状，填写学生姓名、学校、颁发日期和荣誉称号。预览文字在证书模板上的位置，下载 PNG 图片用于打印或分享。"
     },
     "index": {

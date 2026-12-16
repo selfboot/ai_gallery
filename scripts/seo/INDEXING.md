@@ -5,9 +5,10 @@
 ## 区分线上响应与 Google 实际抓取
 
 ```sh
-# 本地构建后，检查生成的 sitemap、hreflang 目标和每个静态页面的 canonical
+# 本地构建后，检查站点地图、规范网址、初始正文和站内链接
 npm run build
 node scripts/seo/check-indexing.mjs --built
+node scripts/seo/audit.mjs --html-dir .next/server/app --strict
 
 # 线上 GET。省略路径时串行检查全部 sitemap 页面
 node scripts/seo/check-indexing.mjs
@@ -15,8 +16,12 @@ node scripts/seo/check-indexing.mjs /zh/blog/mazegame /en/blog/minesweeper2 /alg
 node scripts/seo/check-indexing.mjs --bot-ua /zh/blog/mazegame /en/blog/minesweeper2 /algorithms/skiplist
 
 # 不访问网络的回归测试
-node --test scripts/seo/indexing.test.mjs
+node --test scripts/seo/*.test.mjs
 ```
+
+本地模式还会检查标题重复、缺少主标题或正文，以及无法从英文或中文入口沿 HTML 链接找到的页面。入口取 /en/games 和 /zh/games，繁体页面从中文入口查找。检查会忽略脚本、隐藏元素、语言切换备用链接和 nofollow 链接，不执行浏览器脚本，也不评估正文质量。某组页面即使互相链接，也必须能从入口到达。
+
+统计收录率时，先在 Search Console 的「网页索引」中选择「所有已提交网页」。以同一天同一筛选下的已收录与未收录之和为分母，另记报告更新日期。对照「已发现」和「已抓取」的示例，按语言和目录分组，单独复查软 404、403 和 Google 选择的规范网址。切勿用当前构建的页面数替代历史报告分母。
 
 线上检查读取 robots.txt 声明和全站禁抓指令、两个语言子地图、HTTP 状态、跳转、页面主体、canonical 以及 noindex。解析针对本项目生成的格式。跟随站内跳转，sitemap 里的跳转地址会报错。传入路径时输出每一跳的状态、Cloudflare Ray ID、挑战标头、CDN 和 OpenNext 缓存信息。仅修改 User-Agent 无法模拟 Google 的来源 IP。Google 的实时检查也可能与日常 Googlebot 抓取结果不同。
 

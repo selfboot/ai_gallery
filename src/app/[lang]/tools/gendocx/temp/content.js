@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { useI18n } from "@/app/i18n/client";
-import { documentTemplates } from "../templates";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -87,23 +86,22 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
 };
 
 const TemplateThumbnail = ({ template, lang }) => {
-  const { t } = useI18n();
-
   return (
     <Link href={`/${lang}/tools/gendocx/temp/${template.id}`} prefetch={false} className="block group">
       <div className="border rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow h-full">
         <div className="aspect-[16/9] relative overflow-hidden bg-gray-50">
           <img
             src={template.previewImage}
-            alt={t(template.previewImageAlt)}
+            alt=""
             className="w-full h-full object-cover"
             loading="lazy"
           />
         </div>
         <div className="p-4">
-          <h3 className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1">
-            {t(template.id)}
+          <h3 className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors">
+            {template.title}
           </h3>
+          <p className="mt-2 text-sm text-gray-600">{template.description}</p>
         </div>
       </div>
     </Link>
@@ -111,15 +109,14 @@ const TemplateThumbnail = ({ template, lang }) => {
 };
 
 // 主组件
-export default function TemplateGallery({ lang }) {
+export default function TemplateGallery({ lang, templates }) {
   const containerRef = useRef(null);
   const [containerWidth, setContainerWidth] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [requestedPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(24);
-  const { t } = useI18n();
 
-  const templates = Object.values(documentTemplates);
   const totalPages = Math.ceil(templates.length / itemsPerPage);
+  const currentPage = Math.min(requestedPage, totalPages);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, templates.length);
   const currentTemplates = templates.slice(startIndex, endIndex);
@@ -156,7 +153,8 @@ export default function TemplateGallery({ lang }) {
       const viewportHeight = window.innerHeight - 300;
       const itemHeight = 280;
       const rowsPerPage = Math.max(1, Math.floor(viewportHeight / itemHeight));
-      return itemsPerRow * rowsPerPage;
+      // Keep the whole starter collection visible on short screens after hydration.
+      return Math.max(4, itemsPerRow * rowsPerPage);
     },
     [getItemsPerRow]
   );
@@ -207,10 +205,6 @@ export default function TemplateGallery({ lang }) {
   }, []);
 
   const itemsPerRow = getItemsPerRow(containerWidth || 0);
-
-  if (containerWidth === null) {
-    return <div ref={containerRef} className="w-full" />;
-  }
 
   return (
     <div ref={containerRef} className="w-full space-y-6">

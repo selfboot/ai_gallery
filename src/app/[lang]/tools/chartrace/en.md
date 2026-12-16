@@ -1,4 +1,4 @@
-[Here](/en/tools/chartrace/dynamic) you can find a collection of pre-generated dynamic bar charts covering various interesting datasets.
+Explore [bar chart races for population, income, and GDP](/en/tools/chartrace/dynamic) to see how the same data looks as a line chart and a changing ranking. Compare [world population](/en/tools/chartrace/dynamic/population-growth) with [income](/en/tools/chartrace/dynamic/income-growth) from 1800 to 2015, or follow [GDP by Chinese province](/en/tools/chartrace/dynamic/china_gdp) from 2004 to 2023.
 
 Bar Chart Race is a dynamic data visualization method that vividly displays data trends over time. This tool helps you easily create professional bar chart race animations. It supports JSON, CSV, XLSX, and XLS file uploads - please ensure your data format is correct. **All file processing is done locally in your browser; no files are uploaded to servers**.
 

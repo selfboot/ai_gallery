@@ -1,3 +1,4 @@
+import BlogMarkdown from "@/app/components/BlogMarkdown";
 import { getDictionary } from "@/app/dictionaries";
 import RateLimiter from "./ClientContent";
 import { PageMeta } from "@/app/components/Meta";
@@ -19,7 +20,7 @@ export async function generateMetadata(props) {
     keywords: dict.seo.ratelimit.keywords,
     canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms/ratelimit`,
     publishedDate: "2024-07-14T02:00:00.000Z",
-    updatedDate: "2024-07-15T02:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   });
 }
 
@@ -34,6 +35,7 @@ export default async function RateLimiterPage(props) {
     <>
       <PageHeader lang={lang} pathname={`/${lang}/algorithms/ratelimit`} />
       <ScopedI18nProvider locale={lang} scope="algorithms/ratelimit"><RateLimiter lang={lang} /></ScopedI18nProvider>
+      <BlogMarkdown lang={lang} directory="src/app/[lang]/algorithms/ratelimit" />
       <CommonComments lang={lang} />
     </>
   );

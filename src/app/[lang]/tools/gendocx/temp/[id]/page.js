@@ -58,10 +58,12 @@ export default async function TemplatePage(props) {
   const template = documentTemplates.find((template) => template.id === id);
   if (!template) return notFound();
 
+  const dict = await getDictionary(lang);
   return (
     <>
       <PageHeader lang={lang} pathname={`/${lang}/tools/gendocx/temp/${id}`} title={template.id} />
-      <ScopedI18nProvider locale={lang} scope="tools/gendocx/temp/[id]"><TemplateDocx lang={lang} template={template} /></ScopedI18nProvider>
+      <p className="mb-6 leading-7 text-gray-700">{dict.gendocx_temp[id]}</p>
+      <ScopedI18nProvider locale={lang} scope="tools/gendocx/temp/[id]"><TemplateDocx lang={lang} template={{ ...template, name: dict[id], alt: dict[template.previewImageAlt] }} /></ScopedI18nProvider>
       <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/gendocx/temp" />
     </>
   );

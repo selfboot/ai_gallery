@@ -1,3 +1,4 @@
+import BlogMarkdown from "@/app/components/BlogMarkdown";
 import { getDictionary } from "@/app/dictionaries";
 import TokenBucketVisualization from "./ClientContent";
 import { PageMeta } from "@/app/components/Meta";
@@ -19,7 +20,7 @@ export async function generateMetadata(props) {
     keywords: dict.seo.tokenbucket.keywords,
     canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms/tokenbucket`,
     publishedDate: "2024-07-15T02:00:00.000Z",
-    updatedDate: "2024-07-15T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   });
 }
 
@@ -34,6 +35,7 @@ export default async function TokenBucketPage(props) {
     <>
       <PageHeader lang={lang} pathname={`/${lang}/algorithms/tokenbucket`} />
       <ScopedI18nProvider locale={lang} scope="algorithms/tokenbucket"><TokenBucketVisualization lang={lang} /></ScopedI18nProvider>
+      <BlogMarkdown lang={lang} directory="src/app/[lang]/algorithms/tokenbucket" />
       <CommonComments lang={lang} />
     </>
   );

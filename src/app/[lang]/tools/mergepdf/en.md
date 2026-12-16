@@ -7,9 +7,12 @@ This tool merges multiple PDF files into one directly in your browser. All proce
 3. Click **Merge X documents** after at least 2 files are ready.
 4. The merged PDF is generated locally and downloaded automatically.
 
-## Features
+## Insert a cover or a page in the middle
 
-- Merge multiple PDF files with original page content preserved.
-- Supports drag-and-drop sorting to customize output order.
-- Fully local processing in browser for better privacy.
-- Fast output and one-click download.
+For a one-page cover, a six-page report and a two-page appendix, arrange the three files in that order. In the nine-page result, the report starts on page 2 and the appendix starts on page 8. Any page numbers already printed on the originals stay where they were.
+
+To insert a single diagram after page 3 of the report, [split the report into pages 1–3 and 4–6](/en/tools/splitpdf). Put the diagram between those two files before merging. If you already have a merged copy, you can also [move individual pages](/en/tools/pdforganize).
+
+## Why does a file show as already added?
+
+The list checks file names. If two folders each contain a different file named `report.pdf`, rename one copy before adding it to the list.

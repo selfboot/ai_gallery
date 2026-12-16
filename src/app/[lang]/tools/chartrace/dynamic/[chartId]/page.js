@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { dynamicChartConfigs } from '../../dynamicChartConfigs';
 import CommonComments from "@/app/components/GiscusComments";
 import DynamicChart from './ClientContent';
@@ -97,19 +99,24 @@ export default async function DynamicChartPage(props) {
   const { chartId, lang } = params;
   const config = dynamicChartConfigs.find((c) => c.id === chartId);
 
-  if (!config) {
-    return <div className="text-center py-10">Chart not found</div>;
-  }
+  if (!config) notFound();
 
   const chartData = await fetchChartData(config.dataFile, config);
+  if (!chartData) throw new Error(`Invalid chart data for ${chartId}`);
 
-  // console.log("chartData", chartData);
-  if (!chartData) {
-    return <div className="text-center py-10">Error loading chart data</div>;
-  }
-
+  const dict = await getDictionary(lang);
+  const chart = dict.chartrace[chartId];
   return (
     <div>
+      <h1 className="my-4 text-3xl font-bold text-gray-800">{chart.title}</h1>
+      <nav className="mb-4 flex flex-wrap gap-x-5 gap-y-2 text-blue-700">
+        <Link href={`/${lang}/tools/chartrace/dynamic`}>{dict.dynamicChartsIndexTitle}</Link>
+        <a href={config.downloadUrl || `/racechart/${config.dataFile}`} download>
+          {lang === "en" ? "Download data" : "下载数据"} ({config.dataFile.split(".").pop().toUpperCase()})
+        </a>
+        <Link href={`/${lang}/tools/chartrace`}>{dict.personalGenerate}</Link>
+      </nav>
+      <p className="mb-8 leading-7">{chart.intro}</p>
       <ScopedI18nProvider locale={lang} scope="tools/chartrace/dynamic/[chartId]"><DynamicChart config={config} initialData={chartData} /></ScopedI18nProvider>
       <MobileToolAd className="mt-8" />
       <CommonComments lang={lang} />

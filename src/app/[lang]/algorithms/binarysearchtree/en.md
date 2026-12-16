@@ -80,4 +80,4 @@ Due to this good balance between equilibrium and performance, red-black trees ar
 
 B-Trees and B+ Trees: Multi-way search trees specially designed for external storage devices like disks. Unlike binary trees, these trees' nodes can contain multiple keys and children. **B-trees store data in all nodes, while B+ trees only store data in leaf nodes, using non-leaf nodes solely as indexes**. This structural design significantly reduces the number of disk I/O operations.
 
-[Skip Lists](https://gallery.selfboot.cn/algorithms/skiplist): Skip lists are linked list-based data structures that accelerate lookup operations by adding multiple layers of indexes to each node. Skip lists achieve O(log n) time complexity for search, insertion, and deletion operations, making them viable alternatives to balanced BSTs in certain scenarios.
+[Skip Lists](/en/algorithms/skiplist): Skip lists are linked list-based data structures that accelerate lookup operations by adding multiple layers of indexes to each node. Skip lists achieve O(log n) time complexity for search, insertion, and deletion operations, making them viable alternatives to balanced BSTs in certain scenarios.

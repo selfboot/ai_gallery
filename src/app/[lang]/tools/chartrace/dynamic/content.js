@@ -8,7 +8,7 @@ import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import CommonComments from "@/app/components/GiscusComments";
 import { faWrench } from "@fortawesome/free-solid-svg-icons";
 
-export default function DynamicChartsIndex({ lang }) {
+export default function DynamicChartsIndex({ lang, summaries }) {
   const { t } = useI18n();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSource, setSelectedSource] = useState('All');
@@ -24,12 +24,12 @@ export default function DynamicChartsIndex({ lang }) {
   const filteredConfigs = useMemo(() => {
     return dynamicChartConfigs.filter(config => {
       const title = t('chartrace')[config.id]?.title || '';
-      const intro = t('chartrace')[config.id]?.intro || '';
+      const intro = summaries[config.id];
       return (selectedSource === 'All' || config.dataSource === selectedSource) &&
         (title.toLowerCase().includes(searchTerm.toLowerCase()) ||
          (intro && intro.toLowerCase().includes(searchTerm.toLowerCase())));
     });
-  }, [searchTerm, selectedSource, t]);
+  }, [searchTerm, selectedSource, summaries, t]);
 
   // Calculate total pages
   const totalPages = Math.ceil(filteredConfigs.length / itemsPerPage);
@@ -58,6 +58,7 @@ export default function DynamicChartsIndex({ lang }) {
         <h1 className="text-4xl font-bold mr-4">{t('dynamicChartsIndexTitle')}</h1>
         <Link
           href={`/${lang}/tools/chartrace`}
+          aria-label={t("personalGenerate")}
           className="text-blue-500 hover:text-blue-700 cursor-pointer flex items-center"
         >
           <FontAwesomeIcon icon={faArrowLeft} className="text-2xl" />
@@ -66,7 +67,7 @@ export default function DynamicChartsIndex({ lang }) {
       <p className="text-l mb-8 text-gray-600 whitespace-pre-line">
         {t('dynamicChartsIndexDoc')}
         <Link 
-          href={`/${lang}/tools/chartrace/`} 
+          href={`/${lang}/tools/chartrace`}
           className="text-blue-500 hover:text-blue-700 cursor-pointer inline-flex items-center"
         >
           <FontAwesomeIcon icon={faWrench} className="m-2" />
@@ -115,7 +116,7 @@ export default function DynamicChartsIndex({ lang }) {
                   </Link>
                 </td>
                 <td className="py-3 px-6 text-left">
-                  <p>{t('chartrace')[config.id]?.intro}</p>
+                  <p>{summaries[config.id]}</p>
                 </td>
                 <td className="py-3 px-6 text-left">
                   <p>{config.dataSource || 'Various sources'}</p>

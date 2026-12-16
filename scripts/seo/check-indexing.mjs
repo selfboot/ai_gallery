@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { ORIGIN } from '../track-page-changes.mjs';
 
 const index = ORIGIN + '/sitemap.xml';
+const { parse } = createRequire(import.meta.url)('next/dist/compiled/node-html-parser');
 const mobile = 'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 
 // Only follow Gallery's own public pages, including when parsing a remote sitemap or Location.
@@ -40,6 +42,54 @@ export function checkPage(url, html, headers) {
   if (robots.some(s => /\b(?:noindex|none)\b/i.test(s))) return 'Indexing disabled';
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
   if (canonical !== url) return 'Unexpected canonical: ' + (canonical ?? 'missing');
+}
+
+// Inspect the initial HTML, without counting Next's serialized props or alternate language links.
+export function pageContent(url, html) {
+  const doc = parse(html);
+  for (const node of doc.querySelectorAll('script, style, template, noscript, svg, [hidden], .hidden')) node.remove();
+  const links = new Set();
+  for (const a of doc.querySelectorAll('a[href]')) {
+    if (/\b(alternate|nofollow)\b/i.test(a.getAttribute('rel') || '')) continue;
+    const target = new URL(a.getAttribute('href'), url);
+    if (target.origin !== ORIGIN) continue;
+    target.hash = '';
+    if (target.href !== url) links.add(target.href);
+  }
+  const main = doc.querySelector('main');
+  const heading = main?.querySelector('h1')?.text.trim();
+  for (const node of main?.querySelectorAll('h1, nav') || []) node.remove();
+  return { title: doc.querySelector('title')?.text.trim(), heading, hasBody: Boolean(main?.text.trim()), links };
+}
+
+export function discoveryIssues(pages) {
+  const issues = [];
+  const titles = new Map();
+  for (const [url, { title, heading, hasBody }] of pages) {
+    if (!heading || !hasBody) issues.push('Missing heading or body: ' + url);
+    if (!title) issues.push('Missing title: ' + url);
+    else if (titles.has(title)) issues.push('Duplicate title: ' + titles.get(title) + ' and ' + url);
+    else titles.set(title, url);
+  }
+
+  // Start at the two localized landing pages. Counting inbound links alone misses isolated cycles.
+  const reached = new Set();
+  for (const locale of ['en', 'zh']) {
+    const pending = [ORIGIN + '/' + locale + '/games'];
+    while (pending.length) {
+      const url = pending.pop();
+      if (!pages.has(url) || reached.has(url)) continue;
+      reached.add(url);
+      for (const link of pages.get(url).links) {
+        const language = new URL(link).pathname.split('/')[1].split('-')[0];
+        if (language === locale) pending.push(link);
+      }
+    }
+  }
+  for (const url of pages.keys()) {
+    if (!reached.has(url)) issues.push('Unreachable through HTML links: ' + url);
+  }
+  return issues;
 }
 
 async function main() {
@@ -96,6 +146,7 @@ async function main() {
     if (!pages.has(url)) throw Error('Alternate outside sitemap: ' + url);
   }
   const selected = positionals.length ? positionals.map(path => galleryUrl(path)) : [...pages];
+  const content = new Map();
   let failures = 0;
   for (const start of selected) {
     const hops = [];
@@ -106,8 +157,10 @@ async function main() {
         hops.push({ url, ...details(res) });
         if (![301, 302, 303, 307, 308].includes(res.status)) {
           if (res.status !== 200) throw Error('HTTP ' + res.status);
-          const problem = checkPage(url, await res.text(), res.headers);
+          const html = await res.text();
+          const problem = checkPage(url, html, res.headers);
           if (problem) throw Error(problem);
+          if (values.built) content.set(url, pageContent(url, html));
           if (hops.length > 1 && pages.has(start)) throw Error('Sitemap URL redirects');
           break;
         }
@@ -121,6 +174,11 @@ async function main() {
       console.error(JSON.stringify({ start, hops, error: error.message }));
       failures++;
     }
+  }
+  if (values.built && !failures) {
+    const issues = discoveryIssues(content);
+    for (const issue of issues) console.error(issue);
+    failures += issues.length;
   }
   console.log({ mode, listed: pages.size, checked: selected.length, failures });
   if (failures) process.exitCode = 1;

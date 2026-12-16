@@ -9,7 +9,7 @@ const dynamicChartConfigs = [
       value: 'Population'
     },
     publishedDate: "2024-10-01T02:00:00.000Z",
-    updatedDate: "2024-10-03T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "Echarts",
     max: -1,
   },
@@ -23,7 +23,7 @@ const dynamicChartConfigs = [
       value: 'Income'
     },
     publishedDate: "2024-10-01T02:00:00.000Z",
-    updatedDate: "2024-10-03T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "Echarts",
     max: -1,
   },
@@ -37,7 +37,7 @@ const dynamicChartConfigs = [
       value: 'GDP'
     },
     publishedDate: "2024-10-06T02:00:00.000Z",
-    updatedDate: "2024-10-06T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "NationalData",
     max: -1,
     yearInterval: 1000
@@ -52,7 +52,7 @@ const dynamicChartConfigs = [
       value: '人口数量'
     },
     publishedDate: "2024-10-08T18:00:00.000Z",
-    updatedDate: "2024-10-08T20:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "NationalData",
     max: -1,
     yearInterval: 1000
@@ -67,7 +67,7 @@ const dynamicChartConfigs = [
       value: '财政收入'
     },
     publishedDate: "2024-10-09T18:00:00.000Z",
-    updatedDate: "2024-10-09T20:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "NationalData",
     max: -1,
     yearInterval: 1000
@@ -82,7 +82,7 @@ const dynamicChartConfigs = [
       value: '财政支出'
     },
     publishedDate: "2024-10-09T18:00:00.000Z",
-    updatedDate: "2024-10-09T20:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "NationalData",
     max: -1,
     yearInterval: 1000
@@ -97,7 +97,7 @@ const dynamicChartConfigs = [
       value: '出生率'
     },
     publishedDate: "2025-01-17T18:00:00.000Z",
-    updatedDate: "2025-01-17T20:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
     dataSource: "NationalData",
     max: -1,
     yearInterval: 1000

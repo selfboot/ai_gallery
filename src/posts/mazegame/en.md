@@ -6,7 +6,7 @@ keywords: ['Claude3.5 Cursor Programming Assistant', 'Online Free Maze Generatio
 description: "See how I used Cursor and Claude3.5 to adapt a maze library for an online maze game, from generating maps to moving through them with a mouse."
 ---
 
-Over the weekend, I used Cursor and Claude3.5 to create a complete maze game based on an existing maze generation library. You can try it at [Maze Game, Online Maze Generation](https://gallery.selfboot.cn/zh/games/maze). It has comprehensive features, supporting various types of maze map generation and online maze gameplay using mouse controls.
+Over the weekend, I used Cursor and Claude3.5 to create a complete maze game based on an existing maze generation library. You can try it at [Maze Game, Online Maze Generation](https://gallery.selfboot.cn/en/games/maze). It has comprehensive features, supporting various types of maze map generation and online maze gameplay using mouse controls.
 
 ![Online Maze Game, Generate Various Maze Maps](https://slefboot-1251736664.file.myqcloud.com/20241209_ai_gallery_maze_blog.png)
 

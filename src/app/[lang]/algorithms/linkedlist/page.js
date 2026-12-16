@@ -1,3 +1,4 @@
+import BlogMarkdown from "@/app/components/BlogMarkdown";
 import { getDictionary } from "@/app/dictionaries";
 import LinkedListVisualization from "./ClientContent";
 import { PageMeta } from "@/app/components/Meta";
@@ -19,7 +20,7 @@ export async function generateMetadata(props) {
     keywords: dict.seo.linkedlist.keywords,
     canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms/linkedlist`,
     publishedDate: "2024-07-19T02:00:00.000Z",
-    updatedDate: "2024-07-19T02:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   });
 }
 
@@ -34,6 +35,7 @@ export default async function LinkedListPage(props) {
     <>
       <PageHeader lang={lang} pathname={`/${lang}/algorithms/linkedlist`} />
       <ScopedI18nProvider locale={lang} scope="algorithms/linkedlist"><LinkedListVisualization lang={lang} /></ScopedI18nProvider>
+      <BlogMarkdown lang={lang} directory="src/app/[lang]/algorithms/linkedlist" />
       <CommonComments lang={lang} />
     </>
   );

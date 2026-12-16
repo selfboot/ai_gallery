@@ -6,7 +6,7 @@ export const TOOL_LANGUAGES = ["en", "zh"];
 export const TOOL_METADATA_DATES = {
   awards: {
     publishedDate: "2024-10-30T10:00:00.000Z",
-    updatedDate: "2024-10-30T18:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   backgroundremover: {
     publishedDate: "2026-04-27T13:00:00.000Z",
@@ -14,7 +14,7 @@ export const TOOL_METADATA_DATES = {
   },
   chartrace: {
     publishedDate: "2024-07-08T02:00:00.000Z",
-    updatedDate: "2024-07-08T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   datecalculator: {
     publishedDate: "2026-12-01T00:00:00.000Z",
@@ -46,7 +46,7 @@ export const TOOL_METADATA_DATES = {
   },
   gendocx: {
     publishedDate: "2024-10-25T02:00:00.000Z",
-    updatedDate: "2025-06-18T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   heicconvert: {
     publishedDate: "2026-04-24T04:00:00.000Z",
@@ -138,7 +138,7 @@ export const TOOL_METADATA_DATES = {
   },
   mergepdf: {
     publishedDate: "2026-02-12T10:00:00.000Z",
-    updatedDate: "2026-02-12T10:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   courtwssd: {
     publishedDate: "2026-06-05T07:00:00.000Z",
@@ -218,33 +218,12 @@ export const TOOL_METADATA_DATES = {
   },
 };
 
-const TOOL_CONFIG_ALIASES = {
-  awards: "gendocx",
-};
-
-const TOOL_SEO_ALIASES = {
-  awards: "gendocx",
-};
-
-const TOOL_ROUTE_OVERRIDES = {
-  awards: "/tools/awards",
-};
-
-export function getToolConfigId(toolId) {
-  return TOOL_CONFIG_ALIASES[toolId] || toolId;
-}
-
-export function getToolSeoId(toolId) {
-  return TOOL_SEO_ALIASES[toolId] || toolId;
-}
-
 export function getToolDefinition(toolId) {
-  const configId = getToolConfigId(toolId);
-  return Projects.tools.find((tool) => tool.id === configId);
+  return Projects.tools.find((tool) => tool.id === toolId);
 }
 
 export function getToolRoute(toolId) {
-  return TOOL_ROUTE_OVERRIDES[toolId] || `/tools/${toolId}`;
+  return `/tools/${toolId}`;
 }
 
 export function getCanonicalUrl(toolId, lang) {
@@ -257,7 +236,7 @@ export function getLocalizedToolImage(toolId, lang) {
 }
 
 export function getToolDates(toolId) {
-  return TOOL_METADATA_DATES[toolId] || TOOL_METADATA_DATES[getToolConfigId(toolId)] || {};
+  return TOOL_METADATA_DATES[toolId] || {};
 }
 
 export function getLocale(lang) {
@@ -280,12 +259,11 @@ export function getLanguageAlternates(toolId) {
 
 export function getToolText(toolId, lang, dict) {
   const tool = getToolDefinition(toolId);
-  const seoId = getToolSeoId(toolId);
-  const seo = dict.seo?.[seoId] || {};
+  const seo = dict.seo?.[toolId] || {};
 
   return {
     title: seo.title || dict[tool?.title] || toolId,
-    description: dict.seo?.[toolId]?.description || seo.description || dict[tool?.description] || "",
+    description: seo.description || dict[tool?.description] || "",
     keywords: seo.keywords || "",
     cardTitle: dict[tool?.title] || seo.title || toolId,
     cardDescription: dict[tool?.description] || seo.description || "",

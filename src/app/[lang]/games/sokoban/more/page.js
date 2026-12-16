@@ -80,9 +80,11 @@ export default async function SokobanGalleryPage(props) {
   } = params;
 
   const levels = deduplicateAndSortLevels([...levelsData.levels, ...extraLevelsData]);
+  const dict = await getDictionary(lang);
   return (
     <>
       <PageHeader lang={lang} pathname={`/${lang}/games/sokoban/more`} title="sokoban_more_title" />
+      <p className="mb-5 leading-7 text-gray-700">{dict.seo.sokoban_more.description}</p>
       <ScopedI18nProvider locale={lang} scope="games/sokoban/more"><SokobanGallery levels={levels} /></ScopedI18nProvider>
       <CommonComments lang={lang} />
     </>

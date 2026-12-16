@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug";
 import { visit } from "unist-util-visit";
 import matter from "gray-matter";
 import { markdownFiles } from "@/generated/markdown-content";
+import RelatedPages from "./RelatedPages";
 import MobileToolAd from "@/app/components/MobileToolAd";
 
 // 自定义插件来处理图片
@@ -91,6 +92,7 @@ export default async function BlogMarkdown({ lang, directory }) {
             <SideAdComponent />
           </div> */}
         </div>
+        <RelatedPages path={directory.replace("src/app/[lang]/", "")} lang={lang} />
       </div>
     );
   }

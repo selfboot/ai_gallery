@@ -36,7 +36,7 @@ After these few rounds of dialogue, we had an initial version. It now supports i
 
 However, the tree layout in this version still had some issues. After inserting several nodes, **as the tree depth increased slightly, it became extremely wide, requiring scrolling to see the entire tree on the screen**. I wanted a tree layout that could be more compact, displaying more nodes on the screen for a better experience. This involved many rounds of dialogue, constantly adjusting various details, and was quite a winding process.
 
-Initially, my own thinking was not quite right. I considered using the node layout algorithm from the [heap visualization](https://gallery.selfboot.cn/zh/algorithms/heap). The prompt was as follows:
+Initially, my own thinking was not quite right. I considered using the node layout algorithm from the [heap visualization](https://gallery.selfboot.cn/en/algorithms/heap). The prompt was as follows:
 
 > After insertion, the tree width is very wide, making it difficult to read.
 > Here's an idea for you to appropriately draw the tree structure.

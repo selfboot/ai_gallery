@@ -1,3 +1,4 @@
+import BlogMarkdown from "@/app/components/BlogMarkdown";
 import { getDictionary } from "@/app/dictionaries";
 import TetrisGame from "./ClientContent";
 import { PageMeta } from "@/app/components/Meta";
@@ -20,7 +21,7 @@ export async function generateMetadata(props) {
       keywords: dict.seo.tetris.keywords,
       canonicalUrl: `https://gallery.selfboot.cn/${lang}/games/tetris`,
       publishedDate: "2024-07-01T02:00:00.000Z",
-      updatedDate: "2024-11-19T02:00:00.000Z",
+      updatedDate: "2026-12-16T00:00:00.000Z",
     }),
     alternates: {
       canonical: `https://gallery.selfboot.cn/${lang}/games/tetris`,
@@ -44,6 +45,7 @@ export default async function TetrisPage(props) {
     <>
       <PageHeader lang={lang} pathname={`/${lang}/games/tetris`} />
       <ScopedI18nProvider locale={lang} scope="games/tetris"><TetrisGame lang={lang} /></ScopedI18nProvider>
+      <BlogMarkdown lang={lang} directory="src/app/[lang]/games/tetris" />
       <CommonComments lang={lang} />
     </>
   );

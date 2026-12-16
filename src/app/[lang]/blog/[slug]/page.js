@@ -1,5 +1,6 @@
 import matter from "gray-matter";
 import { markdownToHtml } from "@/app/components/BlogMarkdown";
+import RelatedPages from "@/app/components/RelatedPages";
 import TableOfContents from "@/app/components/TableOfContents";
 import CommonComments from "@/app/components/GiscusComments";
 import { SideAdComponent } from "@/app/components/AdComponent";
@@ -129,6 +130,7 @@ export default async function BlogPostPage(props) {
             </div>
             <div className="markdown-body" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
           </article>
+          <RelatedPages path={`blog/${slug}`} lang={lang} />
           <CommonComments lang={lang} />
         </div>
         <aside className="hidden lg:block lg:w-1/5">

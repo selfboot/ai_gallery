@@ -191,7 +191,7 @@ async function generateSitemapAndRss() {
       const slug = path.basename(path.dirname(post));
       const url = `${DOMAIN}/${lang}/blog/${slug}`;
 
-      const lastmod = new Date(data.date).toISOString().split('.')[0] + '.000Z';
+      const lastmod = new Date(data.lastmod || data.date).toISOString();
 
       sitemapItems.push(makeSitemapUrl({
         url,

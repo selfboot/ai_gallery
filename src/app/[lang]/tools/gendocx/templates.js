@@ -6,7 +6,7 @@ const documentTemplates = [
     previewImageAlt: 'award_alt',
     excelTemplatePath: 'https://slefboot-1251736664.file.myqcloud.com/award_1.xlsx',
     publishedDate: "2025-01-06T02:00:00.000Z",
-    updatedDate: "2025-01-08T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   {
     id: 'award_2',
@@ -15,7 +15,7 @@ const documentTemplates = [
     previewImageAlt: 'award_alt',
     excelTemplatePath: 'https://slefboot-1251736664.file.myqcloud.com/award_2.xlsx',
     publishedDate: "2025-01-08T02:00:00.000Z",
-    updatedDate: "2025-01-08T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   {
     id: 'award_3',
@@ -24,7 +24,7 @@ const documentTemplates = [
     previewImageAlt: 'award_alt',
     excelTemplatePath: 'https://slefboot-1251736664.file.myqcloud.com/award_3.xlsx',
     publishedDate: "2025-01-13T09:00:00.000Z",
-    updatedDate: "2025-01-13T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
   {
     id: 'certificate_1',
@@ -33,7 +33,7 @@ const documentTemplates = [
     previewImageAlt: 'certificate_alt',
     excelTemplatePath: 'https://slefboot-1251736664.file.myqcloud.com/certificate_1.xlsx',
     publishedDate: "2025-01-08T02:00:00.000Z",
-    updatedDate: "2025-01-08T09:00:00.000Z",
+    updatedDate: "2026-12-16T00:00:00.000Z",
   },
 ];
 

@@ -1,4 +1,4 @@
-[这里](/zh/tools/chartrace/dynamic)有一批生成好的动态条形图，涵盖各种有趣的数据。
+查看[人口、收入与 GDP 动态条形图示例](/zh/tools/chartrace/dynamic)，对照折线走势和每年的排名变化。可以对比 1800 至 2015 年的[各国人口](/zh/tools/chartrace/dynamic/population-growth)和[收入](/zh/tools/chartrace/dynamic/income-growth)，也可以查看 2004 至 2023 年的[中国各省 GDP](/zh/tools/chartrace/dynamic/china_gdp)。
 
 竞速条形图(Bar Chart Race)是一种动态数据可视化方式，能够生动展示数据随时间变化的趋势。本工具可以帮助您轻松创建专业的竞速条形图动画。本工具支持上传 JSON, CSV, XLSX, XLS 文件，请确保数据格式正确。**本工具在浏览器本地处理文件，不会上传文件到服务器**。
 

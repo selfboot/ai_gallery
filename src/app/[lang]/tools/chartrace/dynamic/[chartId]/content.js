@@ -4,15 +4,10 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import ReactECharts from 'echarts-for-react';
 import 'echarts/theme/v5';
 import { useI18n } from "@/app/i18n/client";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faDownload, faWrench } from "@fortawesome/free-solid-svg-icons";
-import Link from "next/link";
-import { useParams } from 'next/navigation';
 import LineChart from './LineChart';
 
 const DynamicChart = ({ config, initialData }) => {
   const { t } = useI18n();
-  const { lang } = useParams();
   const [yearInterval] = useState(config.yearInterval || 1000);
   const [maxDataLength] = useState(config.max || 10);
   const [data] = useState(initialData);
@@ -225,33 +220,6 @@ const DynamicChart = ({ config, initialData }) => {
 
   return (
     <div className="container mx-auto">
-      <div className="flex items-center p-4 pl-0">
-        <h1 className="text-3xl font-bold text-gray-800 my-4 mr-4">
-          {t('chartrace')[config.id]?.title}
-        </h1>
-        <Link
-          href={`/${lang}/tools/chartrace/dynamic`}
-          className="text-blue-500 hover:text-blue-700 cursor-pointer flex items-center mr-4"
-        >
-          <FontAwesomeIcon icon={faArrowLeft} />
-        </Link>
-        <Link
-          href={config.downloadUrl || `/racechart/${config.dataFile}`}
-          download
-          className="text-blue-500 hover:text-blue-700 cursor-pointer flex items-center mr-4"
-        >
-          <FontAwesomeIcon icon={faDownload} />
-        </Link>
-        <Link 
-          href={`/${lang}/tools/chartrace/`} 
-          className="text-blue-500 hover:text-blue-700 cursor-pointer flex items-center"
-        >
-          <FontAwesomeIcon icon={faWrench}/>
-        </Link>
-      </div>
-      
-      <p className="mb-8">{t('chartrace')[config.id]?.intro}</p>
-
       <div className="mb-8">
         <LineChart data={data} config={config} />
       </div>

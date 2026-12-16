@@ -167,10 +167,9 @@ export async function audit(root, { min = 720, max = 960, htmlDir } = {}) {
           throw new Error(rel(file) + ': 未识别的动态路由');
         } else if (binding.tool) {
           const id = binding.tool;
-          const seoId = dict.seo?.[id]?.description ? id : toolApi.getToolSeoId(id);
           const text = toolApi.getToolText(id, lang, dict);
-          const fallback = !dict.seo?.[seoId]?.description && !!text.description;
-          const key = fallback ? toolApi.getToolDefinition(id)?.description : 'seo.' + seoId + '.description';
+          const fallback = !dict.seo?.[id]?.description && !!text.description;
+          const key = fallback ? toolApi.getToolDefinition(id)?.description : 'seo.' + id + '.description';
           add(local, text.description, dictionary, key, text.title, fallback);
         } else if (/^dict\.(?:\w+\.)+description$/.test(expr)) {
           const parts = expr.split('.').slice(1, -1);
