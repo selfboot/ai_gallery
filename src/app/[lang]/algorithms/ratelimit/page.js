@@ -17,7 +17,7 @@ export async function generateMetadata(props) {
     title: dict.seo.ratelimit.title,
     description: dict.seo.ratelimit.description,
     keywords: dict.seo.ratelimit.keywords,
-    canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms/ratelimit/`,
+    canonicalUrl: `https://gallery.selfboot.cn/${lang}/algorithms/ratelimit`,
     publishedDate: "2024-07-14T02:00:00.000Z",
     updatedDate: "2024-07-15T02:00:00.000Z",
   });
@@ -32,7 +32,7 @@ export default async function RateLimiterPage(props) {
 
   return (
     <>
-      <PageHeader lang={lang} pathname={`/${lang}/algorithms/ratelimit/`} />
+      <PageHeader lang={lang} pathname={`/${lang}/algorithms/ratelimit`} />
       <ScopedI18nProvider locale={lang} scope="algorithms/ratelimit"><RateLimiter lang={lang} /></ScopedI18nProvider>
       <CommonComments lang={lang} />
     </>

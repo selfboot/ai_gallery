@@ -64,8 +64,10 @@ export function proxy(request) {
     return NextResponse.redirect(new URL(`/${preferredLocale}/games`, request.url));
   }
 
-  // 缺少语言前缀的路径，补上语言前缀
-  return NextResponse.redirect(new URL(`/${preferredLocale}${pathname}/`, request.url));
+  // Match Next's canonical path directly, without an extra trailing-slash 308.
+  const destination = new URL(request.url);
+  destination.pathname = `/${preferredLocale}${pathname.replace(/\/$/, '')}`;
+  return NextResponse.redirect(destination);
 }
 
 export const config = {
