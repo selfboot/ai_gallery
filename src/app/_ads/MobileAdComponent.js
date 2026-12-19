@@ -74,7 +74,7 @@ export default function MobileAdComponent({ className = "", slot = "4833706118" 
     const ad = adRef.current;
     let cancelled = false;
     const initialize = () => {
-      if (isLoaded.current || ad.getBoundingClientRect().width === 0) return;
+      if (document.readyState !== "complete" || isLoaded.current || ad.getBoundingClientRect().width === 0) return;
 
       loadAdScript()
         .then(() => {
@@ -90,15 +90,18 @@ export default function MobileAdComponent({ className = "", slot = "4833706118" 
           }
         })
         .catch((err) => {
+          if (cancelled) return;
           console.error("Ad error:", err);
           setIsUnavailable(true);
         });
     };
 
-    initialize();
+    if (document.readyState === "complete") initialize();
+    else window.addEventListener("load", initialize, { once: true });
     window.addEventListener("resize", initialize);
     return () => {
       cancelled = true;
+      window.removeEventListener("load", initialize);
       window.removeEventListener("resize", initialize);
     };
   }, [isNearViewport, isUnavailable]);

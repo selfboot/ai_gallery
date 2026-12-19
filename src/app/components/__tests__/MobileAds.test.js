@@ -1,6 +1,7 @@
-import React from "react";
+import React, { Children } from "react";
 import { act, render, waitFor } from "@testing-library/react";
 import { usePathname } from "next/navigation";
+import Layout from "@/app/[lang]/layout";
 import { SideAdComponent } from "../AdComponent";
 import MobileAdComponent from "@/app/_ads/MobileAdComponent";
 import MobileFooterAd from "../MobileFooterAd";
@@ -27,6 +28,36 @@ describe("mobile ad placement", () => {
 });
 
 describe("ad script loading", () => {
+  it("defers the desktop loader and skips small screens and existing scripts", async () => {
+    const layout = await Layout({ params: { lang: "en" } });
+    const loader = Children.toArray(layout.props.children)
+      .flatMap(section => Children.toArray(section.props.children))
+      .find(element => element.props?.id === "check-device-and-load-ads");
+    expect(loader.props.strategy).toBe("lazyOnload");
+
+    const width = window.innerWidth;
+    const run = () => {
+      const script = document.createElement("script");
+      script.textContent = loader.props.children;
+      document.head.appendChild(script);
+      script.remove();
+    };
+    const ads = () => document.querySelectorAll('script[src*="adsbygoogle.js"]');
+    try {
+      window.innerWidth = 767;
+      run();
+      expect(ads()).toHaveLength(0);
+      window.innerWidth = 768;
+      run();
+      run();
+      expect(ads()).toHaveLength(1);
+      expect(ads()[0].crossOrigin).toBe("anonymous");
+    } finally {
+      window.innerWidth = width;
+      ads().forEach(script => script.remove());
+    }
+  });
+
   it("keeps the desktop rectangle ad markup", () => {
     jest.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ width: 320 });
     const { container } = render(<SideAdComponent format="rectangle" />);
@@ -65,7 +96,8 @@ describe("ad script loading", () => {
     delete global.IntersectionObserver;
   });
 
-  it("waits until an ad approaches the viewport and loads the script once", async () => {
+  it("waits for both proximity and page load, then loads the script once", async () => {
+    const readyState = jest.spyOn(document, "readyState", "get").mockReturnValue("interactive");
     const observers = [];
     global.IntersectionObserver = class {
       constructor(callback) {
@@ -92,9 +124,14 @@ describe("ad script loading", () => {
       observers.forEach((observer) => observer.callback([{ isIntersecting: true }]));
     });
 
+    act(() => window.dispatchEvent(new Event("resize")));
+    expect(document.querySelectorAll("[data-mobile-ad] ins")).toHaveLength(2);
+    expect(document.querySelectorAll('script[src*="adsbygoogle.js"]')).toHaveLength(0);
+
+    readyState.mockReturnValue("complete");
+    act(() => window.dispatchEvent(new Event("load")));
     const scripts = document.querySelectorAll('script[src*="adsbygoogle.js"]');
     expect(scripts).toHaveLength(1);
-    expect(document.querySelectorAll("[data-mobile-ad] ins")).toHaveLength(2);
 
     act(() => {
       scripts[0].dispatchEvent(new Event("load"));

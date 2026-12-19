@@ -58,10 +58,11 @@ export default async function Layout(props) {
             window.gtag('config', 'G-Y4WD2DT404');
           `}
         </Script>
-        <Script id="check-device-and-load-ads" strategy="afterInteractive">
+        {/* Visible slots can queue pushes while the SDK waits for window.load. */}
+        <Script id="check-device-and-load-ads" strategy="lazyOnload">
           {`
             (function() {
-              if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+              if (window.innerWidth >= 768 && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
                 const script = document.createElement('script');
                 script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7746897490519544";
                 script.async = true;
@@ -85,7 +86,6 @@ export default async function Layout(props) {
           src="https://www.googletagmanager.com/gtag/js?id=G-Y4WD2DT404"
           strategy="lazyOnload"
         />
-        {/* <WebVitals /> */}
         <Script
           src="https://analytics.selfboot.cn/stats.js"
           data-website-id="d2f2cea9-fadb-4ec6-bcd3-2bd614f8fa71"
@@ -93,6 +93,7 @@ export default async function Layout(props) {
           strategy="lazyOnload"
           data-domains="gallery.selfboot.cn"
         />
+        {/* Keep the RUM observer early so deferring ads does not change its sampling window. */}
         <Script
           id="cloudflare-web-analytics"
           src="https://static.cloudflareinsights.com/beacon.min.js"
