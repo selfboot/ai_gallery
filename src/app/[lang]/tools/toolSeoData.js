@@ -204,6 +204,10 @@ export const TOOL_METADATA_DATES = {
     publishedDate: "2026-02-11T06:00:00.000Z",
     updatedDate: "2026-02-11T06:00:00.000Z",
   },
+  wordblankpage: {
+    publishedDate: "2026-12-19T00:00:00.000Z",
+    updatedDate: "2026-12-19T00:00:00.000Z",
+  },
   wordimages: {
     publishedDate: "2026-11-30T13:00:00.000Z",
     updatedDate: "2026-11-30T13:00:00.000Z",
@@ -232,6 +236,7 @@ export function getCanonicalUrl(toolId, lang) {
 
 export function getLocalizedToolImage(toolId, lang) {
   const tool = getToolDefinition(toolId);
+  if (tool?.localImages?.[lang]) return SITE_URL + tool.localImages[lang];
   return tool?.images?.[lang] || tool?.image || `${SITE_URL}/logo512.png`;
 }
 

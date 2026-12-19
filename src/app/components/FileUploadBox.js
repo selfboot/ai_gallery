@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useI18n } from "@/app/i18n/client";
 import Modal from "@/app/components/Modal";
 
-export default function FileUploadBox({ accept, onChange, title, maxSize = 50, className = "", multiple = false }) {
+export default function FileUploadBox({ accept, onChange, title, maxSize = 50, className = "", multiple = false, showFileNames = true }) {
   const { t } = useI18n();
   const [isDragging, setIsDragging] = useState(false);
   const [fileNames, setFileNames] = useState([]);
@@ -58,8 +58,7 @@ export default function FileUploadBox({ accept, onChange, title, maxSize = 50, c
     }
 
     if (validFiles.length > 0) {
-      const names = validFiles.map((f) => f.name);
-      setFileNames(names);
+      if (showFileNames) setFileNames(validFiles.map((f) => f.name));
 
       if (multiple) {
         onChange(validFiles);

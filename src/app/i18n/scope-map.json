@@ -3859,6 +3859,21 @@
         "value",
         "white",
         "width",
+        "wordblankpage",
+        "wordblankpage_after",
+        "wordblankpage_before",
+        "wordblankpage_clear",
+        "wordblankpage_download",
+        "wordblankpage_error",
+        "wordblankpage_intro",
+        "wordblankpage_location",
+        "wordblankpage_privacy",
+        "wordblankpage_remove",
+        "wordblankpage_sample",
+        "wordblankpage_select",
+        "wordblankpage_selected",
+        "wordblankpage_summary",
+        "wordblankpage_zip",
         "wordcount",
         "wordcount_chars",
         "wordcount_chars_no_spaces",
@@ -4049,6 +4064,8 @@
         "pdfwatermark_position_",
         "pdfwatermark_type_",
         "tools_",
+        "wordblankpage_",
+        "wordblankpage_action_",
         "wordimages_"
       ]
     },
@@ -6905,6 +6922,35 @@
       ],
       "prefixes": [
         "textdedupe_"
+      ]
+    },
+    "tools/wordblankpage": {
+      "keys": [
+        "block",
+        "empty",
+        "start",
+        "type",
+        "wordblankpage",
+        "wordblankpage_after",
+        "wordblankpage_before",
+        "wordblankpage_clear",
+        "wordblankpage_description",
+        "wordblankpage_download",
+        "wordblankpage_error",
+        "wordblankpage_intro",
+        "wordblankpage_location",
+        "wordblankpage_privacy",
+        "wordblankpage_remove",
+        "wordblankpage_sample",
+        "wordblankpage_select",
+        "wordblankpage_selected",
+        "wordblankpage_summary",
+        "wordblankpage_title",
+        "wordblankpage_zip"
+      ],
+      "prefixes": [
+        "wordblankpage_",
+        "wordblankpage_action_"
       ]
     },
     "tools/wordcount": {

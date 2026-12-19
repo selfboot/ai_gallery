@@ -320,6 +320,22 @@ const Projects = {
       tags: ["document"],
     },
     {
+      id: "wordblankpage",
+      title: "wordblankpage_title",
+      description: "wordblankpage_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261219_ai_gallery_wordblankpage_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261219_ai_gallery_wordblankpage_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261219_ai_gallery_wordblankpage_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/wordblankpage_en.svg",
+        zh: "/images/tools/wordblankpage_zh.svg",
+      },
+      link: "/tools/wordblankpage/",
+      tags: ["document"],
+    },
+    {
       id: "wordimages",
       title: "wordimages_title",
       description: "wordimages_description",

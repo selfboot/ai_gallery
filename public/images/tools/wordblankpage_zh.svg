@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Word 删除空白页</title>
+  <defs>
+    <g id="page">
+      <rect width="140" height="204" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M24 38h60" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+      <path d="M24 74h91M24 96h86M24 118h90M24 140h54" stroke="#93C5FD" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">DOCX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Word 删除空白页</text>
+    <text x="166" y="327" font-size="32" fill="#475569">检查多余分页，保留可编辑的文档</text>
+  </g>
+  <rect x="164" y="380" width="544" height="358" rx="20" fill="#F8FAFC"/>
+  <use href="#page" x="204" y="458"/>
+  <use href="#page" x="528" y="458"/>
+  <rect x="366" y="458" width="140" height="204" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4" stroke-dasharray="10 8"/>
+  <circle cx="436" cy="560" r="35" fill="#DBEAFE"/>
+  <path d="M421 560h30" stroke="#2563EB" stroke-width="9" stroke-linecap="round"/>
+  <path d="M767 559h94m-32-34 34 34-34 34" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="918" y="380" width="518" height="358" rx="20" fill="#F8FAFC"/>
+  <use href="#page" x="1026" y="458"/>
+  <use href="#page" x="1188" y="458"/>
+  <circle cx="1320" cy="654" r="40" fill="#2563EB"/>
+  <path d="m1302 653 12 12 24-25" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
