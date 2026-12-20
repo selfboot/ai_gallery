@@ -5,6 +5,8 @@ To facilitate batch generation of Word documents, I created an [Online Word Docu
 - Batch generate notices and invitations
 - Batch generate personalized reports
 
+If each report is already a separate Markdown file, [convert the Markdown files to Word in a batch](/en/tools/markdowntoword) using one DOCX template. No spreadsheet is required.
+
 You can refer to these two example files for the data and Word template formats: [Template File](/files/template.docx) and [Data File](/files/batchdata.xlsx).
 
 ![Word Template File for Online Batch Generation Tool](https://slefboot-1251736664.file.myqcloud.com/20241227_ai_gallery_gendocx.png)

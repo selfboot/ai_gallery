@@ -596,8 +596,13 @@
   "pngtoico_invalid": "无法读取图片。请检查 PNG 文件，或提供含完整 <svg> 标签和内嵌图形的 SVG。",
   "pngtoico_empty_frame": "{{size}} 像素的图标完全透明，未生成 ICO。请检查原图、调整裁剪或取消该尺寸。",
   "markdowntoword_title": "Markdown 转 Word",
-  "markdowntoword_description": "粘贴 Markdown 或批量转换 MD 文件，套用自己的 DOCX 模板。导出可编辑的标题、列表、表格和公式。",
-  "markdowntoword_intro": "粘贴 Markdown 或一次选择多份文件。可以使用内置排版，也可以套用自己的 Word 模板，为每份文件生成可编辑的 DOCX。",
+  "markdowntoword_description": "批量将 MD 文件转成 Word，按自己的 DOCX 模板统一排版。标题、表格和常用公式可编辑，文件在浏览器本地处理。",
+  "markdowntoword_intro": "粘贴 Markdown，或批量选择 .md 文件，免费生成可编辑的 Word 文档。可套用自己的 DOCX 模板，逐份下载或打包成 ZIP。文件无需上传。",
+  "markdowntoword_samples": "MD 转 Word 的两种排版示例",
+  "markdowntoword_compare": "同一份《春季观测简报》分别使用内置样式和示例模板导出。打开 Word 文件，比较标题和表格样式，点击文末的分数即可编辑公式。",
+  "markdowntoword_sample_source": "Markdown 源文件（.md）",
+  "markdowntoword_sample_default": "内置样式（.docx）",
+  "markdowntoword_sample_styled": "套用模板后（.docx）",
   "markdowntoword_paste": "粘贴文本",
   "markdowntoword_batch": "批量文件",
   "markdowntoword_try": "载入示例",
@@ -3683,8 +3688,8 @@
       "keywords": "PNG转ICO,SVG转ICO,图片转ICO,SVG代码转ICO,透明ICO,Windows图标,多尺寸favicon"
     },
     "markdowntoword": {
-      "title": "Markdown 转 Word 在线工具，批量 MD 转 DOCX，支持自定义模板",
-      "description": "免费在线将 Markdown 转为可编辑的 Word 文档。支持粘贴文本、批量 MD 转 DOCX、自定义 Word 模板、表格、代码和公式，浏览器本地处理。",
+      "title": "Markdown 转 Word 在线工具｜批量导出 DOCX，支持自定义模板",
+      "description": "免费在线将 MD 文件转为可编辑的 Word 文档。可批量套用自己的 DOCX 模板，保留标题、表格和常用公式，打包下载 ZIP。文件在浏览器本地处理。",
       "keywords": "Markdown转Word,MD转Word,Markdown转DOCX,批量MD转Word,自定义Word模板,Markdown公式"
     },
     "wordblankpage": {

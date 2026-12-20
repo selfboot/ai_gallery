@@ -1,5 +1,7 @@
 This tool merges multiple Word (`.docx`) documents into one directly in your browser. The entire process is handled locally, so you can even disconnect from the Internet after the page loads and still finish the merge safely. When the merge is done you may also clear the file list.
 
+For chapters saved as `.md` files, [convert Markdown to DOCX in a batch](/en/tools/markdowntoword), extract the ZIP, then drag the Word files here and arrange them in chapter order.
+
 ## How to merge Word documents
 
 1. **Batch upload files** – Click or drag files into the **“Upload Word files”** area. Multiple selection is supported and the number of selected files is shown below. Each file must be `.docx` and no larger than 50 MB.

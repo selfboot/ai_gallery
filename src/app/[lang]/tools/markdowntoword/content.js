@@ -136,7 +136,7 @@ export default function MarkdownToWord({ lang }) {
   }
 
   return (
-    <section className="min-w-0 space-y-4 text-slate-900">
+    <section id="converter" className="min-w-0 scroll-mt-20 space-y-4 text-slate-900">
       <p className="text-base leading-7 text-slate-700">{t("markdowntoword_intro")}</p>
       <fieldset className="min-w-0 space-y-4" disabled={busy}>
         <div className="grid min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-2">
@@ -262,6 +262,24 @@ export default function MarkdownToWord({ lang }) {
           ))}
         </div>
       )}
+      <section id="examples" className="scroll-mt-20 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <h2 className="font-semibold">{t("markdowntoword_samples")}</h2>
+        <p className="mt-1 text-sm leading-6 text-slate-700">{t("markdowntoword_compare")}</p>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+          {[
+            [".md", t("markdowntoword_sample_source")],
+            [".docx", t("markdowntoword_sample_default")],
+            ["-template.docx", t("markdowntoword_sample_styled")],
+          ].map(([suffix, label]) => (
+            <li key={suffix}>
+              <a className={link + " inline-flex items-center gap-1.5"} download
+                href={`/files/markdowntoword-${lang}${suffix}`}>
+                <ArrowDownToLine aria-hidden size={16} />{label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

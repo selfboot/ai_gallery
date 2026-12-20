@@ -594,9 +594,14 @@
   "pngtoico_preview": "Actual size · Checkerboard shows transparency",
   "pngtoico_invalid": "Could not read this image. Check the PNG file or use a complete SVG with embedded artwork.",
   "pngtoico_empty_frame": "The {{size}} px icon is fully transparent. Check the image, adjust the crop or deselect this size to create an ICO.",
-  "markdowntoword_title": "Markdown to Word",
-  "markdowntoword_description": "Paste Markdown or convert several MD files with your own DOCX template. Export editable headings, lists, tables and equations.",
-  "markdowntoword_intro": "Paste Markdown or select several files. Use the built-in formatting or your own Word template to create an editable DOCX for each document.",
+  "markdowntoword_title": "Markdown to Word Converter",
+  "markdowntoword_description": "Convert MD files to Word in batches using your own DOCX template. Keep headings, tables and common equations editable. Files stay in your browser.",
+  "markdowntoword_intro": "Paste Markdown or select multiple .md files to create editable Word documents for free. Apply your own DOCX template and download each file or a ZIP. Files stay in your browser.",
+  "markdowntoword_samples": "MD to DOCX example with two Word layouts",
+  "markdowntoword_compare": "Both documents use the same field notes. Compare the headings and tables, then click the fraction at the end in Word to edit the equation.",
+  "markdowntoword_sample_source": "Markdown source (.md)",
+  "markdowntoword_sample_default": "Built-in styles (.docx)",
+  "markdowntoword_sample_styled": "With sample template (.docx)",
   "markdowntoword_paste": "Paste text",
   "markdowntoword_batch": "Batch files",
   "markdowntoword_try": "Try example",
@@ -3683,8 +3688,8 @@
       "keywords": "PNG to ICO,SVG to ICO,convert SVG code to ICO,transparent icon,Windows icons,multi-size favicon"
     },
     "markdowntoword": {
-      "title": "Markdown to Word Converter | Batch MD to DOCX with Templates",
-      "description": "Convert Markdown to editable Word files locally. Use a custom DOCX template, keep tables and equations, and download multiple files as a ZIP.",
+      "title": "Free Markdown to Word Converter | Batch Export with Templates",
+      "description": "Convert Markdown to DOCX in your browser. Apply a custom Word template to multiple MD files, edit tables and equations in Word, and download a ZIP.",
       "keywords": "Markdown to Word,MD to DOCX,batch Markdown converter,custom Word template,Markdown equations"
     },
     "wordblankpage": {

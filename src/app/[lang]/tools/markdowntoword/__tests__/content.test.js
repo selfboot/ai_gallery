@@ -27,6 +27,15 @@ function upload(input, ...files) {
 
 beforeEach(() => saveAs.mockClear());
 
+test.each(["en", "zh"])("shows localized example downloads before input on the %s page", lang => {
+  const { container } = mount(lang);
+  const samples = Array.from(container.querySelectorAll("#examples a[download]"));
+  expect(samples.map(link => link.getAttribute("href"))).toEqual(
+    [".md", ".docx", "-template.docx"].map(suffix => "/files/markdowntoword-" + lang + suffix)
+  );
+  for (const link of samples) expect(link).toHaveAccessibleName(/\.(md|docx)/);
+});
+
 test("clears stale results after editing the Chinese example and disables blank input", async () => {
   mount("zh");
   const convert = screen.getByText("转换为 Word");

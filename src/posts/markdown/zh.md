@@ -8,6 +8,8 @@ description: 本站博客支持 markdown 样式，这里是支持的样式展示
 
 这是一篇用 Markdown 编写的演示文章。你可以使用 Markdown 语法来编写和格式化你的文章。
 
+想把下面的标题、列表或表格放进文档里？复制代码块中的示例，粘贴到 [Markdown 转 Word 工具](/zh/tools/markdowntoword)，就能下载可编辑的 DOCX。
+
 ## 标题
 
 ```markdown

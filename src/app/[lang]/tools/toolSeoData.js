@@ -214,7 +214,7 @@ export const TOOL_METADATA_DATES = {
   },
   markdowntoword: {
     publishedDate: "2026-12-20T00:00:00.000Z",
-    updatedDate: "2026-12-20T00:00:00.000Z",
+    updatedDate: "2026-12-20T06:49:00.000Z",
   },
   wordblankpage: {
     publishedDate: "2026-12-19T00:00:00.000Z",
@@ -248,6 +248,7 @@ export function getCanonicalUrl(toolId, lang) {
 
 export function getLocalizedToolImage(toolId, lang) {
   const tool = getToolDefinition(toolId);
+  if (tool?.socialImages?.[lang]) return SITE_URL + tool.socialImages[lang];
   if (tool?.localImages?.[lang]) return SITE_URL + tool.localImages[lang];
   return tool?.images?.[lang] || tool?.image || `${SITE_URL}/logo512.png`;
 }
@@ -289,6 +290,8 @@ export function getToolText(toolId, lang, dict) {
 
 export function createToolStructuredData({ toolId, lang, title, description, image }) {
   const canonicalUrl = getCanonicalUrl(toolId, lang);
+  const tool = getToolDefinition(toolId);
+  const alternateName = tool?.alternateNames?.[lang];
   const routeLabel = lang === "en" ? "Tools" : "工具";
 
   return {
@@ -297,11 +300,12 @@ export function createToolStructuredData({ toolId, lang, title, description, ima
       {
         "@type": "WebApplication",
         name: title,
+        ...(alternateName && { alternateName }),
         description,
         url: canonicalUrl,
         image,
         inLanguage: lang === "zh" ? "zh-CN" : lang,
-        applicationCategory: "WebApplication",
+        applicationCategory: tool?.applicationCategory || "WebApplication",
         operatingSystem: "Any",
         isAccessibleForFree: true,
         offers: {

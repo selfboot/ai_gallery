@@ -365,6 +365,8 @@ const Projects = {
     },
     {
       id: "markdowntoword",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "MD to DOCX", zh: "MD 转 Word" },
       title: "markdowntoword_title",
       description: "markdowntoword_description",
       image: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_markdowntoword_en.svg",
@@ -375,6 +377,10 @@ const Projects = {
       localImages: {
         en: "/images/tools/markdowntoword_en.svg",
         zh: "/images/tools/markdowntoword_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/markdowntoword_en.png",
+        zh: "/images/tools/markdowntoword_zh.png",
       },
       link: "/tools/markdowntoword/",
       tags: ["document"],

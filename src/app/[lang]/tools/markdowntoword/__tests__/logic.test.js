@@ -145,6 +145,18 @@ test("reuses a customized Markdown code style on successive template imports", (
   }
 });
 
+test.each(["en", "zh"])("the %s sample downloads match the editor and both exported layouts", (lang) => {
+  const base = "public/files/markdowntoword-" + lang;
+  expect(readFileSync(base + ".md", "utf8").trim()).toBe(inputs[lang]);
+  const template = readTemplate(readFileSync("public/files/wordformat-company-template.docx"));
+  for (const [suffix, layout] of [[".docx", documentStyles()], ["-template.docx", documentStyles(template)]]) {
+    const sample = open(readFileSync(base + suffix));
+    const exported = open(toDocx(trees[lang], layout).bytes);
+    expect(sample.xml).toBe(exported.xml);
+    expect(sample.zip.file("word/styles.xml").asText()).toBe(layout.styles);
+  }
+});
+
 test.each(["en", "zh"])("converts the %s example into editable tables, headings, numbering and a fraction", (lang) => {
   const result = toDocx(trees[lang], documentStyles());
   expect(result.warnings).toEqual([]);

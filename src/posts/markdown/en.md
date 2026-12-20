@@ -8,6 +8,8 @@ description: "Preview the blog’s Markdown styles in one demo. See how headings
 
 This is a demo post written in markdown. You can use markdown syntax to write and format your posts.
 
+To try these headings, lists or tables in Word, copy a code sample into the [Markdown to Word converter](/en/tools/markdowntoword) and download an editable DOCX.
+
 ## Headers
 
 ```markdown

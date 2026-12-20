@@ -5,6 +5,8 @@
 - 批量生成通知、邀请函
 - 批量生成个性化报告
 
+如果每份报告都已经写成了独立的 Markdown 文件，可以直接[批量将 Markdown 转为 Word](/zh/tools/markdowntoword)，使用同一份 DOCX 模板，无需整理成 Excel 表格。
+
 数据和 Word 模板的格式可以参考这里的两个文件示例： [模板文件](/files/template.docx) 和 [数据文件](/files/batchdata.xlsx)。
 
 ![在线批量生成 Word 工具的模板文件](https://slefboot-1251736664.file.myqcloud.com/20241227_ai_gallery_gendocx.png)

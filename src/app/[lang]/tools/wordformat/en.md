@@ -2,6 +2,8 @@ This online Word template style applier uses one `.docx` template to batch forma
 
 It is useful for standardizing reports, contracts, thesis drafts, training documents, project files, and submissions collected from multiple people. When many documents need the same headings, body text, fonts, colors, paragraph spacing, page margins, and list styles, this tool can replace a lot of repetitive manual formatting work.
 
+If your drafts are Markdown files, you can [batch convert MD files using a Word template](/en/tools/markdowntoword) and apply these styles during export.
+
 ## What This Word Formatting Tool Applies
 
 - Style parts: copies Word style files such as `styles.xml` and `stylesWithEffects.xml` so target documents use the template's style system.
