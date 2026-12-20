@@ -1,9 +1,42 @@
 import React from 'react';
-import { render, fireEvent, waitFor, screen } from '@/app/test_utils'
+import { act, render, fireEvent, waitFor, screen } from '@/app/test_utils'
 import '@testing-library/jest-dom';
 import AStarPathFind from '../content';
 
 describe('AStarPathFind', () => {
+  test('keeps the board on height-only resize and cancels a search when the width changes', async () => {
+    const initialWidth = window.innerWidth;
+    jest.useFakeTimers();
+    try {
+      window.innerWidth = 390;
+      render(<AStarPathFind />);
+      expect(screen.getByTestId('grid-width-input')).toHaveValue(9);
+      expect(screen.getByTestId('grid-height-input')).toHaveValue(6);
+      expect(screen.getAllByTestId(/^cell-/)).toHaveLength(54);
+
+      fireEvent.click(screen.getByTestId('reset-grid-button'));
+      fireEvent.click(screen.getByTestId('cell-0-0'));
+      fireEvent.resize(window);
+      expect(screen.getByTestId('cell-0-0')).toHaveClass('bg-gray-200');
+
+      fireEvent.click(screen.getByText('Set Start Point'));
+      fireEvent.click(screen.getByTestId('cell-1-1'));
+      fireEvent.click(screen.getByText('Set End Point'));
+      fireEvent.click(screen.getByTestId('cell-2-1'));
+      fireEvent.click(screen.getByTestId('find-path-button'));
+      expect(screen.getByTestId('find-path-button')).toBeDisabled();
+      window.innerWidth = 1366;
+      fireEvent.resize(window);
+      await act(async () => { await jest.advanceTimersByTimeAsync(1000); });
+      expect(screen.getByTestId('find-path-button')).toBeEnabled();
+      expect(screen.getAllByTestId(/^cell-/)).toHaveLength(19 * 14);
+      expect(screen.queryByTestId('modal-content')).not.toBeInTheDocument();
+    } finally {
+      window.innerWidth = initialWidth;
+      jest.useRealTimers();
+    }
+  });
+
   test('renders the grid and controls', () => {
     render(<AStarPathFind />);
     expect(screen.getByTestId('grid')).toBeInTheDocument();

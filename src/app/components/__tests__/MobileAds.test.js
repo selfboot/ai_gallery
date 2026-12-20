@@ -28,7 +28,11 @@ describe("mobile ad placement", () => {
 });
 
 describe("ad script loading", () => {
-  it("defers the desktop loader and skips small screens and existing scripts", async () => {
+  it.each([
+    ["starts on desktop", 1366, false],
+    ["crosses the desktop breakpoint without scrolling", 390, false],
+    ["reuses a pending mobile download", 390, true],
+  ])("loads one SDK when the page %s", async (_, initialWidth, mobilePending) => {
     const layout = await Layout({ params: { lang: "en" } });
     const loader = Children.toArray(layout.props.children)
       .flatMap(section => Children.toArray(section.props.children))
@@ -44,14 +48,37 @@ describe("ad script loading", () => {
     };
     const ads = () => document.querySelectorAll('script[src*="adsbygoogle.js"]');
     try {
-      window.innerWidth = 767;
+      window.innerWidth = initialWidth;
       run();
-      expect(ads()).toHaveLength(0);
+      expect(ads()).toHaveLength(initialWidth >= 768 ? 1 : 0);
+      if (initialWidth < 768) {
+        window.innerWidth = 767;
+        window.dispatchEvent(new Event("resize"));
+        expect(ads()).toHaveLength(0);
+      }
+      const pending = document.createElement("script");
+      if (mobilePending) {
+        pending.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=mobile";
+        document.head.appendChild(pending);
+      }
+      // The layout script runs only once, even across repeated resizes.
       window.innerWidth = 768;
-      run();
+      window.dispatchEvent(new Event("resize"));
+      expect(ads()).toHaveLength(1);
+      const sdk = ads()[0];
+      if (mobilePending) expect(sdk).toBe(pending);
+      else {
+        expect(sdk.crossOrigin).toBe("anonymous");
+        expect(sdk.async).toBe(true);
+      }
+      for (const size of [1366, 390, 768]) {
+        window.innerWidth = size;
+        window.dispatchEvent(new Event("resize"));
+      }
+      expect(ads()).toHaveLength(1);
+      expect(ads()[0]).toBe(sdk);
       run();
       expect(ads()).toHaveLength(1);
-      expect(ads()[0].crossOrigin).toBe("anonymous");
     } finally {
       window.innerWidth = width;
       ads().forEach(script => script.remove());

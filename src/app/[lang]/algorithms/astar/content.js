@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Flag, X, Frown, CheckCircle } from "lucide-react";
+import React, { useState, useCallback, useRef } from "react";
+import { Flag, X } from "lucide-react";
 import { useI18n } from "@/app/i18n/client";
 import Modal from "@/app/components/Modal";
+import styles from "./board.module.css";
+
+function defaultGridSize(viewportWidth) {
+  // Keep the server-rendered reservation in board.module.css in sync.
+  const available = viewportWidth < 768 ? viewportWidth - 20 : viewportWidth * 0.8 - 300;
+  const width = Math.max(5, Math.floor(available / 40));
+  return { width, height: Math.max(5, Math.floor(width * 0.75)) };
+}
 
 const AStarPathFind = () => {
   const { t } = useI18n();
@@ -25,14 +33,14 @@ const AStarPathFind = () => {
     },
   ];
 
-  const [screenWidth, setScreenWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
-  const [gridSize, setGridSize] = useState({ width: 10, height: 10 });
   const [grid, setGrid] = useState([]);
+  const gridSize = { width: grid[0]?.length ?? 0, height: grid.length };
   const [start, setStart] = useState(null);
   const [end, setEnd] = useState(null);
   const [path, setPath] = useState([]);
   const [mode, setMode] = useState(GRID_MODES[0]);
   const [isSearching, setIsSearching] = useState(false);
+  const boardVersion = useRef(0);
   const searchSpeedRef = useRef(5);
   const [searchSpeedUI, setSearchSpeedUI] = useState(5);
   const [openSet, setOpenSet] = useState([]);
@@ -40,45 +48,13 @@ const AStarPathFind = () => {
   const [showModal, setShowModal] = useState(false);
   const [modalContent, setModalContent] = useState("");
 
-  useEffect(() => {
-    const handleResize = () => {
-      setScreenWidth(window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    const calculateGridSize = () => {
-      const cellSize = 40; // Size of each cell
-      let totalWidth;
-      
-      if (screenWidth < 768) { // Assume screen smaller than 768px is a small screen
-        totalWidth = screenWidth - 20;
-      } else {
-        totalWidth = (screenWidth * 0.8) - 300; // Original calculation for large screens
-      }
-      
-      const width = Math.floor(totalWidth / cellSize);
-      const height = Math.floor(width * 0.75); // Set height to 3/4 of width
-      return { 
-        width: Math.max(width, 5), 
-        height: Math.max(height, 5) 
-      }; 
-    };
-
-    setGridSize(calculateGridSize());
-  }, [screenWidth]);
-
-  const initializeGrid = useCallback((shouldSetInitialState = true) => {
-    const newGrid = Array(gridSize.height)
+  const initializeGrid = useCallback((size, shouldSetInitialState = true) => {
+    boardVersion.current++;
+    setIsSearching(false);
+    const newGrid = Array(size.height)
       .fill()
       .map((_, y) =>
-        Array(gridSize.width)
+        Array(size.width)
           .fill()
           .map((_, x) => ({
             x,
@@ -94,19 +70,19 @@ const AStarPathFind = () => {
     if (shouldSetInitialState) {
       // Set start point to bottom-left corner
       const startX = 0;
-      const startY = gridSize.height - 1;
+      const startY = size.height - 1;
       setStart({ x: startX, y: startY });
 
       // Set end point to top-right corner
-      const endX = gridSize.width - 1;
+      const endX = size.width - 1;
       const endY = 0;
       setEnd({ x: endX, y: endY });
 
       // Randomly set 10 obstacles
       let obstaclesSet = 0;
       while (obstaclesSet < 10) {
-        const randomX = Math.floor(Math.random() * gridSize.width);
-        const randomY = Math.floor(Math.random() * gridSize.height);
+        const randomX = Math.floor(Math.random() * size.width);
+        const randomY = Math.floor(Math.random() * size.height);
         
         // Ensure obstacles are not set on start or end points
         if ((randomX !== startX || randomY !== startY) && 
@@ -125,17 +101,31 @@ const AStarPathFind = () => {
     setPath([]);
     setOpenSet([]);
     setClosedSet([]);
-  }, [gridSize]);
+  }, []);
 
-  useEffect(() => {
-    initializeGrid(true);
+  const attachGrid = useCallback((element) => {
+    if (!element) return;
+    let width = window.innerWidth;
+    initializeGrid(defaultGridSize(width));
+
+    const handleResize = () => {
+      if (width === window.innerWidth) return;
+      width = window.innerWidth;
+      initializeGrid(defaultGridSize(width));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => {
+      boardVersion.current++;
+      window.removeEventListener("resize", handleResize);
+    };
   }, [initializeGrid]);
 
   const handleCellClick = (x, y) => {
     if (isSearching) return;
-    const newGrid = [...grid];
     if (mode.id === "obstacle") {
-      newGrid[y][x].obstacle = !newGrid[y][x].obstacle;
+      const newGrid = [...grid];
+      newGrid[y] = [...grid[y]];
+      newGrid[y][x] = { ...grid[y][x], obstacle: !grid[y][x].obstacle };
       setGrid(newGrid);
     } else if (mode.id === "start") {
       setStart({ x, y });
@@ -151,13 +141,13 @@ const AStarPathFind = () => {
     return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
   };
 
-  const getNeighbors = (node) => {
+  const getNeighbors = (node, nodes) => {
     const neighbors = [];
     const { x, y } = node;
-    if (x > 0) neighbors.push(grid[y][x - 1]);
-    if (x < gridSize.width - 1) neighbors.push(grid[y][x + 1]);
-    if (y > 0) neighbors.push(grid[y - 1][x]);
-    if (y < gridSize.height - 1) neighbors.push(grid[y + 1][x]);
+    if (x > 0) neighbors.push(nodes[y][x - 1]);
+    if (x < gridSize.width - 1) neighbors.push(nodes[y][x + 1]);
+    if (y > 0) neighbors.push(nodes[y - 1][x]);
+    if (y < gridSize.height - 1) neighbors.push(nodes[y + 1][x]);
     return neighbors.filter((n) => !n.obstacle);
   };
 
@@ -184,8 +174,11 @@ const AStarPathFind = () => {
     setOpenSet([]);
     setClosedSet([]);
 
-    const startNode = grid[start.y][start.x];
-    const endNode = grid[end.y][end.x];
+    // A resize can replace the board while this search is asleep.
+    const version = boardVersion.current;
+    const nodes = grid.map(row => row.map(cell => ({ ...cell })));
+    const startNode = nodes[start.y][start.x];
+    const endNode = nodes[end.y][end.x];
     startNode.g = 0;
     startNode.h = heuristic(startNode, endNode);
     startNode.f = startNode.h;
@@ -195,6 +188,7 @@ const AStarPathFind = () => {
 
     while (openSet.length > 0) {
       await sleep(1000 / searchSpeedRef.current);
+      if (version !== boardVersion.current) return;
 
       let current = openSet.reduce((a, b) => (a.f < b.f ? a : b));
       if (current === endNode) {
@@ -209,7 +203,7 @@ const AStarPathFind = () => {
       openSet = openSet.filter((node) => node !== current);
       closedSet.push(current);
 
-      for (let neighbor of getNeighbors(current)) {
+      for (let neighbor of getNeighbors(current, nodes)) {
         if (closedSet.includes(neighbor)) continue;
 
         const tentativeG = current.g + 1;
@@ -235,26 +229,11 @@ const AStarPathFind = () => {
   };
 
   const handleSizeChange = (key, value) => {
-    const newSize = parseInt(value, 10);
-    if (newSize >= 5) {
-      setGridSize((prev) => ({
-        ...prev,
-        [key]: newSize,
-      }));
-    } else {
-      setGridSize((prev) => ({
-        ...prev,
-        [key]: 5,
-      }));
-    }
+    initializeGrid({ ...gridSize, [key]: Math.max(5, parseInt(value, 10) || 5) });
   };
 
   const handleReset = () => {
-    setPath([]);
-    setOpenSet([]);
-    setClosedSet([]);
-    setIsSearching(false);
-    initializeGrid(false);
+    initializeGrid(gridSize, false);
     setMode(GRID_MODES[0]); // Reset to obstacle setting mode
   };
 
@@ -268,7 +247,7 @@ const AStarPathFind = () => {
 
     let content = null;
     let cellClass =
-      "w-10 h-10 border border-black flex items-center justify-center";
+      "w-[40px] h-[40px] border border-black flex items-center justify-center";
 
     if (isStart) {
       content = <Flag className="text-green-500" />;
@@ -304,10 +283,10 @@ const AStarPathFind = () => {
       <div className="lg:w-4/5 w-full flex justify-center pr-4 lg:pr-12">
         <div className="max-w-full overflow-x-auto">
           <div
-            className="grid"
-            style={{
-              gridTemplateColumns: `repeat(${gridSize.width}, minmax(40px, 1fr))`,
-            }}
+            ref={attachGrid}
+            className={grid.length ? "grid" : styles.placeholder}
+            style={grid.length ? { gridTemplateColumns: `repeat(${gridSize.width}, 40px)` } : undefined}
+            aria-busy={!grid.length}
             data-testid="grid"
           >
             {grid.map((row, y) => row.map((_, x) => renderCell(x, y)))}
@@ -323,7 +302,8 @@ const AStarPathFind = () => {
               <input
                 type="number"
                 min="5"
-                value={gridSize.width}
+                disabled={!grid.length || isSearching}
+                value={gridSize.width || ""}
                 onChange={(e) => handleSizeChange("width", e.target.value)}
                 className="w-2/3 p-2 border border-gray-300 rounded"
                 data-testid="grid-width-input"
@@ -334,7 +314,8 @@ const AStarPathFind = () => {
               <input
                 type="number"
                 min="5"
-                value={gridSize.height}
+                disabled={!grid.length || isSearching}
+                value={gridSize.height || ""}
                 onChange={(e) => handleSizeChange("height", e.target.value)}
                 className="w-2/3 p-2 border border-gray-300 rounded"
                 data-testid="grid-height-input"
@@ -361,7 +342,7 @@ const AStarPathFind = () => {
             <button
               onClick={astar}
               className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 w-full"
-              disabled={isSearching}
+              disabled={!grid.length || isSearching}
               data-testid="find-path-button"
             >
               {t("find_path")}
@@ -373,7 +354,7 @@ const AStarPathFind = () => {
                 className={`px-4 py-2 text-white rounded w-full ${gridMode.color} ${
                   mode.id === gridMode.id ? "ring-2 ring-offset-2 ring-blue-500" : ""
                 }`}
-                disabled={isSearching}
+                disabled={!grid.length || isSearching}
               >
                 {gridMode.name}
               </button>
@@ -381,7 +362,7 @@ const AStarPathFind = () => {
             <button
               onClick={handleReset}
               className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 w-full"
-              disabled={isSearching}
+              disabled={!grid.length || isSearching}
               data-testid="reset-grid-button"
             >
               {t("reset_grid")}

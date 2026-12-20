@@ -62,13 +62,19 @@ export default async function Layout(props) {
         <Script id="check-device-and-load-ads" strategy="lazyOnload">
           {`
             (function() {
-              if (window.innerWidth >= 768 && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+              function loadDesktopAds() {
+                if (window.innerWidth < 768) return;
+                window.removeEventListener('resize', loadDesktopAds);
+                // A mobile slot may already have started the same download.
+                if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
                 const script = document.createElement('script');
                 script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7746897490519544";
                 script.async = true;
                 script.crossOrigin = "anonymous";
                 document.head.appendChild(script);
               }
+              if (window.innerWidth < 768) window.addEventListener('resize', loadDesktopAds);
+              else loadDesktopAds();
             })();
           `}
         </Script>

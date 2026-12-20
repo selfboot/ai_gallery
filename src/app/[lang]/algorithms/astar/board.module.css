@@ -1,0 +1,25 @@
+/* Reserve the same whole rows and columns as defaultGridSize before hydration. */
+.placeholder {
+  --available: calc(100vw - 20px);
+  --board-width: round(down, var(--available), 40px);
+
+  width: max(200px, var(--available));
+  height: max(200px, calc(var(--available) * 0.75 - 30px));
+  background-color: #f8fafc;
+  background-image: linear-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@supports (width: round(down, 100vw, 40px)) {
+  .placeholder {
+    width: max(200px, var(--board-width));
+    height: max(200px, round(down, var(--board-width) * 0.75, 40px));
+  }
+}
+
+@media (min-width: 768px) {
+  .placeholder {
+    --available: calc(80vw - 300px);
+  }
+}

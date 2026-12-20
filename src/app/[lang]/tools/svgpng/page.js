@@ -1,4 +1,4 @@
-import ClientContent from "./ClientContent";
+import SvgPngContent from "./content";
 import PageHeader from "@/app/components/PageHeader";
 import CommonComments from "@/app/components/GiscusComments";
 import BlogMarkdown from "@/app/components/BlogMarkdown";
@@ -19,7 +19,7 @@ export default async function SvgPngPage(props) {
   return (
     <div className="container mx-auto mt-4">
       <PageHeader lang={lang} pathname={`/${lang}/tools/svgpng`} />
-      <ScopedI18nProvider locale={lang} scope="tools/svgpng"><ClientContent /></ScopedI18nProvider>
+      <ScopedI18nProvider locale={lang} scope="tools/svgpng"><SvgPngContent /></ScopedI18nProvider>
       <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/svgpng" />
       <ToolStructuredData toolId="svgpng" lang={lang} />
       <CommonComments lang={lang} />
