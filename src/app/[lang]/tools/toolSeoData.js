@@ -204,6 +204,14 @@ export const TOOL_METADATA_DATES = {
     publishedDate: "2026-02-11T06:00:00.000Z",
     updatedDate: "2026-02-11T06:00:00.000Z",
   },
+  wordimagefix: {
+    publishedDate: "2026-12-20T00:00:00.000Z",
+    updatedDate: "2026-12-20T00:00:00.000Z",
+  },
+  pngtoico: {
+    publishedDate: "2026-12-20T00:00:00.000Z",
+    updatedDate: "2026-12-20T00:00:00.000Z",
+  },
   wordblankpage: {
     publishedDate: "2026-12-19T00:00:00.000Z",
     updatedDate: "2026-12-19T00:00:00.000Z",

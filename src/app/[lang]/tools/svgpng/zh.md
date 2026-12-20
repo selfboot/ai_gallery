@@ -1,4 +1,6 @@
-# SVG 转 PNG / JPG 工具怎么用
+## SVG 转 PNG / JPG 工具怎么用
+
+只需要 ICO 文件？用 [PNG / SVG 转 ICO](/zh/tools/pngtoico) 粘贴 SVG 代码，或选择图片生成多尺寸 Windows 图标。
 
 这个在线 SVG 转 PNG 和 SVG 转 JPG 工具适合前端开发者、设计师、运营和站点维护者使用。你可以上传 `.svg` 文件，也可以直接粘贴 SVG 源码，然后在浏览器本地转换为 PNG 或 JPG 图片。
 

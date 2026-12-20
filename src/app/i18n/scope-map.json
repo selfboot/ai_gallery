@@ -3518,6 +3518,29 @@
         "pixelFontSize",
         "pixelHeight",
         "pleaseSelect",
+        "pngtoico",
+        "pngtoico_add",
+        "pngtoico_busy",
+        "pngtoico_choose",
+        "pngtoico_clear",
+        "pngtoico_download",
+        "pngtoico_empty_frame",
+        "pngtoico_enlarged",
+        "pngtoico_error",
+        "pngtoico_example",
+        "pngtoico_files",
+        "pngtoico_hint",
+        "pngtoico_intro",
+        "pngtoico_invalid",
+        "pngtoico_padding",
+        "pngtoico_paste",
+        "pngtoico_preview",
+        "pngtoico_privacy",
+        "pngtoico_ready",
+        "pngtoico_remove",
+        "pngtoico_sizes",
+        "pngtoico_web",
+        "pngtoico_zip",
         "population-growth",
         "position",
         "preview",
@@ -3590,6 +3613,7 @@
         "repaymentPeriods",
         "replaceImage",
         "reset",
+        "restart",
         "resultHint",
         "retire",
         "round",
@@ -3862,18 +3886,7 @@
         "wordblankpage",
         "wordblankpage_after",
         "wordblankpage_before",
-        "wordblankpage_clear",
-        "wordblankpage_download",
-        "wordblankpage_error",
-        "wordblankpage_intro",
         "wordblankpage_location",
-        "wordblankpage_privacy",
-        "wordblankpage_remove",
-        "wordblankpage_sample",
-        "wordblankpage_select",
-        "wordblankpage_selected",
-        "wordblankpage_summary",
-        "wordblankpage_zip",
         "wordcount",
         "wordcount_chars",
         "wordcount_chars_no_spaces",
@@ -3988,6 +4001,10 @@
         "wordformat_template_title",
         "wordformat_template_upload",
         "wordformat_unknown",
+        "wordimagefix",
+        "wordimagefix_location",
+        "wordimagefix_quick",
+        "wordimagefix_steps",
         "wordimages",
         "wordimages_count",
         "wordimages_download",
@@ -4063,9 +4080,12 @@
         "pdfwatermark_page_mode_",
         "pdfwatermark_position_",
         "pdfwatermark_type_",
+        "pngtoico_",
         "tools_",
         "wordblankpage_",
         "wordblankpage_action_",
+        "wordimagefix_",
+        "wordimagefix_action_",
         "wordimages_"
       ]
     },
@@ -6542,6 +6562,41 @@
         "pdfwhiteout_"
       ]
     },
+    "tools/pngtoico": {
+      "keys": [
+        "height",
+        "pngtoico",
+        "pngtoico_add",
+        "pngtoico_busy",
+        "pngtoico_choose",
+        "pngtoico_clear",
+        "pngtoico_description",
+        "pngtoico_download",
+        "pngtoico_empty_frame",
+        "pngtoico_enlarged",
+        "pngtoico_error",
+        "pngtoico_example",
+        "pngtoico_files",
+        "pngtoico_hint",
+        "pngtoico_intro",
+        "pngtoico_invalid",
+        "pngtoico_padding",
+        "pngtoico_paste",
+        "pngtoico_preview",
+        "pngtoico_privacy",
+        "pngtoico_ready",
+        "pngtoico_remove",
+        "pngtoico_sizes",
+        "pngtoico_title",
+        "pngtoico_web",
+        "pngtoico_zip",
+        "white",
+        "width"
+      ],
+      "prefixes": [
+        "pngtoico_"
+      ]
+    },
     "tools/qrcodebatch": {
       "keys": [
         "block",
@@ -6927,26 +6982,14 @@
     "tools/wordblankpage": {
       "keys": [
         "block",
-        "empty",
         "start",
         "type",
         "wordblankpage",
         "wordblankpage_after",
         "wordblankpage_before",
-        "wordblankpage_clear",
         "wordblankpage_description",
-        "wordblankpage_download",
-        "wordblankpage_error",
-        "wordblankpage_intro",
         "wordblankpage_location",
-        "wordblankpage_privacy",
-        "wordblankpage_remove",
-        "wordblankpage_sample",
-        "wordblankpage_select",
-        "wordblankpage_selected",
-        "wordblankpage_summary",
-        "wordblankpage_title",
-        "wordblankpage_zip"
+        "wordblankpage_title"
       ],
       "prefixes": [
         "wordblankpage_",
@@ -7088,6 +7131,23 @@
       ],
       "prefixes": [
         "wordformat_"
+      ]
+    },
+    "tools/wordimagefix": {
+      "keys": [
+        "restart",
+        "target",
+        "type",
+        "wordimagefix",
+        "wordimagefix_description",
+        "wordimagefix_location",
+        "wordimagefix_quick",
+        "wordimagefix_steps",
+        "wordimagefix_title"
+      ],
+      "prefixes": [
+        "wordimagefix_",
+        "wordimagefix_action_"
       ]
     },
     "tools/wordimages": {

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Word 图片显示不全修复</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">DOCX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Word 图片显示不全修复</text>
+    <text x="166" y="327" font-size="32" fill="#475569">调整固定行距与表格行高，保留原图</text>
+  </g>
+  <defs>
+    <g id="sheet">
+      <rect width="272" height="302" rx="14" fill="#FFF" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M32 34h132M32 65h206" stroke="#93C5FD" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    <g id="photo">
+      <rect width="208" height="133" rx="8" fill="#DBEAFE"/>
+      <circle cx="152" cy="38" r="19" fill="#93C5FD"/>
+      <path d="M0 130 75 43 127 101 158 78 208 130Z" fill="#2563EB"/>
+    </g>
+    <clipPath id="crop"><rect width="208" height="45" y="88"/></clipPath>
+  </defs>
+  <rect x="164" y="380" width="544" height="358" rx="20" fill="#F8FAFC"/>
+  <rect x="892" y="380" width="544" height="358" rx="20" fill="#F8FAFC"/>
+  <use href="#sheet" x="300" y="408"/>
+  <g transform="translate(332 422)"><use href="#photo" clip-path="url(#crop)"/></g>
+  <path d="M320 510h232" stroke="#DC2626" stroke-width="5" stroke-dasharray="11 7"/>
+  <path d="M332 590h208M332 621h126" stroke="#93C5FD" stroke-width="12" stroke-linecap="round"/>
+  <path d="M752 559h94m-32-34 34 34-34 34" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#sheet" x="1028" y="408"/>
+  <use href="#photo" x="1060" y="505"/>
+  <path d="M1060 672h172" stroke="#93C5FD" stroke-width="12" stroke-linecap="round"/>
+</svg>

@@ -23,16 +23,31 @@ export function clampNumber(value, fallback, min, max) {
   return Math.min(max, Math.max(min, number));
 }
 
-function parseSafeSvg(svgText) {
+export function parseSafeSvg(svgText) {
   // Reuse the sanitizer's detached DOM instead of reparsing user-controlled text.
   // All consumers, including blob previews/exports, use this sanitized SVG.
   const fragment = DOMPurify.sanitize(String(svgText || "").trim(), {
     USE_PROFILES: { svg: true, svgFilters: true },
+    ADD_TAGS: ["use"],
+    FORBID_ATTR: ["xml:base"],
     RETURN_DOM_FRAGMENT: true,
   });
   const svg = fragment.firstElementChild;
   if (fragment.childElementCount !== 1 || svg.localName !== "svg" || svg.namespaceURI !== "http://www.w3.org/2000/svg") {
     throw new Error("invalid_svg");
+  }
+  // Only reuse elements in this sanitized SVG. Normalize legacy xlink:href
+  // and remove both attributes before restoring a single local reference.
+  const ids = new Set(Array.from(svg.querySelectorAll("[id]"), (node) => node.id));
+  for (const use of svg.querySelectorAll("use")) {
+    const ref = use.getAttribute("href") ?? use.getAttribute("xlink:href");
+    use.removeAttribute("href");
+    use.removeAttribute("xlink:href");
+    if (ref?.startsWith("#") && ref.length > 1 && ids.has(ref.slice(1))) {
+      use.setAttribute("href", ref);
+    } else {
+      use.remove();
+    }
   }
   return svg;
 }
@@ -46,7 +61,7 @@ export function getSvgSize(svgText) {
 
     const width = parseSvgLength(svg.getAttribute("width"));
     const height = parseSvgLength(svg.getAttribute("height"));
-    if (width && height) return { width, height };
+    if (width && height) return { width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height)) };
 
     const viewBox = svg.getAttribute("viewBox");
     if (viewBox) {
@@ -62,12 +77,15 @@ export function getSvgSize(svgText) {
   return fallback;
 }
 
+const unitPixels = { px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, q: 96 / 101.6 };
+
 export function parseSvgLength(value) {
-  if (!value) return 0;
-  const match = String(value).trim().match(/^([\d.]+)/);
+  // Relative lengths need the viewBox. Keep fractional CSS pixels until
+  // rasterization so physical dimensions do not distort the aspect ratio.
+  const match = String(value).trim().match(/^\+?(\d*\.?\d+(?:e[+-]?\d+)?)(px|pt|pc|in|cm|mm|q)?$/i);
   if (!match) return 0;
-  const number = Number(match[1]);
-  return Number.isFinite(number) && number > 0 ? Math.round(number) : 0;
+  const number = Number(match[1]) * unitPixels[match[2]?.toLowerCase() || "px"];
+  return Number.isFinite(number) && number > 0 ? number : 0;
 }
 
 export function validateSvg(svgText) {

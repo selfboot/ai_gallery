@@ -1,4 +1,6 @@
-# Favicon Generator Guide
+## Favicon Generator Guide
+
+Need an ICO file? [Convert PNG or SVG to ICO](/en/tools/pngtoico) from pasted SVG code or an image, including 256 px Windows icons.
 
 A favicon is the small website icon shown in browser tabs, bookmarks, search surfaces, mobile home screens, and PWA install prompts. A complete favicon package usually includes more than `favicon.ico`: modern sites often need multiple PNG sizes, `apple-touch-icon.png`, Android icons, `site.webmanifest`, and HTML icon tags.
 

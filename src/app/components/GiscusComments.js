@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import React, { useEffect, useRef, useState } from "react";
 
-const Giscus = dynamic(() => import("@giscus/react"), { ssr: false });
+// Losing connectivity while scrolling must not unmount a tool or discard files.
+const Giscus = dynamic(() => import("@giscus/react").catch(() => ({ default: () => null })), { ssr: false });
 
 function GiscusComments({ lang }) {
   return (

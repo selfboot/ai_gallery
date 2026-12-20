@@ -76,9 +76,9 @@ export function drawFaviconCanvas(image, size, settings = {}) {
   let drawHeight = targetSize;
   if (settings.fitMode === "contain") {
     if (sourceRatio > 1) {
-      drawHeight = Math.round(targetSize / sourceRatio);
+      drawHeight = Math.max(1, Math.round(targetSize / sourceRatio));
     } else {
-      drawWidth = Math.round(targetSize * sourceRatio);
+      drawWidth = Math.max(1, Math.round(targetSize * sourceRatio));
     }
   }
 

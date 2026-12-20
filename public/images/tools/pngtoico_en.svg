@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>PNG / SVG to ICO</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">ICO</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">PNG / SVG to ICO</text>
+    <text x="166" y="327" font-size="32" fill="#475569">One icon file with multiple sizes and transparency</text>
+  </g>
+  <defs>
+    <g id="icon">
+      <rect width="200" height="200" rx="42" fill="#2563EB"/>
+      <path d="M100 26 123 77 174 100 123 123 100 174 77 123 26 100 77 77Z" fill="#FFFFFF"/>
+    </g>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect width="44" height="44" fill="#FFFFFF"/>
+      <path d="M0 0h22v22H0zM22 22h22v22H22z" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+  <rect x="164" y="380" width="510" height="358" rx="20" fill="#F8FAFC"/>
+  <rect x="278" y="418" width="282" height="282" rx="18" fill="url(#grid)" stroke="#93C5FD" stroke-width="3"/>
+  <use href="#icon" x="319" y="459"/>
+  <path d="M726 559h94m-32-34 34 34-34 34" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="870" y="380" width="566" height="358" rx="20" fill="#F8FAFC"/>
+  <use href="#icon" transform="translate(932 576) scale(.37)"/>
+  <use href="#icon" transform="translate(1040 522) scale(.64)"/>
+  <use href="#icon" x="1202" y="450"/>
+  <path d="M932 680h470" stroke="#93C5FD" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -336,6 +336,22 @@ const Projects = {
       tags: ["document"],
     },
     {
+      id: "wordimagefix",
+      title: "wordimagefix_title",
+      description: "wordimagefix_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_wordimagefix_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_wordimagefix_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_wordimagefix_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/wordimagefix_en.svg",
+        zh: "/images/tools/wordimagefix_zh.svg",
+      },
+      link: "/tools/wordimagefix/",
+      tags: ["document"],
+    },
+    {
       id: "wordimages",
       title: "wordimages_title",
       description: "wordimages_description",
@@ -490,6 +506,22 @@ const Projects = {
       },
       link: "/tools/colorpalette/",
       tags: ["image", "design", "developer"],
+    },
+    {
+      id: "pngtoico",
+      title: "pngtoico_title",
+      description: "pngtoico_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_pngtoico_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_pngtoico_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_pngtoico_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/pngtoico_en.svg",
+        zh: "/images/tools/pngtoico_zh.svg",
+      },
+      link: "/tools/pngtoico/",
+      tags: ["image", "developer", "web"],
     },
     {
       id: "svgpng",

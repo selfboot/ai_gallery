@@ -1,4 +1,6 @@
-# How to Use the SVG to PNG / JPG Converter
+## How to Use the SVG to PNG / JPG Converter
+
+Need an ICO file? [Convert PNG or SVG to ICO](/en/tools/pngtoico) from pasted SVG code or an image, including 256 px Windows icons.
 
 This online SVG to PNG and SVG to JPG converter is useful for frontend developers, designers, marketers, and website maintainers. Upload a `.svg` file or paste SVG source code, then export it locally in your browser as PNG or JPG.
 

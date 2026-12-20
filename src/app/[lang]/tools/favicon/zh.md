@@ -1,4 +1,6 @@
-# Favicon 图标生成工具使用说明
+## Favicon 图标生成工具使用说明
+
+只需要 ICO 文件？用 [PNG / SVG 转 ICO](/zh/tools/pngtoico) 粘贴 SVG 代码，或选择图片生成多尺寸 Windows 图标。
 
 Favicon 是网站在浏览器标签页、收藏夹、搜索结果、手机主屏幕和 PWA 安装入口中显示的小图标。一个完整的网站图标包通常不只是 `favicon.ico`，还需要多个 PNG 尺寸、`apple-touch-icon.png`、Android 图标、`site.webmanifest` 和 HTML 引用代码。
 

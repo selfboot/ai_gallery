@@ -1,27 +1,4 @@
-import PizZip from "pizzip";
-import { uniqueName } from "../wordimages/logic";
-
-const MAIN = "word/document.xml";
-const WORD = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-const STRICT = "http://purl.oclc.org/ooxml/wordprocessingml/main";
-const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml";
-
-function parse(xml) {
-  const doc = new DOMParser().parseFromString(xml, "application/xml");
-  // Chromium may embed parsererror inside a partially parsed document.
-  if (doc.doctype || doc.getElementsByTagNameNS("*", "parsererror").length) throw new Error("Invalid XML");
-  return doc;
-}
-
-function child(parent, name) {
-  return parent && Array.from(parent.children).find(
-    (node) => node.namespaceURI === parent.namespaceURI && node.localName === name
-  );
-}
-
-function value(element, name = "val") {
-  return element?.getAttributeNS(element.namespaceURI, name);
-}
+import { child, createWordRepair, value } from "../wordRepair";
 
 function enabled(element) {
   return element && !["0", "false", "off"].includes(value(element));
@@ -178,47 +155,4 @@ function plan(body) {
   return findings;
 }
 
-function openDocument(bytes) {
-  const zip = new PizZip(bytes);
-  const types = parse(zip.file("[Content_Types].xml").asText());
-  if (!Array.from(types.documentElement.children).some((item) =>
-    item.getAttribute("PartName") === "/" + MAIN && item.getAttribute("ContentType") === DOCX
-  )) throw new Error("Not a DOCX");
-  const doc = parse(zip.file(MAIN).asText());
-  const root = doc.documentElement;
-  const body = child(root, "body");
-  if (!body || root.localName !== "document" || ![WORD, STRICT].includes(root.namespaceURI)) {
-    throw new Error("Invalid Word document");
-  }
-  return { zip, doc, findings: plan(body) };
-}
-
-export function inspectDocument(bytes) {
-  return openDocument(bytes).findings.map(({ apply, ...item }) => ({ ...item, editable: !!apply }));
-}
-
-export function repairDocument(bytes, selected) {
-  const { zip, doc, findings } = openDocument(bytes);
-  let changes = 0;
-  for (const index of selected) {
-    const finding = findings[index];
-    if (!finding?.apply) continue;
-    finding.apply();
-    changes++;
-  }
-  if (!changes) throw new Error("No changes selected");
-  zip.file(MAIN, new XMLSerializer().serializeToString(doc));
-  return zip.generate({ type: "uint8array", compression: "DEFLATE" });
-}
-
-export async function exportDocuments(documents, bundle) {
-  const archive = new PizZip();
-  const used = new Set();
-  for (const { file, selected } of documents) {
-    const bytes = repairDocument(await file.arrayBuffer(), selected);
-    const name = uniqueName(file.name.replace(/\.docx$/i, "") + "-cleaned", used, ".docx");
-    if (!bundle) return { bytes, name };
-    archive.file(name, bytes);
-  }
-  return { bytes: archive.generate({ type: "uint8array" }), name: "word-cleaned.zip" };
-}
+export const { inspectDocument, repairDocument, exportDocuments } = createWordRepair(plan, "cleaned");
