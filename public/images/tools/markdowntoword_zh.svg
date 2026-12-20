@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Markdown 转 Word</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">DOCX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Markdown 转 Word</text>
+    <text x="166" y="327" font-size="32" fill="#475569">批量转换，套用自己的 Word 模板</text>
+  </g>
+  <rect x="164" y="380" width="535" height="358" rx="22" fill="#F8FAFC"/>
+  <rect x="222" y="429" width="419" height="260" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+  <g font-family="monospace" font-weight="700" font-size="42" fill="#2563EB">
+    <text x="255" y="503">#</text><text x="255" y="575">**</text><text x="255" y="642">-</text>
+  </g>
+  <path d="M322 490h206M350 560h223M311 630h190" stroke="#93C5FD" stroke-width="16" stroke-linecap="round"/>
+  <path d="M751 559h94m-32-34 34 34-34 34" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="900" y="380" width="536" height="358" rx="22" fill="#F8FAFC"/>
+  <rect x="1096" y="404" width="226" height="274" rx="14" fill="#DBEAFE" stroke="#93C5FD" stroke-width="4"/>
+  <rect x="1020" y="436" width="230" height="274" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+  <path d="M1052 485h128" stroke="#2563EB" stroke-width="18" stroke-linecap="round"/>
+  <path d="M1052 536h166M1052 562h133" stroke="#93C5FD" stroke-width="11" stroke-linecap="round"/>
+  <rect x="1049" y="595" width="172" height="80" rx="5" fill="#DBEAFE"/>
+  <path d="M1049 595h172v22h-172z" fill="#2563EB"/>
+  <path d="M1135 615v60M1049 645h172" stroke="#FFFFFF" stroke-width="5"/>
+</svg>
