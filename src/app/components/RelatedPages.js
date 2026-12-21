@@ -9,7 +9,7 @@ const groups = [
   ["tools/imagepdf", "tools/pdfimage", "tools/pdfcompress", "tools/pdfprintfix"],
   ["tools/pdfaddimage", "tools/pdfsign", "tools/pdfwatermark", "tools/pdfwhiteout"],
   ["tools/pdfprotect", "tools/pdfwatermark", "tools/pdfsign"],
-  ["tools/mergeword", "tools/splitword", "tools/wordblankpage", "tools/markdowntoword", "tools/wordformat", "tools/wordimagefix", "tools/wordimages"],
+  ["tools/mergeword", "tools/splitword", "tools/wordblankpage", "tools/markdowntoword", "tools/wordformat", "tools/wordimagefix", "tools/wordimages", "tools/wordcompress"],
   ["tools/gendocx", "tools/wordformat", "tools/excelclean"],
   ["tools/excelclean", "tools/exceldedupe", "tools/excelsplitmerge", "tools/datecalculator"],
   ["tools/excelcompare", "tools/csvdiff", "tools/exceljson", "tools/jsondiff"],

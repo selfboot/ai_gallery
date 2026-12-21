@@ -6,6 +6,8 @@ Drop your documents into the box above. Check the previews under each filename, 
 
 The ZIP contains the image bytes stored inside Word. A picture resized on the page keeps its embedded resolution. If Word already compressed a photo or discarded cropped areas, the extracted file reflects those changes. A picture reused several times may have only one stored file.
 
+If you need a smaller document for an upload, back up the pictures first. Then [compress the DOCX to a target size](/en/tools/wordcompress) and keep important images at their original quality.
+
 ### What about linked pictures and older Word documents?
 
 The tool reads embedded image files in `word/media/`. An image linked only to a website has no embedded file to export. Formats such as EMF and WMF are included even when the browser cannot preview them. For legacy `.doc` or password-protected documents, open the file in Word and save an unencrypted `.docx` copy first.

@@ -4,6 +4,8 @@ For chapters saved as `.md` files, [convert Markdown to DOCX in a batch](/en/too
 
 ## How to merge Word documents
 
+If a file exceeds the 50 MB limit, [compress the Word document](/en/tools/wordcompress) first. You can also shrink a large merged DOCX before sending it.
+
 1. **Batch upload files** – Click or drag files into the **“Upload Word files”** area. Multiple selection is supported and the number of selected files is shown below. Each file must be `.docx` and no larger than 50 MB.
 2. **Adjust the merge order** – The merge follows the list (or card) from left-to-right, top-to-bottom. Drag a card or use the **Move Up / Move Down** buttons to reorder.
 3. **Start merging** – When there are two or more valid files the **“Merge X documents”** button turns blue. Click to parse and merge. Once finished the merged file will download automatically.

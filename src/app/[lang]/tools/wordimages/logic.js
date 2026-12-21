@@ -1,12 +1,20 @@
 import PizZip from "pizzip";
 
 // ZIP member names will also become filenames on the user's filesystem.
-export function uniqueName(name, used, extension = "") {
+export function uniqueName(name, used, extension = "", suffix = "") {
   let base = name.normalize("NFC").replace(/[<>:"/\\|?*\u0000-\u001f]/g, "_").trim().replace(/[. ]+$/, "") || "_";
   if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(base)) base = "_" + base;
-  let candidate = base + extension;
-  for (let number = 2; used.has(candidate.toLowerCase()); number++) {
-    candidate = base + " (" + number + ")" + extension;
+  const encoder = new TextEncoder();
+  const bytes = encoder.encode(base);
+  let candidate;
+  for (let number = 1; ; number++) {
+    const tail = suffix + (number === 1 ? "" : " (" + number + ")") + extension;
+    const limit = 255 - encoder.encode(tail).length;
+    // Streaming decode leaves a partial final UTF-8 sequence out of the name.
+    const stem = bytes.length <= limit ? base :
+      new TextDecoder().decode(bytes.subarray(0, limit), { stream: true }).replace(/[. ]+$/, "");
+    candidate = (stem || "_") + tail;
+    if (!used.has(candidate.toLowerCase())) break;
   }
   used.add(candidate.toLowerCase());
   return candidate;

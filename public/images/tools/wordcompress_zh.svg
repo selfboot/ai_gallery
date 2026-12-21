@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Word 压缩</title>
+  <defs>
+    <g id="document">
+      <path d="M16 0H141L200 59V239Q200 254 184 254H16Q0 254 0 238V16Q0 0 16 0Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M140 0V46Q140 60 154 60H200" fill="#DBEAFE" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M30 41H99M30 70H112" stroke="#2563EB" stroke-width="11" stroke-linecap="round"/>
+      <rect x="25" y="97" width="150" height="91" rx="9" fill="#DBEAFE"/>
+      <circle cx="138" cy="123" r="13" fill="#93C5FD"/>
+      <path d="M36 176L77 125L108 157L126 141L163 176Z" fill="#2563EB"/>
+      <path d="M32 216H155" stroke="#93C5FD" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">DOCX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Word 压缩</text>
+    <text x="166" y="327" font-size="32" fill="#475569">为每份文档设置大小上限，批量压缩图片</text>
+    <rect x="164" y="380" width="514" height="358" rx="22" fill="#F8FAFC"/>
+    <rect x="922" y="380" width="514" height="358" rx="22" fill="#F8FAFC"/>
+    <use href="#document" x="201" y="432"/>
+    <use href="#document" x="959" y="432"/>
+    <path d="M742 556H855M812 512L856 556L812 600" fill="none" stroke="#2563EB" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="46" font-weight="700" fill="#0F172A">
+      <text x="442" y="550">8 MB</text>
+      <text x="1199" y="550">2 MB</text>
+    </g>
+    <rect x="442" y="579" width="192" height="25" rx="12" fill="#2563EB"/>
+    <rect x="1199" y="579" width="192" height="25" rx="12" fill="#DBEAFE"/>
+    <rect x="1199" y="579" width="48" height="25" rx="12" fill="#2563EB"/>
+  </g>
+</svg>

@@ -336,6 +336,28 @@ const Projects = {
       tags: ["document"],
     },
     {
+      id: "wordcompress",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "DOCX Compressor", zh: "DOCX 压缩" },
+      title: "wordcompress_title",
+      description: "wordcompress_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261221_ai_gallery_wordcompress_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261221_ai_gallery_wordcompress_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261221_ai_gallery_wordcompress_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/wordcompress_en.svg",
+        zh: "/images/tools/wordcompress_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/wordcompress_en.png",
+        zh: "/images/tools/wordcompress_zh.png",
+      },
+      link: "/tools/wordcompress/",
+      tags: ["document"],
+    },
+    {
       id: "wordimagefix",
       title: "wordimagefix_title",
       description: "wordimagefix_description",

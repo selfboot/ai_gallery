@@ -1,5 +1,9 @@
 import '@testing-library/jest-dom'
 import 'jest-canvas-mock';
+import { TextDecoder, TextEncoder } from 'node:util';
+
+global.TextDecoder ??= TextDecoder;
+global.TextEncoder ??= TextEncoder;
 
 class ResizeObserver {
   observe() {}

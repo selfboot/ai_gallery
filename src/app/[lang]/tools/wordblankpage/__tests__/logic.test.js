@@ -34,6 +34,17 @@ test.each(["zh", "en"])("the %s example keeps the chapter break and all text", (
   expect(inspectDocument(output)).toEqual([]);
 });
 
+test("reads UTF-16 Word XML when repairing a page break and preserves non-ASCII text", () => {
+  const input = new PizZip(fixture(wrap("<w:t>第一章</w:t>") + blank.repeat(3) + b));
+  const xml16 = '<?xml version="1.0" encoding="UTF-16"?>' + input.file("word/document.xml").asText();
+  input.file("word/document.xml", Buffer.from("\uFEFF" + xml16, "utf16le"));
+  const bytes = input.generate({ type: "uint8array" });
+  expect(inspectDocument(bytes)).toHaveLength(1);
+  const fixed = repairDocument(bytes, [0]);
+  expect(xml(fixed)).toContain("第一章");
+  expect(inspectDocument(fixed)).toEqual([]);
+});
+
 test("edits only the chosen gaps and preserves the original package and unrelated parts", () => {
   const input = fixture(wrap(br) + a + blank.repeat(3) + b + blank + wrap(br));
   expect(inspectDocument(input).map((item) => item.kind)).toEqual(["start", "space", "end"]);
