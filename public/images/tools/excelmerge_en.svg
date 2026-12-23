@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Merge Excel files</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">XLSX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Merge Excel files</text>
+    <text x="166" y="327" font-size="32" fill="#475569">Match columns and verify row counts</text>
+    <rect x="164" y="370" width="500" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="922" y="370" width="514" height="374" rx="22" fill="#F8FAFC"/>
+    <g transform="translate(203 397)">
+      <rect width="420" height="134" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <rect width="380" x="20" y="18" height="42" rx="9" fill="#DBEAFE"/>
+      <rect x="32" y="84" width="76" height="15" rx="7" fill="#2563EB"/>
+      <rect x="172" y="84" width="76" height="15" rx="7" fill="#2563EB"/>
+      <rect x="312" y="84" width="76" height="15" rx="7" fill="#2563EB"/>
+      <path d="M140 19V112 M280 19V112" stroke="#E2E8F0" stroke-width="4"/>
+    </g>
+    <g transform="translate(203 578)">
+      <rect width="420" height="134" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <rect width="380" x="20" y="18" height="42" rx="9" fill="#DBEAFE"/>
+      <rect x="32" y="84" width="76" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="172" y="84" width="76" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="312" y="84" width="76" height="15" rx="7" fill="#93C5FD"/>
+      <path d="M140 19V112 M280 19V112" stroke="#E2E8F0" stroke-width="4"/>
+    </g>
+    <path d="M712 465H753Q780 465 780 490V624Q780 649 753 649H712M780 557H873M833 517L873 557L833 597" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(954 417)">
+      <rect width="450" height="278" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <rect width="410" x="20" y="18" height="42" rx="9" fill="#DBEAFE"/>
+      <rect x="32" y="84" width="86" height="15" rx="7" fill="#2563EB"/>
+      <rect x="182" y="84" width="86" height="15" rx="7" fill="#2563EB"/>
+      <rect x="332" y="84" width="86" height="15" rx="7" fill="#2563EB"/>
+      <rect x="32" y="132" width="86" height="15" rx="7" fill="#2563EB"/>
+      <rect x="182" y="132" width="86" height="15" rx="7" fill="#2563EB"/>
+      <rect x="332" y="132" width="86" height="15" rx="7" fill="#2563EB"/>
+      <rect x="32" y="180" width="86" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="182" y="180" width="86" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="332" y="180" width="86" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="32" y="228" width="86" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="182" y="228" width="86" height="15" rx="7" fill="#93C5FD"/>
+      <rect x="332" y="228" width="86" height="15" rx="7" fill="#93C5FD"/>
+      <path d="M150 19V256 M300 19V256" stroke="#E2E8F0" stroke-width="4"/>
+    </g>
+    <circle cx="1369" cy="670" r="48" fill="#16A34A" stroke="white" stroke-width="8"/>
+    <path d="M1349 670L1364 685L1390 655" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  </g>
+</svg>

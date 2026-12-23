@@ -24,6 +24,10 @@ export const TOOL_METADATA_DATES = {
     publishedDate: "2026-04-18T10:00:00.000Z",
     updatedDate: "2026-04-18T10:00:00.000Z",
   },
+  excelmerge: {
+    publishedDate: "2026-12-22T00:00:00.000Z",
+    updatedDate: "2026-12-22T00:00:00.000Z",
+  },
   excelcompare: {
     publishedDate: "2026-04-17T10:00:00.000Z",
     updatedDate: "2026-04-17T10:00:00.000Z",

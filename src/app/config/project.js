@@ -808,6 +808,28 @@ const Projects = {
       tags: ["pdf", "document", "print"],
     },
     {
+      id: "excelmerge",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "Excel Workbook Merger", zh: "多工作簿汇总" },
+      title: "excelmerge_title",
+      description: "excelmerge_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261222_ai_gallery_excelmerge_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261222_ai_gallery_excelmerge_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261222_ai_gallery_excelmerge_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/excelmerge_en.svg",
+        zh: "/images/tools/excelmerge_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/excelmerge_en.png",
+        zh: "/images/tools/excelmerge_zh.png",
+      },
+      link: "/tools/excelmerge/",
+      tags: ["excel", "data"],
+    },
+    {
       id: "excelcompare",
       title: "excelcompare_title",
       description: "excelcompare_description",

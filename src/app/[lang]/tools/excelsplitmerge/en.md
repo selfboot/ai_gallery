@@ -1,5 +1,7 @@
 This online Excel column merge and split tool helps clean everyday spreadsheet fields. You can merge several columns into one, split one mixed column into multiple columns, or extract name, phone, and address from contact text. Files are processed locally in your browser and are not uploaded to a server.
 
+To append rows from several workbooks, [merge Excel files by column name](/en/tools/excelmerge) and verify the row count of each source.
+
 ## Common Use Cases
 
 1. Merge multiple columns into one, such as combining name, phone, and address into a full contact field.
