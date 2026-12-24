@@ -29,3 +29,5 @@ Choose a larger maximum side and higher quality for clearer output. Choose a sma
 ### Page Numbers
 
 When page numbers are enabled, each page shows current page / total pages at the bottom. The tool reserves footer space so page numbers do not cover the image.
+
+For vector paths and searchable text, [convert SVG to PDF](/en/tools/svgtopdf) and preview each page before downloading.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>SVG 转 PDF</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="126" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">SVG</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">SVG 转 PDF</text>
+    <text x="166" y="327" font-size="32" fill="#475569">保留矢量图形，嵌入中文字体</text>
+    <rect x="164" y="370" width="500" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="922" y="370" width="514" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="260" y="434" width="308" height="246" stroke="#93C5FD" stroke-width="4" stroke-dasharray="12 8" fill="#FFF"/>
+    <path d="M720 557H864M816 504L869 557L816 610" stroke-width="19" stroke="#2563EB" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1020 402H1270L1338 470V712H1020Z" stroke="#93C5FD" stroke-width="4" fill="#FFF"/>
+    <path d="M1270 402V470H1338Z" fill="#DBEAFE"/>
+    <text x="1059" y="465" font-size="32" font-weight="700" fill="#2563EB">PDF</text>
+    <g transform="translate(414 557)">
+      <path d="M-116 -2 Q-116 -96 0 -70 T116 -2" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="-116" cy="-2" r="12" stroke-width="6" stroke="#2563EB" fill="white"/>
+      <circle cx="116" cy="-2" r="12" stroke-width="6" stroke="#2563EB" fill="white"/>
+      <text x="0" y="71" font-size="78" font-weight="700" text-anchor="middle" fill="#1E3A8A">中文</text>
+    </g>
+    <g transform="translate(1179 590)">
+      <path d="M-116 -2 Q-116 -96 0 -70 T116 -2" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="-116" cy="-2" r="12" stroke-width="6" stroke="#2563EB" fill="white"/>
+      <circle cx="116" cy="-2" r="12" stroke-width="6" stroke="#2563EB" fill="white"/>
+      <text x="0" y="71" font-size="78" font-weight="700" text-anchor="middle" fill="#1E3A8A">中文</text>
+    </g>
+  </g>
+</svg>

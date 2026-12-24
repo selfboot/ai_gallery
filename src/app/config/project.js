@@ -568,6 +568,28 @@ const Projects = {
       tags: ["image", "developer", "web"],
     },
     {
+      id: "svgtopdf",
+      applicationCategory: "DesignApplication",
+      alternateNames: { en: "SVG to Vector PDF", zh: "SVG 矢量图转 PDF" },
+      title: "svgtopdf_title",
+      description: "svgtopdf_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261224_ai_gallery_svgtopdf_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261224_ai_gallery_svgtopdf_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261224_ai_gallery_svgtopdf_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/svgtopdf_en.svg",
+        zh: "/images/tools/svgtopdf_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/svgtopdf_en.png",
+        zh: "/images/tools/svgtopdf_zh.png",
+      },
+      link: "/tools/svgtopdf/",
+      tags: ["svg", "pdf", "image"],
+    },
+    {
       id: "svgpng",
       title: "svgpng_title",
       description: "svgpng_description",

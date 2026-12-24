@@ -5,6 +5,7 @@ import { postsFiles } from "@/generated/posts-content";
 
 // Group pages by the task a visitor might continue after reading the guide.
 const groups = [
+  ["tools/svgtopdf", "tools/svgpng", "tools/imagepdf", "tools/mergepdf"],
   ["tools/mergepdf", "tools/splitpdf", "tools/pdforganize", "tools/pdfpagenumber"],
   ["tools/imagepdf", "tools/pdfimage", "tools/pdfcompress", "tools/pdfprintfix"],
   ["tools/pdfaddimage", "tools/pdfsign", "tools/pdfwatermark", "tools/pdfwhiteout"],

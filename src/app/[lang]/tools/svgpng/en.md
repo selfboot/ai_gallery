@@ -35,3 +35,5 @@ Browser Canvas conversion has practical limitations:
 ## Common Use Cases
 
 Use this tool to convert SVG icons to PNG, SVG logos to transparent PNG, SVG illustrations to JPG, frontend SVG assets to social media images, and OpenGraph SVG covers to upload-ready PNG or JPG. For common searches like “SVG to PNG”, “SVG to JPG”, and “svg to png”, browser-based conversion is often enough and keeps the workflow fast.
+
+For vector paths and searchable text, [convert SVG to PDF](/en/tools/svgtopdf) and preview each page before downloading.

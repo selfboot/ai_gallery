@@ -35,3 +35,5 @@
 ## 常见场景
 
 这个工具适合把 SVG 图标转 PNG、把 SVG Logo 转透明 PNG、把 SVG 插画转 JPG、把前端 SVG 资源转成社媒图片、把 OpenGraph SVG 封面转成可上传的 PNG/JPG。对于 “SVG 转 PNG”、“SVG 转 JPG”、“svg to png” 这类日常需求，直接在浏览器里转换通常已经足够。
+
+需要保留 SVG 矢量路径和可搜索的中文文字？使用 [SVG 转 PDF](/zh/tools/svgtopdf) 批量转换并预览每一页。

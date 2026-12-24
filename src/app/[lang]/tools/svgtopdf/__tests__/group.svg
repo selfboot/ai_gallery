@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120">
+<rect x="8" y="18" width="190" height="84" rx="10" fill="#dbeafe"/>
+<path d="M212 60H266M255 51L266 60L255 69" fill="none" stroke="#2563eb" stroke-width="4"/>
+<rect x="280" y="18" width="190" height="84" rx="10" fill="#dcfce7"/>
+<g font-family="sans-serif" font-size="24" fill="#142743" text-anchor="middle">
+<text x="103" y="69">提交订单 A01</text><text x="375" y="69">审核通过后归档</text></g>
+</svg>
