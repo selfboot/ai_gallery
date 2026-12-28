@@ -6,6 +6,7 @@ import { getScopedDictionary } from "@/app/i18n/scoped";
 import { createToolMetadata, ToolStructuredData } from "../toolMetadata";
 import MarkdownToWord from "../markdowntoword/content";
 import IdPhoto from "../idphoto/content";
+import ExcelDropdown from "../exceldropdown/content";
 import PngToIco from "../pngtoico/content";
 import WordCompress from "../wordcompress/content";
 import WordBlankPage from "../wordblankpage/content";
@@ -14,6 +15,7 @@ import WordImageFix from "../wordimagefix/content";
 jest.mock("../markdowntoword/parser.mjs", () => ({ parseMarkdown: jest.fn() }));
 
 const converters = {
+  exceldropdown: ExcelDropdown,
   markdowntoword: MarkdownToWord,
   idphoto: IdPhoto,
   pngtoico: PngToIco,

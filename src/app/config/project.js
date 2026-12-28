@@ -858,6 +858,28 @@ const Projects = {
       tags: ["pdf", "document", "print"],
     },
     {
+      id: "exceldropdown",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "Excel Data Validation List Maker", zh: "Excel 下拉菜单设置" },
+      title: "exceldropdown_title",
+      description: "exceldropdown_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_exceldropdown_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_exceldropdown_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_exceldropdown_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/exceldropdown_en.svg",
+        zh: "/images/tools/exceldropdown_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/exceldropdown_en.png",
+        zh: "/images/tools/exceldropdown_zh.png",
+      },
+      link: "/tools/exceldropdown/",
+      tags: ["excel", "data"],
+    },
+    {
       id: "excelmerge",
       applicationCategory: "BusinessApplication",
       alternateNames: { en: "Excel Workbook Merger", zh: "多工作簿汇总" },

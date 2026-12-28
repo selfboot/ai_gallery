@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Excel Drop-Down List Generator</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">XLSX</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Excel Drop-Down List Generator</text>
+    <text x="166" y="327" font-size="32" fill="#475569">Paste options and add a drop-down to a column</text>
+    <rect x="164" y="370" width="416" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="758" y="370" width="678" height="374" rx="22" fill="#F8FAFC"/>
+    <g transform="translate(204 422)" font-size="33" font-weight="600" fill="#334155">
+      <rect width="336" height="270" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M2 90H334 M2 180H334" stroke="#E2E8F0" stroke-width="3"/>
+      <g fill="#2563EB">
+        <circle cx="44" cy="45" r="9"/>
+        <circle cx="44" cy="135" r="9"/>
+        <circle cx="44" cy="225" r="9"/>
+      </g>
+      <text x="82" y="56">Pending</text>
+      <text x="82" y="146">In progress</text>
+      <text x="82" y="236">Done</text>
+    </g>
+    <path d="M618 557H718 M680 519L718 557L680 595" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(794 400)">
+      <rect width="606" height="306" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M2 50V14Q2 2 14 2H592Q604 2 604 14V50Z" fill="#DBEAFE"/>
+      <path d="M144 2V304 M462 2V304 M2 50H604 M2 114H604 M2 178H604 M2 242H604" stroke="#E2E8F0" stroke-width="3"/>
+      <g fill="#2563EB" font-size="26" font-weight="700" text-anchor="middle">
+        <text x="72" y="35">A</text>
+        <text x="303" y="35">B</text>
+        <text x="534" y="35">C</text>
+      </g>
+      <path d="M34 82H110 M34 146H92 M34 210H105 M34 274H83 M496 82H552 M496 146H574 M496 210H566 M496 274H578" fill="none" stroke="#CBD5E1" stroke-width="13" stroke-linecap="round"/>
+      <rect x="144" y="50" width="318" height="64" fill="#FFFFFF" stroke="#2563EB" stroke-width="5"/>
+      <rect x="400" y="52" width="60" height="60" fill="#2563EB"/>
+      <path d="M416 76L430 90L444 76" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="150" y="126" width="318" height="196" rx="9" fill="#E2E8F0"/>
+      <rect x="144" y="120" width="318" height="196" rx="9" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3"/>
+      <rect x="150" y="188" width="306" height="60" rx="6" fill="#DBEAFE"/>
+      <g font-size="31" fill="#334155">
+        <text x="164" y="93" font-weight="600" fill="#1D4ED8">In progress</text>
+        <text x="164" y="166">Pending</text>
+        <text x="164" y="229" font-weight="600" fill="#1D4ED8">In progress</text>
+        <text x="164" y="293">Done</text>
+      </g>
+      <path d="M409 218L419 228L440 207" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

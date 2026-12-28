@@ -13,6 +13,7 @@ const groups = [
   ["tools/mergeword", "tools/splitword", "tools/wordblankpage", "tools/markdowntoword", "tools/wordformat", "tools/wordimagefix", "tools/wordimages", "tools/wordcompress"],
   ["tools/gendocx", "tools/wordformat", "tools/excelclean"],
   ["tools/excelclean", "tools/exceldedupe", "tools/excelsplitmerge", "tools/datecalculator", "tools/excelmerge"],
+  ["tools/exceldropdown", "tools/excelclean", "tools/excelmerge", "tools/exceldedupe"],
   ["tools/excelmerge", "tools/excelcompare", "tools/exceljson"],
   ["tools/excelcompare", "tools/csvdiff", "tools/exceljson", "tools/jsondiff"],
   ["tools/jsondiff", "tools/yamljson", "tools/jwtdecode"],

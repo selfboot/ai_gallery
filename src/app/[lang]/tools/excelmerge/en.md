@@ -21,6 +21,8 @@ Input counts start after the header and end at the last nonblank row. Blank rows
 
 A repeated header must match across the row. The totals option checks the first nonblank cell for Total, Subtotal, Grand Total or the corresponding Chinese labels. Both types are kept by default. Check the column mapping separately from row counts. For duplicate records, use [Remove duplicates in Excel](/en/tools/exceldedupe).
 
+If others will keep updating the merged sheet, [add a drop-down list to the Status column](/en/tools/exceldropdown) and check which values fall outside the list.
+
 ## Are formulas, formatting and IDs preserved?
 
 Ordinary numbers stay numeric. Dates use their displayed text. CSV fields stay as text to preserve leading zeros. Formulas use saved values when available and become plain formula text if the result is missing. The output omits original layouts, merged cells, charts and macros. Hidden and filtered rows in selected worksheets are included.

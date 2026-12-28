@@ -15,4 +15,6 @@ This online Excel field cleaning tool helps fix messy spreadsheet data. It can t
 - Detect Excel date serials and common text date formats, then normalize them to one output format.
 - Validate phone numbers, ID numbers, and email addresses with a separate validation report sheet.
 
+After cleaning existing values, [add an Excel drop-down list](/en/tools/exceldropdown) so everyone can choose from the same departments or statuses.
+
 [Calculate date ranges and split days by month](/en/tools/datecalculator)
