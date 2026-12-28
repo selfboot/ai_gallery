@@ -6,7 +6,7 @@
 
 ### How can I remove a colored fringe without cutting into a shirt?
 
-Solid color removal works inward from the edges of the picture. Increase the tolerance a little at a time to remove a fringe. If the shirt and background are similar in color, reduce the tolerance to recover the shoulders or switch to AI removal. Check the outline against both a light and a dark background.
+Solid color removal works inward from the top and sides and reduces the tint left on fine hairs. Start with the default tolerance of 28 and increase it gradually if a fringe remains. For a white shirt against a white wall, try AI removal. Check the hair, ears, collar and shoulders up close against both light and dark colors. If parts of the shirt disappear, lower the tolerance or switch methods.
 
 You can also start with a transparent PNG and add a solid background. The JPG combines the portrait and the chosen color. For a transparent PNG, use the [background remover](/en/tools/backgroundremover).
 
@@ -37,4 +37,4 @@ Set the dimensions first. For a maximum of 50 KB, set only the upper limit. For 
 - **Below the minimum.** A simple photo may be too small even at the highest quality. Try a more detailed original or larger dimensions if allowed. The tool does not pad files with unused bytes.
 - **The form still rejects the file.** Check the required filename, format and byte limit. This tool counts 1 KB as 1,024 bytes. If the form caps files at 50,000 bytes, setting a maximum of 48 KB (49,152 bytes) leaves a little room.
 
-Your photo stays in your browser. AI removal needs a network connection to load the model the first time. Before submitting, check the recipient’s rules for framing, background color and permitted edits. The file checks cannot determine whether a portrait will be accepted.
+Your photo stays in your browser. The first use of AI removal downloads about 56 MB of model and runtime files. Changing colors or switching back to AI reuses the result for the current photo. Before submitting, check the recipient’s rules for framing, background color and permitted edits. The file checks cannot determine whether a portrait will be accepted.

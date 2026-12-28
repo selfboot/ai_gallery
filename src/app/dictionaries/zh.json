@@ -835,6 +835,8 @@
   "idphoto_lightBlue": "浅蓝",
   "idphoto_custom": "自定义",
   "idphoto_keep": "保留原底",
+  "idphoto_keepShort": "保留原底",
+  "idphoto_keepHint": "保留原底时无需抠图，最低缩放为 100%。照片中的透明区域在 JPG 中会显示为白色。",
   "idphoto_size": "照片尺寸",
   "idphoto_original": "原尺寸",
   "idphoto_one": "一寸",

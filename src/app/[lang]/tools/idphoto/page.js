@@ -13,7 +13,9 @@ export default async function Page({ params }) {
   const { lang } = await params;
   return (
     <div className="container mx-auto mt-4">
-      <PageHeader lang={lang} pathname={`/${lang}/tools/idphoto`} />
+      <header className="[&>div]:mb-3 [&>div]:flex-wrap [&>div]:gap-y-2">
+        <PageHeader lang={lang} pathname={`/${lang}/tools/idphoto`} />
+      </header>
       <ScopedI18nProvider locale={lang} scope="tools/idphoto">
         <IdPhoto lang={lang} />
       </ScopedI18nProvider>

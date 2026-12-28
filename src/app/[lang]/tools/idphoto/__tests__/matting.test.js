@@ -19,7 +19,14 @@ beforeEach(() => {
     return {
       canvas: this,
       drawImage(...args) { draws.push([this.globalCompositeOperation, ...args]); },
-      getImageData: (x, y, width, height) => ({ width, height, data: source }),
+      getImageData(x, y, width, height) {
+        if (width === 5) return { width, height, data: source };
+        const data = new Uint8ClampedArray(width * height * 4).fill(255);
+        // The mock AI mask is opaque in its bottom half. Model its 2x
+        // enlargement independently of the original RGB readback.
+        if (this.globalCompositeOperation === "source-over") data.fill(0, 0, data.length / 2);
+        return { width, height, data };
+      },
       putImageData: jest.fn(),
     };
   });
@@ -38,10 +45,9 @@ function maskOutput(alpha) {
   segmentForeground.mockResolvedValue({ arrayBuffer: async () => data.buffer });
 }
 
-test("AI reads a 1024px thumbnail and composites only its alpha on the full-size photo", async () => {
+test("AI runs at 1024px, refines at 2048px and preserves the full-size source underneath", async () => {
   const photo = { naturalWidth: 1200, naturalHeight: 2400 };
   const n = 512 * 1024;
-  source = new Uint8ClampedArray(n * 4).fill(255);
   preload.mockImplementation(({ progress }) => {
     progress("fetch:/models/isnet_quint8", 1, 2);
     progress("fetch:/models/isnet_quint8", 2, 2);
@@ -55,8 +61,11 @@ test("AI reads a 1024px thumbnail and composites only its alpha on the full-size
     expect.objectContaining({ size: n * 4, type: "image/x-rgba8;width=512;height=1024" }),
     expect.objectContaining({ model: "isnet_quint8", output: { format: "image/x-rgba8" } })
   );
-  expect(draws[1]).toEqual([undefined, photo, 0, 0, 1200, 2400]);
-  expect(draws[2]).toEqual(["destination-in", expect.objectContaining({ width: 512, height: 1024 }), 0, 0, 1200, 2400]);
+  expect(draws[1]).toEqual([undefined, photo, 0, 0, 1024, 2048]);
+  expect(draws[2]).toEqual(["copy", expect.objectContaining({ width: 512, height: 1024 }), 0, 0, 1024, 2048]);
+  expect(draws[3]).toEqual([undefined, photo, 0, 0, 1200, 2400]);
+  expect(draws[4]).toEqual(["destination-in", expect.objectContaining({ width: 1024, height: 2048 }), 0, 0, 1200, 2400]);
+  expect(draws[5]).toEqual(["source-atop", draws[4][1], 0, 0, 1200, 2400]);
   expect(progress.mock.calls.flat()).toEqual([5, 35, 65, 80, 85, 100]);
 });
 

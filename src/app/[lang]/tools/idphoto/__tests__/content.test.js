@@ -223,3 +223,44 @@ test("switching custom units retains the chosen dimensions after rounding to who
   click(en.idphoto_download);
   expect(saveAs).toHaveBeenCalledWith(expect.anything(), "id-1-438edb-300x400.jpg");
 });
+
+test("the original background hides cutout controls and restores them for a custom color", async () => {
+  await mount();
+  click(en.idphoto_keep);
+  expect(button(en.idphoto_keep)).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByText(en.idphoto_keepHint)).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: en.idphoto_solid })).not.toBeInTheDocument();
+  expect(screen.getByRole("slider", { name: en.idphoto_zoom })).toHaveAttribute("min", "100");
+  change(en.idphoto_custom, "#2244cc");
+  expect(screen.getByText("#2244CC")).toBeInTheDocument();
+  expect(button(en.idphoto_solid)).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByText(en.idphoto_keepHint)).not.toBeInTheDocument();
+  await screen.findByText(en.idphoto_ok);
+  click(en.idphoto_download);
+  expect(saveAs).toHaveBeenLastCalledWith(expect.anything(), "id-1-2244cc-480x640.jpg");
+});
+
+test("progress and download availability follow the selected version during AI processing", async () => {
+  await mount(zh);
+  click(zh.idphoto_keep);
+  await screen.findByText(zh.idphoto_ok);
+  click(zh.idphoto_add);
+  click(zh.idphoto_blue);
+  let finish;
+  removePhotoBackground.mockImplementationOnce((image, report) => {
+    report(35);
+    return new Promise(resolve => { finish = resolve; });
+  });
+  click(zh.idphoto_ai);
+  await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("35%"));
+  expect(button(zh.idphoto_download)).toBeDisabled();
+  click(/^规格 1/);
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  expect(button(zh.idphoto_download)).toBeEnabled();
+  click(/^规格 2/);
+  expect(screen.getByRole("status")).toHaveTextContent("35%");
+  await act(async () => finish(photo()));
+  await screen.findByText(zh.idphoto_ok);
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  expect(button(zh.idphoto_download)).toBeEnabled();
+});
