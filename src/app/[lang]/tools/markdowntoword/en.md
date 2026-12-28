@@ -1,8 +1,22 @@
-## How to convert Markdown to an editable Word document
+## How to convert an MD file to an editable Word document online
 
-1. Paste Markdown into the [converter](#converter), or choose **Batch files** to open one or more `.md`, `.markdown` or `.txt` files. Each file must use UTF-8 encoding and can be up to 5 MB.
+1. In the [converter](#converter), choose **Batch files** to open one or more `.md`, `.markdown` or `.txt` files. Each file must use UTF-8 encoding and can be up to 5 MB. If you copied Markdown to your clipboard, choose **Paste text** instead.
 2. Check the heading levels, lists and tables in the preview. Use the built-in A4 layout or select a DOCX template for your own styles.
-3. Select **Convert to Word** or the batch conversion button, then download the `.docx`. You can edit the paragraphs and table cells directly in Word.
+3. Select **Convert to Word** or the batch conversion button, then **Download DOCX**. For example, opening `report.md` gives you a file called `report.docx` with editable paragraphs and tables.
+
+### Can I edit tables and equations after converting Markdown to Word?
+
+Yes. Open either of the [sample Word documents](#examples) or select **Try example** in the empty **Paste text** editor and convert the field notes yourself. These lines in the source become a Word table.
+
+```markdown
+| Plot | Monday | Friday |
+| --- | ---: | ---: |
+| North slope | 12 cm | 15 cm |
+| Forest edge | 10 cm | 14 cm |
+| River bank | 9 cm | 11 cm |
+```
+
+Click the `15 cm` cell in the North slope row to change Friday’s measurement. Both measurement columns align to the right. Click the fraction at the end to edit the numerator or denominator. The equation is independent of the table, so update the calculation yourself if you change a measurement.
 
 ### How do I export a ChatGPT response to Word?
 
@@ -33,9 +47,15 @@ The output uses the template’s styles, theme, paper size and margins. Sample t
 
 Equations are converted when you export the DOCX. Try the fraction `$\frac{3+4+2}{3}=3$` from the [sample documents](#examples). For a display equation, put the opening and closing `$$` on separate lines. Unsupported expressions stay as LaTeX with a warning. To make a dollar sign literal in a price, write `\$5`.
 
+### Why does my table still show vertical bars?
+
+Check that the separator row sits directly below the header and has the same number of columns. Leave a blank line before the table and remove any four-space indentation that turns it into a code block. Use `\|` for a literal vertical bar in a cell. Confirm that the preview shows separate cells before exporting.
+
 ### Why is an image missing from the Word file?
 
 For `![Caption](images/chart.png)`, add the local file named `chart.png`. Remote images are never fetched. If two reports reference `A/logo.png` and `B/logo.png`, the converter keeps both references to avoid mixing up the images. Rename the files and update the paths, or convert the reports separately.
+
+If images push the DOCX over a submission limit, [compress the Word document to a target size](/en/tools/wordcompress) and check that small chart labels are still legible.
 
 ### Does the converter upload my files?
 

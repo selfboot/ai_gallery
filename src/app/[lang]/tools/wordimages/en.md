@@ -6,6 +6,8 @@ Drop your documents into the box above. Check the previews under each filename, 
 
 The ZIP contains the image bytes stored inside Word. A picture resized on the page keeps its embedded resolution. If Word already compressed a photo or discarded cropped areas, the extracted file reflects those changes. A picture reused several times may have only one stored file.
 
+If the extracted picture is complete but only half shows in Word, [check the line spacing and table row height](/en/tools/wordimagefix).
+
 If you need a smaller document for an upload, back up the pictures first. Then [compress the DOCX to a target size](/en/tools/wordcompress) and keep important images at their original quality.
 
 ### What about linked pictures and older Word documents?

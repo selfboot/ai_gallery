@@ -10,7 +10,7 @@ export const TOOL_METADATA_DATES = {
   },
   backgroundremover: {
     publishedDate: "2026-04-27T13:00:00.000Z",
-    updatedDate: "2026-04-27T13:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   chartrace: {
     publishedDate: "2024-07-08T02:00:00.000Z",
@@ -154,7 +154,7 @@ export const TOOL_METADATA_DATES = {
   },
   mergeword: {
     publishedDate: "2025-07-04T17:00:00.000Z",
-    updatedDate: "2025-07-04T18:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   pdfaddimage: {
     publishedDate: "2026-04-19T09:00:00.000Z",
@@ -210,31 +210,31 @@ export const TOOL_METADATA_DATES = {
   },
   splitword: {
     publishedDate: "2026-02-11T06:00:00.000Z",
-    updatedDate: "2026-02-11T06:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   wordcompress: {
     publishedDate: "2026-12-21T00:00:00.000Z",
-    updatedDate: "2026-12-21T00:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   wordimagefix: {
     publishedDate: "2026-12-20T00:00:00.000Z",
-    updatedDate: "2026-12-20T00:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   pngtoico: {
     publishedDate: "2026-12-20T00:00:00.000Z",
-    updatedDate: "2026-12-20T00:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   markdowntoword: {
     publishedDate: "2026-12-20T00:00:00.000Z",
-    updatedDate: "2026-12-20T06:49:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   wordblankpage: {
     publishedDate: "2026-12-19T00:00:00.000Z",
-    updatedDate: "2026-12-19T00:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   wordimages: {
     publishedDate: "2026-11-30T13:00:00.000Z",
-    updatedDate: "2026-11-30T13:00:00.000Z",
+    updatedDate: "2026-12-28T03:30:00.000Z",
   },
   wordformat: {
     publishedDate: "2026-06-17T08:00:00.000Z",

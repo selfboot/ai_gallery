@@ -17,7 +17,7 @@ export default async function Page({ params }) {
       <ScopedI18nProvider locale={lang} scope="tools/wordblankpage">
         <WordBlankPage lang={lang} />
       </ScopedI18nProvider>
-      <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/wordblankpage" />
+      <BlogMarkdown guideId="guide" lang={lang} directory="src/app/[lang]/tools/wordblankpage" />
       <ToolStructuredData toolId="wordblankpage" lang={lang} />
       <CommonComments lang={lang} />
     </div>

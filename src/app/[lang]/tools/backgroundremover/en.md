@@ -10,6 +10,8 @@ Processing runs locally in your browser. Upload images, remove backgrounds, comp
 4. Compare the original image with the transparent PNG result.
 5. Download a single image or download all results as a ZIP file.
 
+For a website or Windows icon, download the transparent PNG and [convert the PNG to ICO](/en/tools/pngtoico). Check the 16 px preview before saving several sizes in one icon.
+
 ## Best Images For Background Removal
 
 - Product photos: remove desks, walls, light boxes, and other shooting backgrounds.

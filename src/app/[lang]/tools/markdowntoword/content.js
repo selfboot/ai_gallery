@@ -137,7 +137,11 @@ export default function MarkdownToWord({ lang }) {
 
   return (
     <section id="converter" className="min-w-0 scroll-mt-20 space-y-4 text-slate-900">
-      <p className="text-base leading-7 text-slate-700">{t("markdowntoword_intro")}</p>
+      <p className="text-base leading-7 text-slate-700">
+        {t("markdowntoword_intro")}{" "}
+        <a className={link} href="#examples">{t("markdowntoword_samples")}</a>{" · "}
+        <a className={link} href="#guide">{t("markdowntoword_guide")}</a>
+      </p>
       <fieldset className="min-w-0 space-y-4" disabled={busy}>
         <div className="grid min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-2">
           <div className="min-w-0">

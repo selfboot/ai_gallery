@@ -321,6 +321,8 @@ const Projects = {
     },
     {
       id: "wordblankpage",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "Word Blank Page Remover", zh: "删除 Word 空白页" },
       title: "wordblankpage_title",
       description: "wordblankpage_description",
       image: "https://slefboot-1251736664.file.myqcloud.com/20261219_ai_gallery_wordblankpage_en.svg",
@@ -359,6 +361,8 @@ const Projects = {
     },
     {
       id: "wordimagefix",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "Fix clipped inline images in Word", zh: "Word 图片只显示一半" },
       title: "wordimagefix_title",
       description: "wordimagefix_description",
       image: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_wordimagefix_en.svg",
@@ -553,6 +557,8 @@ const Projects = {
     },
     {
       id: "pngtoico",
+      applicationCategory: "DesignApplication",
+      alternateNames: { en: "SVG to ICO", zh: "SVG 转 ICO" },
       title: "pngtoico_title",
       description: "pngtoico_description",
       image: "https://slefboot-1251736664.file.myqcloud.com/20261220_ai_gallery_pngtoico_en.svg",

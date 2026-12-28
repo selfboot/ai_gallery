@@ -102,8 +102,11 @@ export default function PngToIco() {
   }
 
   return (
-    <section className="space-y-4 text-slate-900">
-      <p className="leading-7 text-slate-700">{t("pngtoico_intro")}</p>
+    <section id="converter" className="scroll-mt-20 space-y-4 text-slate-900">
+      <p className="leading-7 text-slate-700">
+        {t("pngtoico_intro")}{" "}
+        <a className={link} href="#guide">{t("pngtoico_guide")}</a>
+      </p>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className={card}>
           <div className="mb-4 flex flex-wrap items-center gap-2">

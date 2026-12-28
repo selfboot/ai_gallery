@@ -17,7 +17,7 @@ export default async function Page({ params }) {
       <ScopedI18nProvider locale={lang} scope="tools/wordimagefix">
         <WordImageFix lang={lang} />
       </ScopedI18nProvider>
-      <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/wordimagefix" />
+      <BlogMarkdown guideId="guide" lang={lang} directory="src/app/[lang]/tools/wordimagefix" />
       <ToolStructuredData toolId="wordimagefix" lang={lang} />
       <CommonComments lang={lang} />
     </div>

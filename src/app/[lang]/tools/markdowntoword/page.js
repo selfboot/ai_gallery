@@ -17,7 +17,7 @@ export default async function Page({ params }) {
       <ScopedI18nProvider locale={lang} scope="tools/markdowntoword">
         <MarkdownToWord lang={lang} />
       </ScopedI18nProvider>
-      <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/markdowntoword" />
+      <BlogMarkdown guideId="guide" lang={lang} directory="src/app/[lang]/tools/markdowntoword" />
       <ToolStructuredData toolId="markdowntoword" lang={lang} />
       <CommonComments lang={lang} />
     </div>

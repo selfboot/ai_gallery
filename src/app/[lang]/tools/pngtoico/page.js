@@ -17,7 +17,7 @@ export default async function Page({ params }) {
       <ScopedI18nProvider locale={lang} scope="tools/pngtoico">
         <PngToIco lang={lang} />
       </ScopedI18nProvider>
-      <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/pngtoico" />
+      <BlogMarkdown guideId="guide" lang={lang} directory="src/app/[lang]/tools/pngtoico" />
       <ToolStructuredData toolId="pngtoico" lang={lang} />
       <CommonComments lang={lang} />
     </div>

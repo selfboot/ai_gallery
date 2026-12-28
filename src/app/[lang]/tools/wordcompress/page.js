@@ -17,7 +17,7 @@ export default async function Page({ params }) {
       <ScopedI18nProvider locale={lang} scope="tools/wordcompress">
         <WordCompress />
       </ScopedI18nProvider>
-      <BlogMarkdown lang={lang} directory="src/app/[lang]/tools/wordcompress" />
+      <BlogMarkdown guideId="guide" lang={lang} directory="src/app/[lang]/tools/wordcompress" />
       <ToolStructuredData toolId="wordcompress" lang={lang} />
       <CommonComments lang={lang} />
     </div>

@@ -539,6 +539,7 @@
   "datecalculator_description": "Count calendar days and split a date range by month. Paste two columns from Excel to calculate multiple ranges at once.",
   "wordcompress_title": "Word Compressor",
   "wordcompress_description": "Compress Word files in batches with a size limit per DOCX. Compare pictures, keep selected originals and download a ZIP.",
+  "wordcompress_guide": "Learn how to reduce size while keeping pictures clear",
   "wordcompress_intro": "Reduce Word file size in your browser. Set a limit per DOCX, keep important pictures at full quality and download individual files or a ZIP.",
   "wordcompress_choose": "Choose one or more Word documents",
   "wordcompress_private": "Your files stay in this browser",
@@ -588,6 +589,7 @@
   "wordcompress_export_error": "Download failed. Try individual downloads or a smaller batch.",
   "wordimagefix_title": "Fix Cut-Off Pictures in Word",
   "wordimagefix_description": "Find inline pictures clipped by fixed line spacing or table rows. Preview the original images and save repaired DOCX copies.",
+  "wordimagefix_guide": "See how to adjust line spacing and row height",
   "wordimagefix_intro": "Only the bottom of an image shows in Word? Choose a DOCX to find inline pictures taller than their lines or table rows. Review the fixes before saving a copy.",
   "wordimagefix_quick": "How to fix one picture in Word or WPS",
   "wordimagefix_steps": "Select the picture’s paragraph. Under Paragraph → Indents and Spacing, change Exactly to At least or Single. For a table, also check Table Properties → Row and set the row height to At least.",
@@ -617,8 +619,9 @@
   "wordimagefix_error": "Export failed. Select the files again or download a smaller batch.",
   "wordblankpage_all": "Select all fixes",
   "wordblankpage_none": "Deselect all",
-  "pngtoico_title": "PNG / SVG to ICO",
+  "pngtoico_title": "PNG to ICO Converter",
   "pngtoico_description": "Create multi-size ICO files from PNG images, SVG files or pasted code. Preview real sizes and download icons in a ZIP.",
+  "pngtoico_guide": "Choose sizes for Windows icons and favicons",
   "pngtoico_intro": "Create one ICO for each PNG or SVG, with multiple sizes inside. Choose files or paste SVG code, then check the icons at actual size.",
   "pngtoico_files": "Choose files",
   "pngtoico_paste": "Paste SVG code",
@@ -645,6 +648,7 @@
   "pngtoico_empty_frame": "The {{size}} px icon is fully transparent. Check the image, adjust the crop or deselect this size to create an ICO.",
   "markdowntoword_title": "Markdown to Word Converter",
   "markdowntoword_description": "Convert MD files to Word in batches using your own DOCX template. Keep headings, tables and common equations editable. Files stay in your browser.",
+  "markdowntoword_guide": "Conversion steps and FAQs",
   "markdowntoword_intro": "Paste Markdown or select multiple .md files to create editable Word documents for free. Apply your own DOCX template and download each file or a ZIP. Files stay in your browser.",
   "markdowntoword_samples": "MD to DOCX example with two Word layouts",
   "markdowntoword_compare": "Both documents use the same field notes. Compare the headings and tables, then click the fraction at the end in Word to edit the equation.",
@@ -692,6 +696,7 @@
   "markdowntoword_example": "# Spring field notes\n\nThis week we measured seedlings in **three plots**.\n\n## Observations\n\n| Plot | Monday | Friday |\n| --- | ---: | ---: |\n| North slope | 12 cm | 15 cm |\n| Forest edge | 10 cm | 14 cm |\n| River bank | 9 cm | 11 cm |\n\n> Seedlings at the forest edge grew by 4 cm on average.\n\n## Next week\n\n1. Measure all three plots again.\n2. Record soil moisture and temperature.\n\nMean growth was $\\frac{3+4+2}{3}=3$ cm.",
   "wordblankpage_title": "Remove Blank Pages in Word",
   "wordblankpage_description": "Find extra page breaks, empty paragraphs and gaps after tables. Review each fix and download editable DOCX copies.",
+  "wordblankpage_guide": "See how to delete a blank page in Word",
   "wordblankpage_intro": "Check a blank last page or a gap between chapters. Choose a DOCX, review the nearby text and select which fixes to apply to a new Word copy.",
   "wordblankpage_select": "Choose one or more Word documents",
   "wordblankpage_privacy": "Files stay in your browser. Nothing is uploaded.",
@@ -3841,27 +3846,27 @@
     },
     "wordcompress": {
       "title": "Compress Word Online | Reduce DOCX Size to a Target MB or KB",
-      "description": "Compress Word files to a target size in MB or KB. Reduce DOCX pictures locally, keep selected originals and download a batch as a ZIP. No uploads.",
+      "description": "Compress Word files to 1 MB, 2 MB, 5 MB or a custom limit. Compare pictures, keep originals and check each DOCX size before downloading a ZIP.",
       "keywords": "compress Word,reduce Word file size,DOCX compressor,compress Word to 1 MB,batch Word compression"
     },
     "wordimagefix": {
-      "title": "Fix Cut-Off Pictures in Word | Repair DOCX Images Online",
-      "description": "Fix pictures clipped by line spacing or fixed table rows in Word. Review inline images and save editable DOCX copies without uploading files.",
+      "title": "How to Fix Pictures Cut Off in Word | Online DOCX Repair",
+      "description": "Only part of a picture shows in Word? Adjust line spacing and table row height step by step, or check several DOCX files and save repaired copies locally.",
       "keywords": "Word image cut off,inline picture clipped,Word line spacing,table row height,fix DOCX images"
     },
     "pngtoico": {
-      "title": "PNG to ICO and SVG to ICO | Free Multi-Size Icon Converter",
-      "description": "Convert PNG or SVG to ICO. Paste SVG code, preview transparent icons at 16 to 256 px and download Windows icons or favicons in batches.",
+      "title": "PNG to ICO Converter | Free Transparent Icons in Batches",
+      "description": "Convert PNG or SVG to ICO for free. Preview transparent icons at 16 to 256 px, save several sizes in one Windows icon or favicon, and download a ZIP.",
       "keywords": "PNG to ICO,SVG to ICO,convert SVG code to ICO,transparent icon,Windows icons,multi-size favicon"
     },
     "markdowntoword": {
-      "title": "Free Markdown to Word Converter | Batch Export with Templates",
-      "description": "Convert Markdown to DOCX in your browser. Apply a custom Word template to multiple MD files, edit tables and equations in Word, and download a ZIP.",
+      "title": "Free Markdown to Word Converter | Batch MD to DOCX",
+      "description": "Paste Markdown or batch convert MD files to Word for free. Use a DOCX template and edit tables and equations in Word. Files stay in your browser.",
       "keywords": "Markdown to Word,MD to DOCX,batch Markdown converter,custom Word template,Markdown equations"
     },
     "wordblankpage": {
-      "title": "Remove Blank Pages in Word Online | Free DOCX Tool",
-      "description": "Fix a blank last page in Word, repeated breaks or extra space after a table. Review changes and save editable DOCX copies without uploading files.",
+      "title": "How to Delete a Blank Page in Word | Free DOCX Tool",
+      "description": "Remove an extra page after a table or between chapters in Word. Follow the steps for paragraph marks and breaks, or review DOCX fixes in your browser.",
       "keywords": "remove blank pages in Word, delete last page in Word, remove extra page breaks, blank page after table, DOCX"
     },
     "wordimages": {

@@ -53,9 +53,12 @@ export default function WordRepairPanel({ lang, tool, Finding, inspectDocument, 
   }
 
   return (
-    <section className="space-y-5 text-slate-900">
+    <section id="tool" className="scroll-mt-20 space-y-5 text-slate-900">
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
-        <p className="mb-4 leading-7 text-slate-700">{t(`${tool}_intro`)}</p>
+        <p className="mb-4 leading-7 text-slate-700">
+          {t(`${tool}_intro`)}{" "}
+          <a className={link} href="#guide">{t(`${tool}_guide`)}</a>
+        </p>
         {children}
         <FileUploadBox showFileNames={false} accept=".docx" multiple onChange={addFiles}
           title={t(`${tool}_select`)} className="bg-slate-50 focus-within:border-blue-600" />

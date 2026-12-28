@@ -78,7 +78,7 @@ async function getMarkdownContent(lang, directoryPath) {
   }
 }
 
-export default async function BlogMarkdown({ lang, directory }) {
+export default async function BlogMarkdown({ lang, directory, guideId }) {
   const markdownContent = await getMarkdownContent(lang, directory);
   if (markdownContent) {
     return (
@@ -86,7 +86,7 @@ export default async function BlogMarkdown({ lang, directory }) {
         {directory.includes("/tools/") && <MobileToolAd className="mb-8" />}
         <div className="flex flex-col lg:flex-row lg:gap-8">
           <div className="w-full lg:w-4/5 lg:mr-8">
-            <div className="markdown-body" dangerouslySetInnerHTML={{ __html: markdownContent.contentHtml }} />
+            <div id={guideId} className="markdown-body scroll-mt-20" dangerouslySetInnerHTML={{ __html: markdownContent.contentHtml }} />
           </div>
           {/* <div className="w-full lg:w-1/5 mt-8 lg:mt-0 lg:sticky lg:top-8">
             <SideAdComponent />

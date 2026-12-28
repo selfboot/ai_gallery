@@ -194,8 +194,11 @@ export default function WordCompress() {
   }
 
   return (
-    <section className="min-w-0 space-y-4 text-slate-900">
-      <p className="leading-7 text-slate-700">{t("wordcompress_intro")}</p>
+    <section id="tool" className="scroll-mt-20 min-w-0 space-y-4 text-slate-900">
+      <p className="leading-7 text-slate-700">
+        {t("wordcompress_intro")}{" "}
+        <a className={link} href="#guide">{t("wordcompress_guide")}</a>
+      </p>
       <div className={panel + " p-4 sm:p-5"}>
         <FileUploadBox accept=".docx" maxSize={100} multiple showFileNames={false}
           title={t("wordcompress_choose")} onChange={addFiles} />

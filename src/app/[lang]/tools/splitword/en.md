@@ -1,5 +1,7 @@
 This tool splits Word (`.docx`) files directly in your browser, with no server upload. You can split by different rules: single-page, odd/even pages, page ranges, fixed page count, page breaks, or Heading 1 sections. After splitting, download files one by one or in a ZIP package.
 
+For a manual written in Markdown, [convert the MD file to Word](/en/tools/markdowntoword) with the built-in styles. Start each chapter with a single `#` heading so you can split the DOCX by Heading 1.
+
 ## How to use
 
 1. Upload one `.docx` file (processed locally in your browser).

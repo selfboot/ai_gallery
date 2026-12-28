@@ -540,6 +540,7 @@
   "datecalculator_description": "计算起止日期间的日历天数，按月拆分天数。支持从 Excel 粘贴两列日期，批量计算并复制结果。",
   "wordcompress_title": "Word 压缩工具",
   "wordcompress_description": "批量压缩 Word 文档，设置每份 DOCX 的大小上限。可对比图片清晰度，勾选需要保留的原图，打包下载结果。",
+  "wordcompress_guide": "如何控制大小并保留图片清晰度？",
   "wordcompress_intro": "在浏览器里压缩 Word 文档。可指定每份 DOCX 的大小上限，保留重要原图，再逐份下载或打包下载 ZIP。",
   "wordcompress_choose": "选择一份或多份 Word 文档",
   "wordcompress_private": "本地处理，文档不会上传",
@@ -589,6 +590,7 @@
   "wordcompress_export_error": "下载失败，请逐份下载或减少批次中的文件数量。",
   "wordimagefix_title": "Word 图片显示不全修复",
   "wordimagefix_description": "检查嵌入式图片被固定行距或表格行高遮挡的问题，预览原图，按需修复并另存为 DOCX。",
+  "wordimagefix_guide": "查看行距和表格行高的设置步骤",
   "wordimagefix_intro": "插入 Word 的图片只显示一半或底部一条？选择 DOCX，检查哪些图片比所在行更高。勾选要放宽的行距或行高，原图和原文件保持不变。",
   "wordimagefix_quick": "只修一张图？查看 Word / WPS 手动操作",
   "wordimagefix_steps": "点选图片所在段落，打开「段落 → 缩进和间距」，把行距从「固定值」改成「最小值」或「单倍行距」。在表格里还需检查「表格属性 → 行 → 行高值是」，改为「最小值」。",
@@ -618,9 +620,10 @@
   "wordimagefix_error": "导出失败，请重新选择文件或分批下载。",
   "wordblankpage_all": "全选可修复项",
   "wordblankpage_none": "取消全选",
-  "pngtoico_title": "PNG / SVG 转 ICO",
+  "pngtoico_title": "PNG 转 ICO 在线转换器",
   "pngtoico_description": "把图片或 SVG 代码转成多尺寸 ICO，保留透明背景。按实际大小预览，批量下载 Windows 和网站图标。",
-  "pngtoico_intro": "每张 PNG 或 SVG 生成一个 ICO 文件，可同时包含多种尺寸。选择图片或粘贴 SVG 代码，按实际大小检查图标再下载。",
+  "pngtoico_guide": "网站和 Windows 图标怎么选尺寸？",
+  "pngtoico_intro": "选择 PNG、SVG 文件或粘贴 SVG 代码。每张图生成一个保留透明背景的 ICO，可包含多个尺寸，下载前可按实际大小预览。",
   "pngtoico_files": "选择文件",
   "pngtoico_paste": "粘贴 SVG 代码",
   "pngtoico_example": "试用示例",
@@ -646,6 +649,7 @@
   "pngtoico_empty_frame": "{{size}} 像素的图标完全透明，未生成 ICO。请检查原图、调整裁剪或取消该尺寸。",
   "markdowntoword_title": "Markdown 转 Word",
   "markdowntoword_description": "批量将 MD 文件转成 Word，按自己的 DOCX 模板统一排版。标题、表格和常用公式可编辑，文件在浏览器本地处理。",
+  "markdowntoword_guide": "转换步骤与常见问题",
   "markdowntoword_intro": "粘贴 Markdown，或批量选择 .md 文件，免费生成可编辑的 Word 文档。可套用自己的 DOCX 模板，逐份下载或打包成 ZIP。文件无需上传。",
   "markdowntoword_samples": "MD 转 Word 的两种排版示例",
   "markdowntoword_compare": "同一份《春季观测简报》分别使用内置样式和示例模板导出。打开 Word 文件，比较标题和表格样式，点击文末的分数即可编辑公式。",
@@ -693,6 +697,7 @@
   "markdowntoword_example": "# 春季观测简报\n\n本周记录了 **3 个样区** 的幼苗生长情况。\n\n## 观测结果\n\n| 样区 | 周一 | 周五 |\n| --- | ---: | ---: |\n| 北坡 | 12 cm | 15 cm |\n| 林缘 | 10 cm | 14 cm |\n| 河岸 | 9 cm | 11 cm |\n\n> 林缘样区的幼苗平均长高了 4 cm。\n\n## 下周计划\n\n1. 复测各样区的高度。\n2. 记录土壤湿度和气温。\n\n平均生长量为 $\\frac{3+4+2}{3}=3$ cm。",
   "wordblankpage_title": "Word 删除空白页工具",
   "wordblankpage_description": "检查 DOCX 中的重复分页符、空段落和表格后的空白页。逐项确认后下载可编辑的 Word 副本，支持批量处理。",
+  "wordblankpage_guide": "查看 Word 手动删除空白页的步骤",
   "wordblankpage_intro": "Word 最后一页删不掉，或文档中间多了一张空白页？选择 DOCX，查看空白位置前后的文字，勾选要修复的项目，再下载 Word 副本。",
   "wordblankpage_select": "选择一份或多份 Word 文档",
   "wordblankpage_privacy": "文件仅在浏览器内处理，不上传服务器。",
@@ -3841,27 +3846,27 @@
     },
     "wordcompress": {
       "title": "Word 压缩在线工具｜批量将 DOCX 压缩到指定大小",
-      "description": "免费在线压缩 Word 文档，设置 1MB、2MB、5MB 或自定义大小上限。批量缩小 DOCX，保留重要原图，核对实际大小。浏览器本地处理，无需上传。",
+      "description": "Word 文档太大？在浏览器批量压缩 DOCX，可设 1 MB、2 MB、5 MB 或自定义上限。对比压缩前后的图片，保留重要原图，逐份检查是否达标。",
       "keywords": "Word压缩,Word文档太大怎么压缩,DOCX压缩,Word压缩到指定大小,批量压缩Word,Word图片压缩"
     },
     "wordimagefix": {
-      "title": "Word 图片显示不全怎么办？在线修复插入图片只显示一半",
-      "description": "Word 插入图片只显示底部或一半？检查固定行距和表格行高，预览受影响的嵌入式图片，在浏览器本地批量修复 DOCX，另附 Word 和 WPS 操作步骤。",
+      "title": "Word 图片显示不全怎么办？图片只显示一半的修复方法",
+      "description": "Word 插入图片只显示底部或一半？按步骤调整行距和表格行高，或批量检查 DOCX。对照原图和固定高度，勾选要修复的位置，下载可编辑副本。",
       "keywords": "Word图片显示不全,Word插入图片只显示一半,Word图片被截断,嵌入式图片,表格行高,WPS固定行距"
     },
     "pngtoico": {
-      "title": "PNG 转 ICO 在线工具，SVG 转 ICO 多尺寸透明图标",
-      "description": "免费在线将 PNG、SVG 图片或 SVG 代码转为 ICO 图标。支持 16 至 256 像素多尺寸合并、透明背景、原尺寸预览和批量 ZIP 下载，在浏览器本地完成。",
+      "title": "PNG 转 ICO 在线转换器｜免费批量生成透明 ICO 图标",
+      "description": "免费将 PNG 转成透明 ICO 图标，也支持 SVG 文件和代码。预览 16 到 256 像素的效果，生成包含多个尺寸的 Windows 图标或 favicon，支持批量下载。",
       "keywords": "PNG转ICO,SVG转ICO,图片转ICO,SVG代码转ICO,透明ICO,Windows图标,多尺寸favicon"
     },
     "markdowntoword": {
-      "title": "Markdown 转 Word 在线工具｜批量导出 DOCX，支持自定义模板",
-      "description": "免费在线将 MD 文件转为可编辑的 Word 文档。可批量套用自己的 DOCX 模板，保留标题、表格和常用公式，打包下载 ZIP。文件在浏览器本地处理。",
+      "title": "Markdown 转 Word 在线工具｜批量 MD 转 Word，支持自定义模板",
+      "description": "粘贴 Markdown 或批量选择 MD 文件，免费转成可编辑的 Word 文档。可套用自己的 DOCX 模板，保留标题、表格和常用公式。无需上传文件。",
       "keywords": "Markdown转Word,MD转Word,Markdown转DOCX,批量MD转Word,自定义Word模板,Markdown公式"
     },
     "wordblankpage": {
-      "title": "Word 删除空白页在线工具，修复最后一页和中间空白页",
-      "description": "Word 空白页删不掉？检查连续分页符、文末空段和表格后的空白页。预览前后文字，批量下载可编辑的 DOCX 副本。文件在浏览器本地处理。",
+      "title": "Word 怎么删除空白页？最后一页删不掉的处理方法与在线工具",
+      "description": "Word 最后一页删不掉？检查表格后的段落、分页符和分节符。也可批量检查 DOCX，预览空白处前后的文字，勾选多余分页或空段落，下载修复副本。",
       "keywords": "Word删除空白页,Word最后一页删不掉,Word删除分页符,Word表格后空白页,DOCX删除空白页"
     },
     "wordimages": {
