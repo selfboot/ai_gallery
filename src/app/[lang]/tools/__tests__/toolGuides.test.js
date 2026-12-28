@@ -5,6 +5,7 @@ import { I18nProvider } from "@/app/i18n/client";
 import { getScopedDictionary } from "@/app/i18n/scoped";
 import { createToolMetadata, ToolStructuredData } from "../toolMetadata";
 import MarkdownToWord from "../markdowntoword/content";
+import IdPhoto from "../idphoto/content";
 import PngToIco from "../pngtoico/content";
 import WordCompress from "../wordcompress/content";
 import WordBlankPage from "../wordblankpage/content";
@@ -14,6 +15,7 @@ jest.mock("../markdowntoword/parser.mjs", () => ({ parseMarkdown: jest.fn() }));
 
 const converters = {
   markdowntoword: MarkdownToWord,
+  idphoto: IdPhoto,
   pngtoico: PngToIco,
   wordcompress: WordCompress,
   wordblankpage: WordBlankPage,
@@ -66,6 +68,7 @@ describe.each(["zh", "en"])("%s tool discovery", (lang) => {
 
   test.each([
     ["splitword", "markdowntoword"], ["mergeword", "wordblankpage"],
+    ["imagesizeconvert", "idphoto"], ["backgroundremover", "idphoto"], ["imagecrop", "idphoto"],
     ["backgroundremover", "pngtoico"], ["wordimages", "wordimagefix"],
     ["markdowntoword", "wordcompress"],
   ])("%s links to the %s workflow in the same language", (from, to) => {

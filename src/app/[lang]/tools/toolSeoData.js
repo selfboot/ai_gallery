@@ -10,7 +10,7 @@ export const TOOL_METADATA_DATES = {
   },
   backgroundremover: {
     publishedDate: "2026-04-27T13:00:00.000Z",
-    updatedDate: "2026-12-28T03:30:00.000Z",
+    updatedDate: "2026-12-28T04:00:00.000Z",
   },
   chartrace: {
     publishedDate: "2024-07-08T02:00:00.000Z",
@@ -56,6 +56,10 @@ export const TOOL_METADATA_DATES = {
     publishedDate: "2026-04-24T04:00:00.000Z",
     updatedDate: "2026-04-24T04:00:00.000Z",
   },
+  idphoto: {
+    publishedDate: "2026-12-28T04:00:00.000Z",
+    updatedDate: "2026-12-28T04:00:00.000Z",
+  },
   iit: {
     publishedDate: "2026-02-11T08:00:00.000Z",
     updatedDate: "2026-02-11T08:00:00.000Z",
@@ -74,7 +78,7 @@ export const TOOL_METADATA_DATES = {
   },
   imagecrop: {
     publishedDate: "2026-04-22T10:00:00.000Z",
-    updatedDate: "2026-04-22T10:00:00.000Z",
+    updatedDate: "2026-12-28T04:00:00.000Z",
   },
   imagegrid: {
     publishedDate: "2026-05-05T13:00:00.000Z",
@@ -94,7 +98,7 @@ export const TOOL_METADATA_DATES = {
   },
   imagesizeconvert: {
     publishedDate: "2026-04-22T09:00:00.000Z",
-    updatedDate: "2026-04-22T09:00:00.000Z",
+    updatedDate: "2026-12-28T04:00:00.000Z",
   },
   imagesprite: {
     publishedDate: "2026-04-26T03:00:00.000Z",

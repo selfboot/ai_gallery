@@ -1903,6 +1903,7 @@
         "datecalculator",
         "deductionAmountPlaceholder",
         "delete",
+        "description",
         "detailedPlan",
         "detailedRepaymentPlan",
         "difftext_added",
@@ -2352,6 +2353,8 @@
         "heicconvert_upload_title",
         "height",
         "housingFund",
+        "idphoto",
+        "idphoto_",
         "iit",
         "imageblur_add_region",
         "imageblur_blur_radius",
@@ -3698,6 +3701,7 @@
         "qrcodebatch_upload_title",
         "quickDeduction",
         "raceChart",
+        "red",
         "remove",
         "repaymentMethod",
         "repaymentPeriods",
@@ -5188,6 +5192,27 @@
       "prefixes": [
         "heicconvert_",
         "heicconvert_format_"
+      ]
+    },
+    "tools/idphoto": {
+      "keys": [
+        "add",
+        "custom",
+        "description",
+        "height",
+        "idphoto",
+        "idphoto_",
+        "idphoto_description",
+        "idphoto_title",
+        "loading",
+        "preview",
+        "red",
+        "remove",
+        "reset",
+        "width"
+      ],
+      "prefixes": [
+        "idphoto_"
       ]
     },
     "tools/iit": {

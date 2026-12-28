@@ -484,6 +484,28 @@ const Projects = {
       tags: ["image", "media"],
     },
     {
+      id: "idphoto",
+      applicationCategory: "MultimediaApplication",
+      alternateNames: { en: "ID Photo Resizer", zh: "报名照片尺寸和大小调整" },
+      title: "idphoto_title",
+      description: "idphoto_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_idphoto_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_idphoto_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_idphoto_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/idphoto_en.svg",
+        zh: "/images/tools/idphoto_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/idphoto_en.png",
+        zh: "/images/tools/idphoto_zh.png",
+      },
+      link: "/tools/idphoto/",
+      tags: ["image", "media"],
+    },
+    {
       id: "backgroundremover",
       title: "backgroundremover_title",
       description: "backgroundremover_description",

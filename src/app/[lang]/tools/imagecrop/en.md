@@ -4,6 +4,8 @@ This free online batch image crop tool lets you crop JPG, PNG, and WebP images w
 
 Everything runs locally in the browser without uploading files to a server.
 
+If a form specifies an exact pixel size such as 295 × 413 and a file size limit, [crop and resize an ID photo](/en/tools/idphoto) to set both requirements together.
+
 ### How batch cropping works when image sizes are different
 
 This is the main challenge in batch image cropping.

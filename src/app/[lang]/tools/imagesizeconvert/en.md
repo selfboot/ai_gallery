@@ -44,6 +44,8 @@ The tool tries to get each file at or below the target. Depending on the source 
 
 ### Why the tool may reduce dimensions
 
+If an application requires fixed pixel dimensions and a JPG between 20 and 50 KB, the [ID photo resizer](/en/tools/idphoto) keeps the selected dimensions and checks both size limits.
+
 Many users want to lower file size without changing dimensions, but that is not always enough to hit a strict size limit.
 
 This tool uses a practical two-step approach:

@@ -18,6 +18,7 @@ const groups = [
   ["tools/jsondiff", "tools/yamljson", "tools/jwtdecode"],
   ["tools/wordcount", "tools/textdedupe", "tools/difftext"],
   ["tools/imagecompress", "tools/imagesizeconvert", "tools/imageresize", "tools/imagecrop"],
+  ["tools/idphoto", "tools/backgroundremover", "tools/imagecrop", "tools/imagesizeconvert"],
   ["tools/heicconvert", "tools/imageconvert", "tools/pngtoico", "tools/svgpng", "tools/favicon"],
   ["tools/backgroundremover", "tools/imageblur", "tools/imagewatermark", "tools/imagemetadata"],
   ["tools/imagegrid", "tools/subtitles", "tools/imagecompare", "tools/screenshotsize"],

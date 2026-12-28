@@ -2,6 +2,8 @@ This online background remover extracts the subject from JPG, PNG, and WebP imag
 
 Processing runs locally in your browser. Upload images, remove backgrounds, compare the before and after previews, then download one transparent PNG or export all results as a ZIP file.
 
+Need a white, blue or red background for an application? Open the original photo or the transparent PNG in the [ID photo background changer](/en/tools/idphoto) and save a JPG at the required size.
+
 ## How To Remove An Image Background Online
 
 1. Click the upload area and choose one or more JPG, PNG, or WebP images.

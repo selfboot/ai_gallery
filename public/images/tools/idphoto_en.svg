@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>ID Photo Background Changer</title>
+  <defs>
+    <g id="portrait">
+      <path d="M88 174H132V215H88Z" fill="#E9B99D"/>
+      <path d="M11 308L15 267Q18 234 50 222L88 206L110 228L132 206L170 222Q202 234 205 267L209 308Z" fill="#1E3A5F"/>
+      <path d="M88 199L110 219L132 199L145 210L110 294L75 210Z" fill="#F8FAFC"/>
+      <path d="M97 231L110 219L123 231L118 244L125 260L110 294L95 260L102 244Z" fill="#2563EB"/>
+      <path d="M79 206L110 294L66 254L74 242L55 229Z M141 206L110 294L154 254L146 242L165 229Z" fill="#334E74"/>
+      <path d="M53 105C41 98 38 115 46 130L57 136M167 105C179 98 182 115 174 130L163 136" fill="#E9B99D"/>
+      <path d="M50 90Q50 36 110 36Q170 36 170 90L164 139C159 166 131 191 110 191C89 191 61 166 56 139Z" fill="#F7CFB4"/>
+      <path d="M53 115Q29 43 85 30Q125 9 160 43Q188 61 167 115L159 85Q134 82 112 59Q91 83 61 87Z" fill="#1E293B"/>
+      <g fill="#334155">
+        <circle cx="85" cy="113" r="5"/>
+        <circle cx="135" cy="113" r="5"/>
+      </g>
+      <path d="M98 152Q110 158 122 152" fill="none" stroke="#9A5F52" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+    <rect x="164" y="145" width="126" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">JPG</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">ID Photo Background Changer</text>
+    <text x="166" y="327" font-size="32" fill="#475569">Set dimensions and file size for each JPG</text>
+  </g>
+  <rect x="164" y="370" width="500" height="374" rx="22" fill="#F1F5F9"/>
+  <rect x="936" y="370" width="500" height="374" rx="22" fill="#F1F5F9"/>
+  <rect x="304" y="403" width="220" height="308" rx="10" fill="#3B82F6"/>
+  <use href="#portrait" x="304" y="403"/>
+  <path d="M731 557H869M819 507L869 557L819 607" stroke="#2563EB" fill="none" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1076" y="403" width="220" height="308" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <use href="#portrait" x="1076" y="403"/>
+  <g fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1062 419V389H1092M1280 389H1310V419M1062 695V725H1092M1280 725H1310V695"/>
+  </g>
+</svg>
