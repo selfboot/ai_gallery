@@ -5,6 +5,8 @@
 - 批量生成通知、邀请函
 - 批量生成个性化报告
 
+发出邀请函后，可以用同一份 Excel 名单[生成会议或培训签到表](/zh/tools/signinsheet)，按场次分页打印。
+
 如果每份报告都已经写成了独立的 Markdown 文件，可以直接[批量将 Markdown 转为 Word](/zh/tools/markdowntoword)，使用同一份 DOCX 模板，无需整理成 Excel 表格。
 
 数据和 Word 模板的格式可以参考这里的两个文件示例： [模板文件](/files/template.docx) 和 [数据文件](/files/batchdata.xlsx)。

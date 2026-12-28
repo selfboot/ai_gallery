@@ -25,6 +25,8 @@ The tool compares **displayed values** in the selected range. It skips blanks an
 
 If the existing values are valid choices, click **Include existing values** to add them to the list. To build the list entirely from this column, click **Clear** first. For stray spaces, try the [Excel field cleaner](/en/tools/excelclean). If your entries are spread across several files, [merge the Excel workbooks](/en/tools/excelmerge) before adding a drop-down to the combined sheet.
 
+After using a drop-down to standardize session names, you can use the registration list to [create a training sign-in sheet for each session](/en/tools/signinsheet).
+
 ## Which files are supported? Does my workbook get uploaded?
 
 Files stay in your browser. Use an unencrypted `.xlsx` file up to 20 MB, with a maximum of 80 MB when expanded and 500,000 cells across visible worksheets. Each run adds a single-select list to one column with up to 1,000 distinct choices. Multi-select and dependent drop-downs are unsupported. Avoid merged cells in the target range. Protected workbooks or sheets and some complex validation rules can prevent export.

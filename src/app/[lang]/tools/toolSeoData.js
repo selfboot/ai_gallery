@@ -26,7 +26,7 @@ export const TOOL_METADATA_DATES = {
   },
   exceldropdown: {
     publishedDate: "2026-12-28T09:30:00.000Z",
-    updatedDate: "2026-12-28T09:30:00.000Z",
+    updatedDate: "2026-12-28T11:45:00.000Z",
   },
   excelmerge: {
     publishedDate: "2026-12-22T00:00:00.000Z",
@@ -54,7 +54,7 @@ export const TOOL_METADATA_DATES = {
   },
   gendocx: {
     publishedDate: "2024-10-25T02:00:00.000Z",
-    updatedDate: "2026-12-16T00:00:00.000Z",
+    updatedDate: "2026-12-28T11:45:00.000Z",
   },
   heicconvert: {
     publishedDate: "2026-04-24T04:00:00.000Z",
@@ -123,6 +123,10 @@ export const TOOL_METADATA_DATES = {
   wordcount: {
     publishedDate: "2026-05-05T09:00:00.000Z",
     updatedDate: "2026-05-05T09:00:00.000Z",
+  },
+  signinsheet: {
+    publishedDate: "2026-12-28T11:45:00.000Z",
+    updatedDate: "2026-12-28T11:45:00.000Z",
   },
   svgtopdf: {
     publishedDate: "2026-12-24T00:00:00.000Z",

@@ -12,6 +12,7 @@ const groups = [
   ["tools/pdfprotect", "tools/pdfwatermark", "tools/pdfsign"],
   ["tools/mergeword", "tools/splitword", "tools/wordblankpage", "tools/markdowntoword", "tools/wordformat", "tools/wordimagefix", "tools/wordimages", "tools/wordcompress"],
   ["tools/gendocx", "tools/wordformat", "tools/excelclean"],
+  ["tools/signinsheet", "tools/gendocx", "tools/exceldropdown"],
   ["tools/excelclean", "tools/exceldedupe", "tools/excelsplitmerge", "tools/datecalculator", "tools/excelmerge"],
   ["tools/exceldropdown", "tools/excelclean", "tools/excelmerge", "tools/exceldedupe"],
   ["tools/excelmerge", "tools/excelcompare", "tools/exceljson"],

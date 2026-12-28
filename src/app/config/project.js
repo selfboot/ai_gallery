@@ -296,6 +296,28 @@ const Projects = {
       tags: ["document", "excel"],
     },
     {
+      id: "signinsheet",
+      applicationCategory: "BusinessApplication",
+      alternateNames: { en: "Printable Attendance Sheet Maker", zh: "会议与培训签到表模板" },
+      title: "signinsheet_title",
+      description: "signinsheet_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_signinsheet_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_signinsheet_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261228_ai_gallery_signinsheet_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/signinsheet_en.svg",
+        zh: "/images/tools/signinsheet_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/signinsheet_en.png",
+        zh: "/images/tools/signinsheet_zh.png",
+      },
+      link: "/tools/signinsheet/",
+      tags: ["document", "excel", "pdf"],
+    },
+    {
       id: "mergeword",
       title: "mergeword_title",
       description: "mergeword_description",

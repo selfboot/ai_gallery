@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>签到表生成器</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+    <rect x="164" y="145" width="312" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">DOCX · XLSX · PDF</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">签到表生成器</text>
+    <text x="166" y="327" font-size="32" fill="#475569">导入名单，按场次打印会议或培训签到表</text>
+    <rect x="164" y="370" width="416" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="758" y="370" width="678" height="374" rx="22" fill="#F8FAFC"/>
+    <g transform="translate(204 422)">
+      <rect width="336" height="270" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <path d="M2 60V16Q2 2 16 2H320Q334 2 334 16V60Z" fill="#DBEAFE"/>
+      <text x="168" y="41" font-size="31" text-anchor="middle" font-weight="700" fill="#1D4ED8">报名名单</text>
+      <path d="M2 130H334 M2 200H334" stroke="#E2E8F0" stroke-width="3"/>
+      <g fill="#2563EB">
+        <circle cx="43" cy="85" r="10"/>
+        <circle cx="43" cy="155" r="10"/>
+        <circle cx="43" cy="225" r="10"/>
+        <path d="M25 112a18 14 0 0 1 36 0Z M25 182a18 14 0 0 1 36 0Z M25 252a18 14 0 0 1 36 0Z"/>
+      </g>
+      <path d="M93 95H203 M93 165H180 M93 235H191" stroke="#94A3B8" stroke-width="14" stroke-linecap="round"/>
+      <path d="M259 95H298 M259 165H298 M259 235H298" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round"/>
+    </g>
+    <path d="M618 557H718 M680 519L718 557L680 595" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(813 403)">
+      <rect width="520" height="310" rx="17" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
+      <rect x="158" y="-13" width="204" height="40" rx="13" fill="#2563EB"/>
+      <rect x="204" y="3" width="112" height="8" rx="4" fill="#DBEAFE"/>
+      <rect x="28" y="49" width="464" height="231" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+      <path d="M29 101V58Q29 50 37 50H483Q491 50 491 58V101Z" fill="#DBEAFE"/>
+      <path d="M218 50V279 M29 101H491 M29 161H491 M29 221H491" stroke="#CBD5E1" stroke-width="3"/>
+      <g fill="#1D4ED8" font-size="28" font-weight="700" text-anchor="middle">
+        <text x="123" y="85">姓名</text>
+        <text x="355" y="85">签名</text>
+      </g>
+      <path d="M68 131H178 M68 191H155 M68 251H166" fill="none" stroke="#94A3B8" stroke-width="13" stroke-linecap="round"/>
+      <g fill="none" stroke="#2563EB" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M260 143C289 136 312 104 300 112C289 120 274 158 303 142L335 120L321 143Q339 129 346 137T381 135L415 131"/>
+        <path d="M261 199Q287 207 312 177Q323 169 303 206Q350 171 341 191T365 194Q368 201 399 192"/>
+      </g>
+      <g transform="translate(426 259) rotate(39)">
+        <path d="M-21 -54H21L0 0Z" fill="#93C5FD"/>
+        <path d="M-8 -20H8L0 0Z" fill="#1D4ED8"/>
+        <path d="M-21 -54V-247Q-21 -261 -7 -261H7Q21 -261 21 -247V-54Z" fill="#2563EB"/>
+        <path d="M-10 -206V-72" stroke="#93C5FD" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-21 -224H21" stroke="#DBEAFE" stroke-width="9"/>
+      </g>
+    </g>
+  </g>
+</svg>

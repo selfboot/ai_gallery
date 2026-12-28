@@ -5,6 +5,8 @@ To facilitate batch generation of Word documents, I created an [Online Word Docu
 - Batch generate notices and invitations
 - Batch generate personalized reports
 
+After sending invitations, use the same Excel list to [create a meeting or training sign-in sheet](/en/tools/signinsheet) and print separate pages for each session.
+
 If each report is already a separate Markdown file, [convert the Markdown files to Word in a batch](/en/tools/markdowntoword) using one DOCX template. No spreadsheet is required.
 
 You can refer to these two example files for the data and Word template formats: [Template File](/files/template.docx) and [Data File](/files/batchdata.xlsx).

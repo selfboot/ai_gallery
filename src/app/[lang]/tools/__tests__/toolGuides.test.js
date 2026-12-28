@@ -7,6 +7,7 @@ import { createToolMetadata, ToolStructuredData } from "../toolMetadata";
 import MarkdownToWord from "../markdowntoword/content";
 import IdPhoto from "../idphoto/content";
 import ExcelDropdown from "../exceldropdown/content";
+import SignInSheet from "../signinsheet/content";
 import PngToIco from "../pngtoico/content";
 import WordCompress from "../wordcompress/content";
 import WordBlankPage from "../wordblankpage/content";
@@ -15,6 +16,7 @@ import WordImageFix from "../wordimagefix/content";
 jest.mock("../markdowntoword/parser.mjs", () => ({ parseMarkdown: jest.fn() }));
 
 const converters = {
+  signinsheet: SignInSheet,
   exceldropdown: ExcelDropdown,
   markdowntoword: MarkdownToWord,
   idphoto: IdPhoto,
@@ -69,6 +71,7 @@ describe.each(["zh", "en"])("%s tool discovery", (lang) => {
   });
 
   test.each([
+    ["gendocx", "signinsheet"], ["exceldropdown", "signinsheet"],
     ["splitword", "markdowntoword"], ["mergeword", "wordblankpage"],
     ["imagesizeconvert", "idphoto"], ["backgroundremover", "idphoto"], ["imagecrop", "idphoto"],
     ["backgroundremover", "pngtoico"], ["wordimages", "wordimagefix"],
