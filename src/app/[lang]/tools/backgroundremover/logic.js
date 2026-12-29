@@ -19,3 +19,15 @@ export function makeTransparentPngName(fileName) {
 export function makeZipName() {
   return `background_removed_images_${new Date().toISOString().slice(0, 19).replace(/:/g, "-")}.zip`;
 }
+
+export function makeUniqueNames(names) {
+  const used = new Set();
+  return names.map((name) => {
+    let candidate = name;
+    for (let index = 2; used.has(candidate.toLowerCase()); index += 1) {
+      candidate = name.replace(/(\.[^.]+)?$/, `_${index}$1`);
+    }
+    used.add(candidate.toLowerCase());
+    return candidate;
+  });
+}

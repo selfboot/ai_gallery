@@ -6,7 +6,7 @@ import { saveAs } from "file-saver";
 import FileUploadBox from "@/app/components/FileUploadBox";
 import Modal from "@/app/components/Modal";
 import { useI18n } from "@/app/i18n/client";
-import { formatFileSize, makeTransparentPngName, makeZipName } from "./logic";
+import { formatFileSize, makeTransparentPngName, makeUniqueNames, makeZipName } from "./logic";
 
 const IMAGE_ACCEPT = ".jpg,.jpeg,.png,.webp";
 const SUPPORTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -440,8 +440,9 @@ export default function BackgroundRemoverContent() {
     }
 
     const zip = new PizZip();
-    for (const result of results) {
-      zip.file(result.outputName, await result.blob.arrayBuffer());
+    const zipNames = makeUniqueNames(results.map((result) => result.outputName));
+    for (const [index, result] of results.entries()) {
+      zip.file(zipNames[index], await result.blob.arrayBuffer());
     }
     const content = zip.generate({
       type: "blob",
