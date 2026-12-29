@@ -112,3 +112,50 @@ test("renders cut and narrow tiles at mobile width and bounds the draw work on a
   drawPlan(ctx, 600, 320, mosaic, unit);
   expect(ctx.fillRect.mock.calls.length).toBeLessThan(10);
 });
+
+test("only marks the dimension that needs correction and restores valid exports", () => {
+  mount();
+  change("横向长度", "");
+  expect(screen.getByLabelText("横向长度")).toHaveAttribute("aria-invalid", "true");
+  expect(screen.getByLabelText("纵向长度")).toHaveAttribute("aria-invalid", "false");
+  expect(button("导出 PNG")).toBeDisabled();
+  change("横向长度", "4");
+  change("砖高", "9");
+  expect(screen.getByLabelText("砖高")).toHaveAttribute("aria-invalid", "true");
+  expect(screen.getByLabelText("砖宽")).toHaveAttribute("aria-invalid", "false");
+  click("800×800");
+  expect(button("导出 PNG")).toBeEnabled();
+  expect(preview()).toHaveTextContent("示例总价");
+  change("单价", "45");
+  expect(preview()).toHaveTextContent("瓷砖总价");
+  expect(preview()).not.toHaveTextContent("示例总价");
+});
+
+test.each([
+  ["zh", ["10 箱", "7 箱"], "净面积 6 m²", "裁切 17 片"],
+  ["en", ["$398.40", "$401.52"], "Net area 38 ft²", "22 cut"],
+])("%s sample layouts reproduce the guide and restore the edited option", (lang, offers, area, cuts) => {
+  mount(lang);
+  const dict = lang === "zh" ? zh : en;
+  change(dict.tilecalculator_roomWidth, "8");
+  click(dict.tilecalculator_add);
+  change(dict.tilecalculator_quote, "13.95");
+  const samples = within(document.querySelector("#tile-examples")).getAllByRole("button");
+  expect(samples).toHaveLength(3);
+  fireEvent.click(samples[0]);
+  const cards = screen.getAllByRole("article");
+  expect(cards).toHaveLength(2);
+  offers.forEach((offer, i) => expect(cards[i]).toHaveTextContent(offer));
+  click(dict.tilecalculator_restore);
+  expect(screen.getByLabelText(dict.tilecalculator_roomWidth)).toHaveValue("8");
+  expect(screen.getByLabelText(dict.tilecalculator_quote)).toHaveValue("13.95");
+  fireEvent.click(samples[1]);
+  expect(preview()).toHaveTextContent(area);
+  expect(screen.getByRole("img")).toHaveAccessibleName(expect.stringContaining(cuts));
+  fireEvent.click(samples[2]);
+  expect(button(dict.tilecalculator_half)).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByRole("alert")).toBeNull();
+  click(dict.tilecalculator_reset);
+  click(dict.tilecalculator_restore);
+  expect(button(dict.tilecalculator_half)).toHaveAttribute("aria-pressed", "true");
+});

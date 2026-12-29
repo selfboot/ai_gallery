@@ -7582,11 +7582,15 @@
     "tools/tilecalculator": {
       "keys": [
         "add",
+        "block",
         "box",
+        "custom",
         "height",
         "intro",
+        "no",
         "remove",
         "reset",
+        "round",
         "start",
         "tilecalculator",
         "tilecalculator_",
@@ -7595,7 +7599,9 @@
         "tilecalculator_title",
         "title",
         "try",
-        "width"
+        "white",
+        "width",
+        "yes"
       ],
       "prefixes": [
         "tilecalculator_"

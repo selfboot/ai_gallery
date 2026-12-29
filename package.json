@@ -33,6 +33,7 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.2",
     "@tailwindcss/typography": "^0.5.19",
+    "clipper-lib": "6.4.2",
     "clsx": "^2.1.1",
     "cookies-next": "^4.3.0",
     "crypto": "^1.0.1",

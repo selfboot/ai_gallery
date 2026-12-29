@@ -1,9 +1,10 @@
-import { rounded, units } from "./tileLayout";
+import { rounded, units } from "./measurements";
 
 export const palette = {
   full: { fill: "#dbeafe", stroke: "#6394d9" },
   cut: { fill: "#fef0cb", stroke: "#d4952e" },
   narrow: { fill: "#ffe1df", stroke: "#db5353" },
+  secondary: { fill: "#b7eee1", stroke: "#168775" },
 };
 
 export function dimensions(unit) {
@@ -46,17 +47,55 @@ function dimensionLine(ctx, size, caption) {
 }
 
 function markEdges(ctx, axis, scale, margin, fmt, reverse = false) {
+  const span = (axis.length + 2 * margin) * scale;
+  const labelWidth = 78;
+  // Leave space for the perpendicular label at a shared corner. The tick
+  // stays at the actual cut even when its caption has to move inward.
+  const inset = Math.min(span / 2, labelWidth / 2);
   for (const run of axis.runs) {
     if (run.size === axis.tile) continue;
     const middle = run.start + run.size / 2;
     const center = (margin + (reverse ? axis.length - middle : middle)) * scale;
     // When only two slim pieces fit, one label suffices for equal cuts.
-    if (run.start > 0 && axis.length * scale < 140 && run.size === axis.runs[0].size) continue;
+    if (run.start > 0 && axis.length * scale < 2 * labelWidth + 8 && run.size === axis.runs[0].size) continue;
     const ink = run.size * 3 < axis.tile ? "#b91c1c" : "#92400e";
     ctx.fillStyle = ink;
     ctx.fillRect(center - 0.5, 2, 1, 8);
-    label(ctx, fmt.length(run.size), center, 21, 12, ink, "center", 78);
+    const labelX = Math.max(inset, Math.min(span - inset, center));
+    label(ctx, fmt.length(run.size), labelX, 21, 12, ink, "center", labelWidth);
   }
+}
+
+function outline(ctx, paths, scale) {
+  ctx.beginPath();
+  for (const path of paths) {
+    ctx.moveTo(path[0].X * scale, path[0].Y * scale);
+    for (let i = 1; i < path.length; i++) ctx.lineTo(path[i].X * scale, path[i].Y * scale);
+    ctx.closePath();
+  }
+}
+
+function drawPieces(ctx, result, scale, focus, mini) {
+  outline(ctx, result.boundary, scale);
+  ctx.fillStyle = "white";
+  ctx.fill("evenodd");
+  const line = Math.min(mini ? 0.7 : 1, Math.max(0.25, Math.min(result.x.tile, result.y.tile) * scale / 9));
+  for (const piece of result.pieces) {
+    const selected = focus === piece.key;
+    const ink = palette[piece.secondary && piece.kind === "full" ? "secondary" : piece.kind];
+    ctx.globalAlpha = focus && !selected ? 0.3 : 1;
+    outline(ctx, piece.paths, scale);
+    ctx.fillStyle = selected ? "#fbbf24" : ink.fill;
+    ctx.fill("evenodd");
+    ctx.strokeStyle = selected ? "#9a3412" : ink.stroke;
+    ctx.lineWidth = selected ? 1.6 : line;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  outline(ctx, result.boundary, scale);
+  ctx.lineWidth = mini ? 0.7 : 1.3;
+  ctx.strokeStyle = "#475569";
+  ctx.stroke();
 }
 
 // The same drawing routine renders the interactive plan, comparison and PNG.
@@ -83,15 +122,22 @@ export function drawPlan(ctx, width, height, result, unit, focus = "", mini = fa
     ctx.rotate(-Math.PI / 2);
     dimensionLine(ctx, planH, fmt.room(h));
     ctx.restore();
-    ctx.save();
-    ctx.translate(0, planH);
-    markEdges(ctx, result.x, scale, margin, fmt);
+    if (!result.pieces) {
+      ctx.save();
+      ctx.translate(0, planH);
+      markEdges(ctx, result.x, scale, margin, fmt);
+      ctx.restore();
+      ctx.save();
+      ctx.translate(planW, planH);
+      ctx.rotate(-Math.PI / 2);
+      markEdges(ctx, result.y, scale, margin, fmt, true);
+      ctx.restore();
+    }
+  }
+  if (result.pieces) {
+    drawPieces(ctx, result, scale, focus, mini);
     ctx.restore();
-    ctx.save();
-    ctx.translate(planW, planH);
-    ctx.rotate(-Math.PI / 2);
-    markEdges(ctx, result.y, scale, margin, fmt, true);
-    ctx.restore();
+    return;
   }
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, planW, planH);
@@ -159,11 +205,57 @@ export function drawPlan(ctx, width, height, result, unit, focus = "", mini = fa
   }
 }
 
+export function planSize(result, fmt) {
+  const { x, y } = result;
+  return result.pattern === "pinwheel"
+    ? fmt.length(x.tile) + " + " + fmt.length(y.tile)
+    : fmt.size(x.tile, y.tile);
+}
+
+export function planTitle(result, plan, tr) {
+  const align = plan.align === "center" && result.pattern !== "straight" ? "centerPattern" : plan.align;
+  return [tr(result.pattern), ...(plan.turned ? [tr("turnLabel")] : []), tr(align)].join(" · ");
+}
+
+export function cutCsv(result, unit, tr) {
+  const { tile, tileScale } = units[unit];
+  const value = n => rounded(n / tileScale, 6);
+  const dimension = key => tr(key) + " (" + tile + ")";
+  const rows = [];
+  if (!result.pieces) {
+    // The rectangular fast path already groups equal cuts, even for huge mosaics.
+    rows.push([dimension("cutWidth"), dimension("cutHeight"), tr("quantity"), tr("narrow")]);
+    for (const cut of result.cuts) {
+      rows.push([value(cut.w), value(cut.h), cut.count, tr(cut.kind === "narrow" ? "yes" : "no")]);
+    }
+  } else {
+    rows.push([tr("piece"), tr("material"), tr("path"), dimension("boundingWidth"), dimension("boundingHeight"), dimension("coords")]);
+    result.pieces.forEach((piece, i) => {
+      if (piece.kind === "full") return;
+      piece.paths.forEach((path, index) => {
+        const points = path.map(({ X, Y }) => value(X) + " " + value(Y)).join(" | ");
+        rows.push([i + 1, tr(piece.secondary ? "secondary" : "primary"), index + 1, value(piece.w), value(piece.h), points]);
+      });
+    });
+  }
+  return rows.map(row => row.map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(",")).join("\r\n");
+}
+
+export function downloadCuts(result, unit, tr) {
+  const url = URL.createObjectURL(new Blob(["\uFEFF", cutCsv(result, unit, tr)], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.download = "tile-cuts-" + result.pattern + ".csv";
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function downloadPlan(data, results, tr) {
   const { currency, unit, plans, room } = data;
   const fmt = dimensions(unit);
   const width = results.length === 1 ? 820 : 530 * results.length + 30;
-  const height = 1000;
+  const detailed = results.some(r => r.pieces);
+  const height = detailed ? 1160 : 1000;
   const canvas = document.createElement("canvas");
   canvas.width = width * 2;
   canvas.height = height * 2;
@@ -174,7 +266,7 @@ export function downloadPlan(data, results, tr) {
   const dark = "#0f172a";
   const muted = "#475569";
   const blue = "#1d4ed8";
-  label(ctx, tr("title"), 32, 40, 28, dark, "left");
+  label(ctx, tr("title"), 32, 40, 28, dark, "left", width - 64);
   const first = results[0];
   const details = [fmt.room(first.width) + " × " + fmt.room(first.height), fmt.area(first.area),
     tr("margin") + " " + fmt.length(first.margin), tr("spare") + " " + Number(room.spare) + "%"];
@@ -186,36 +278,50 @@ export function downloadPlan(data, results, tr) {
     ctx.save();
     ctx.translate(25 + (card + 20) * i, 118);
     ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, card, 790);
+    ctx.fillRect(0, 0, card, height - 210);
     const left = (text, y, size = 17, color = muted) => label(ctx, text, 24, y, size, color, "left", card - 48);
     const pair = (name, value, y, color = dark) => {
       label(ctx, name, 24, y, 16, muted, "left", card * 0.39);
       label(ctx, value, card - 24, y, 18, color, "right", card * 0.5);
     };
-    left(tr("option", { id: "ABC"[i] }) + "   ·   " + fmt.size(r.x.tile, r.y.tile), 34, 22, dark);
-    left(tr(plan.align) + "    ·    " + tr("grout") + " " + fmt.length(r.grout), 68);
+    left(tr("option", { id: "ABC"[i] }) + "   ·   " + planSize(r, fmt), 34, 22, dark);
+    left(planTitle(r, plan, tr) + "    ·    " + tr("grout") + " " + fmt.length(r.grout), 68);
     ctx.save();
     ctx.translate(0, 94);
     drawPlan(ctx, card, 312, r, unit, "", false, tr("dense"));
     ctx.restore();
-    left(tr("grid", { x: r.x.count, y: r.y.count }) + "    ·    " + tr("counts", { full: r.full, cut: r.cut }), 424);
-    pair(tr("pack"), r.pack, 467);
-    pair(tr("quote"), r.price === null ? "—" : currency + r.price + " " + tr(plan.by), 500);
-    pair(tr("buy"), tr("order", { boxes: r.boxes, tiles: r.bought }), 533, blue);
-    pair(tr("total"), money(r.cost, currency), 566, blue);
-    left(tr("cutList"), 620, 18, dark);
+    const caption = r.pieces ? tr("placed", { n: r.used }) : tr("grid", { x: r.x.count, y: r.y.count });
+    left(caption + "    ·    " + tr("counts", { full: r.full, cut: r.cut }), 424);
+    if (r.orders.length === 2) {
+      r.orders.forEach((o, j) => {
+        const name = tr(o.secondary ? "secondary" : "primary");
+        const size = o.secondary ? "  " + fmt.length(Math.sqrt(o.stockArea)) : "";
+        pair(name + size, tr("order", { boxes: o.boxes, tiles: o.bought }), 466 + j * 55);
+        const rate = o.price === null ? "—" : currency + o.price + " " + tr(o.by);
+        left(tr("perBox", { n: o.pack }) + "    ·    " + rate + "    ·    " + money(o.cost, currency), 490 + j * 55, 15);
+      });
+    } else {
+      pair(tr("pack"), r.pack, 467);
+      pair(tr("quote"), r.price === null ? "—" : currency + r.price + " " + tr(plan.by), 500);
+      pair(tr("buy"), tr("order", { boxes: r.boxes, tiles: r.bought }), 533, blue);
+    }
+    pair(tr(plan.samplePrice && r.cost !== null ? "priceExample" : "total"), money(r.cost, currency), 580, blue);
+    left(r.pieces ? tr("cutExport", { count: r.cuts.length }) : tr("cutList"), 621, 18, dark);
     if (!r.cuts.length) left(tr("noCut"), 659);
-    r.cuts.forEach((g, index) => {
-      const text = fmt.size(g.w, g.h) + "   ×   " + g.count;
-      left(text + (g.kind === "narrow" ? "   ·   " + tr("narrow") : ""), 659 + index * 35, 17,
+    const limit = detailed ? 8 : 3;
+    r.cuts.slice(0, limit).forEach((g, index) => {
+      const prefix = g.secondary ? tr("secondary") + "  " : "";
+      const text = prefix + fmt.size(g.w, g.h) + "   ×   " + g.count;
+      left(text + (g.kind === "narrow" ? "   ·   " + tr("narrow") : ""), 659 + index * 32, 17,
         g.kind === "narrow" ? "#b91c1c" : "#92400e");
     });
+    if (r.cuts.length > limit) left(tr("otherCuts", { n: r.cuts.length - limit }), 915, 15);
     ctx.restore();
   });
-  label(ctx, tr("estimate"), 30, 940, 16, muted, "left", width - 60);
-  label(ctx, "gallery.selfboot.cn", 30, 973, 15, blue, "left");
+  label(ctx, tr(detailed ? "patternEstimate" : "estimate"), 30, height - 60, 16, muted, "left", width - 60);
+  label(ctx, "gallery.selfboot.cn", 30, height - 27, 15, blue, "left");
   const link = document.createElement("a");
-  link.download = "tile-layout.png";
+  link.download = results.length > 1 ? "tile-comparison.png" : "tile-layout.png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 }

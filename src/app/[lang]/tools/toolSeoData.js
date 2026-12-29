@@ -142,7 +142,7 @@ export const TOOL_METADATA_DATES = {
   },
   tilecalculator: {
     publishedDate: "2026-12-29T06:40:00.000Z",
-    updatedDate: "2026-12-29T06:40:00.000Z",
+    updatedDate: "2026-12-29T07:58:00.000Z",
   },
   yamljson: {
     publishedDate: "2026-05-05T07:00:00.000Z",
