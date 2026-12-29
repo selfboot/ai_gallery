@@ -600,6 +600,28 @@ const Projects = {
       tags: ["image", "design", "developer"],
     },
     {
+      id: "tilecalculator",
+      applicationCategory: "DesignApplication",
+      alternateNames: { en: "Floor and Wall Tile Layout Planner", zh: "地砖墙砖用量和费用计算器" },
+      title: "tilecalculator_title",
+      description: "tilecalculator_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20261229_ai_gallery_tilecalculator_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20261229_ai_gallery_tilecalculator_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20261229_ai_gallery_tilecalculator_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/tilecalculator_en.svg",
+        zh: "/images/tools/tilecalculator_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/tilecalculator_en.png",
+        zh: "/images/tools/tilecalculator_zh.png",
+      },
+      link: "/tools/tilecalculator/",
+      tags: ["design", "chart"],
+    },
+    {
       id: "pngtoico",
       applicationCategory: "DesignApplication",
       alternateNames: { en: "SVG to ICO", zh: "SVG 转 ICO" },

@@ -1767,6 +1767,7 @@
         "backgroundremover_upload_title",
         "black",
         "block",
+        "box",
         "calculate",
         "certificate_1",
         "certificate_alt",
@@ -2992,6 +2993,7 @@
         "interestOnlyPayment",
         "interestOnlyPrincipal",
         "interestOnlyTotalInterest",
+        "intro",
         "invalidDataFormat",
         "items",
         "jsondiff",
@@ -4099,6 +4101,9 @@
         "textdedupe_workspace_hint",
         "textdedupe_workspace_title",
         "theme",
+        "tilecalculator",
+        "tilecalculator_",
+        "tilecalculator_oneBox",
         "time",
         "title",
         "toolTitle",
@@ -4107,6 +4112,7 @@
         "tools_title",
         "totalInterest",
         "totalRepayment",
+        "try",
         "type",
         "unsupportedFileFormat",
         "uploadChartData",
@@ -7571,6 +7577,28 @@
       ],
       "prefixes": [
         "textdedupe_"
+      ]
+    },
+    "tools/tilecalculator": {
+      "keys": [
+        "add",
+        "box",
+        "height",
+        "intro",
+        "remove",
+        "reset",
+        "start",
+        "tilecalculator",
+        "tilecalculator_",
+        "tilecalculator_description",
+        "tilecalculator_oneBox",
+        "tilecalculator_title",
+        "title",
+        "try",
+        "width"
+      ],
+      "prefixes": [
+        "tilecalculator_"
       ]
     },
     "tools/wordblankpage": {

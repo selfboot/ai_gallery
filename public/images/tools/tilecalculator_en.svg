@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Tile Calculator</title>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">m² · ft²</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Tile Calculator</text>
+    <text x="166" y="327" font-size="32" fill="#475569">Preview tile cuts and compare costs by the box</text>
+    <rect x="164" y="370" width="678" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="1020" y="370" width="416" height="374" rx="22" fill="#F8FAFC"/>
+    <g transform="translate(289 455)">
+      <path d="M2 -47V-23 M2 -35H188 M302 -35H488 M488 -47V-23 M-60 2H-36 M-48 2V69 M-48 183V250 M-60 250H-36" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+      <g text-anchor="middle" font-size="30" font-weight="700" fill="#334155">
+        <text x="245" y="-25">3.5 m</text>
+        <text transform="translate(-38 126) rotate(-90)">1.8 m</text>
+      </g>
+      <g id="row" stroke-width="4">
+        <g fill="#FEF3C7" stroke="#F59E0B">
+          <rect x="4" y="4" width="27" height="76" rx="5"/>
+          <rect x="459" y="4" width="27" height="76" rx="5"/>
+        </g>
+        <g fill="#DBEAFE" stroke="#60A5FA">
+          <rect x="39" y="4" width="76" height="76" rx="6"/>
+          <rect x="123" y="4" width="76" height="76" rx="6"/>
+          <rect x="207" y="4" width="76" height="76" rx="6"/>
+          <rect x="291" y="4" width="76" height="76" rx="6"/>
+          <rect x="375" y="4" width="76" height="76" rx="6"/>
+        </g>
+      </g>
+      <use xlink:href="#row" y="84"/>
+      <use xlink:href="#row" y="168"/>
+    </g>
+    <path d="M881 557H981 M943 519L981 557L943 595" fill="none" stroke="#2563EB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(1228 407)">
+      <path d="M0 0L120 48V156L0 204L-120 156V48Z" fill="#DBEAFE"/>
+      <path d="M0 96L120 48V156L0 204Z" fill="#93C5FD"/>
+      <path d="M0 0L120 48L0 96L-120 48Z" fill="#EFF6FF"/>
+      <path d="M44 17.6L76 30.4L-44 78.4V118L-76 105.2V65.6Z" fill="#2563EB"/>
+      <path d="M0 0L120 48V156L0 204L-120 156V48Z M-120 48L0 96L120 48 M0 96V204" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linejoin="round"/>
+      <g transform="matrix(1 -.4 0 1 30 119)">
+        <rect width="64" height="46" rx="6" fill="#FFFFFF"/>
+        <path d="M14 16H50 M14 30H36" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <rect x="-111" y="228" width="222" height="70" rx="16" fill="#DBEAFE"/>
+      <text x="0" y="276" text-anchor="middle" font-size="39" font-weight="700" fill="#1D4ED8">6 boxes</text>
+    </g>
+  </g>
+</svg>

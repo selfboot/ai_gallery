@@ -6,7 +6,7 @@ import ResponsiveWebPImage from "@/app/components/ResponseImage";
 import { SideAdComponent } from "@/app/components/AdComponent";
 import MobileAdComponent from "@/app/_ads/MobileAdComponent";
 
-const TAGS = ["all", "excel", "pdf", "document", "data", "finance", "image", "media", "chart", "developer"];
+const TAGS = ["all", "excel", "pdf", "document", "data", "finance", "image", "media", "design", "chart", "developer"];
 
 export default function ToolsDirectory({ lang, tools, labels }) {
   const [activeTag, setActiveTag] = useState("all");

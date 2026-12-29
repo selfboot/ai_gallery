@@ -57,6 +57,7 @@ export default async function Tools(props) {
       finance: dict.tools_tag_finance,
       image: dict.tools_tag_image,
       media: dict.tools_tag_media,
+      design: dict.tools_tag_design,
       chart: dict.tools_tag_chart,
       developer: dict.tools_tag_developer,
     },

@@ -25,6 +25,7 @@ const groups = [
   ["tools/backgroundremover", "tools/imageblur", "tools/imagewatermark", "tools/imagemetadata"],
   ["tools/imagegrid", "tools/subtitles", "tools/imagecompare", "tools/screenshotsize"],
   ["tools/colorpalette", "tools/favicon", "tools/imagesprite"],
+  ["tools/tilecalculator", "tools/colorpalette", "tools/imagepdf"],
   ["tools/chartrace", "tools/exceljson", "blog/chartrace"],
   ["games/sliding", "games/unblockme", "games/sokoban", "games/maze"],
   ["games/2048", "games/tetris", "games/snake"],

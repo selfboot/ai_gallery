@@ -8,6 +8,7 @@ import MarkdownToWord from "../markdowntoword/content";
 import IdPhoto from "../idphoto/content";
 import ExcelDropdown from "../exceldropdown/content";
 import SignInSheet from "../signinsheet/content";
+import TileCalculator from "../tilecalculator/content";
 import PngToIco from "../pngtoico/content";
 import WordCompress from "../wordcompress/content";
 import WordBlankPage from "../wordblankpage/content";
@@ -16,6 +17,7 @@ import WordImageFix from "../wordimagefix/content";
 jest.mock("../markdowntoword/parser.mjs", () => ({ parseMarkdown: jest.fn() }));
 
 const converters = {
+  tilecalculator: TileCalculator,
   signinsheet: SignInSheet,
   exceldropdown: ExcelDropdown,
   markdowntoword: MarkdownToWord,

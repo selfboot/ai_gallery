@@ -140,6 +140,10 @@ export const TOOL_METADATA_DATES = {
     publishedDate: "2026-05-05T10:00:00.000Z",
     updatedDate: "2026-05-05T10:00:00.000Z",
   },
+  tilecalculator: {
+    publishedDate: "2026-12-29T06:40:00.000Z",
+    updatedDate: "2026-12-29T06:40:00.000Z",
+  },
   yamljson: {
     publishedDate: "2026-05-05T07:00:00.000Z",
     updatedDate: "2026-05-05T07:00:00.000Z",
