@@ -61,7 +61,7 @@
     "node-fetch": "^3.3.2",
     "numfmt": "^2.5.2",
     "onnxruntime-web": "1.21.0",
-    "papaparse": "^5.5.3",
+    "papaparse": "^5.7.2",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^5.4.624",
     "pdfkit": "^0.21.0",
