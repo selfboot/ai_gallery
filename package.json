@@ -111,6 +111,7 @@
       "miniflare>sharp": "0.35.5",
       "postcss-selector-parser@<7.1.6": "7.1.6",
       "exceljs>uuid": "11.1.1",
+      "exceljs>unzipper": "0.12.5",
       "glob@9.3.5": "14.0.7",
       "glob@12.0.0": "14.0.7",
       "undici@7.29.1": "7.30.2",
