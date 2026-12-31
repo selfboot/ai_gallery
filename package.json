@@ -114,8 +114,8 @@
       "micromark-extension-math>katex@^0.16.0": "0.18.4",
       "exceljs>uuid": "11.1.1",
       "exceljs>unzipper": "0.12.5",
-      "glob@9.3.5": "14.0.7",
-      "glob@12.0.0": "14.0.7",
+      "@opennextjs/cloudflare>glob@^14.0.6": "15.0.20",
+      "@node-minify/terser>terser@5.46.0": "5.51.4",
       "undici@7.29.1": "7.30.2",
       "qs@>=6.7.0 <=6.16.0": "6.17.1",
       "zod@<4.6.6": "4.6.7"
