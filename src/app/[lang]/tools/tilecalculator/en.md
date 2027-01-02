@@ -8,6 +8,8 @@ For a **14 ft × 10 ft floor**, the sample layout needs **10 boxes of 8 tiles**.
 
 Each position uses one tile, even if an opening splits it into pieces. The estimate assumes no offcut reuse. Enter room dimensions in feet and tiles and gaps in inches. For 12 ft 6 in, enter `12.5` feet. Metric mode uses meters and millimeters.
 
+Laying laminate instead? An offcut from one row can sometimes start the next. Use the [laminate flooring calculator](/en/tools/flooringcalculator) to compare box counts in both directions.
+
 ## Should I center the tile layout or start in a corner?
 
 Centering balances opposite edges. Starting in a corner means 14 fewer tiles to trim on this floor. Select a size in the cut list to highlight matching tiles.

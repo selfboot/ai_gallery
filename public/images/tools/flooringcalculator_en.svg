@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img">
+  <title>Laminate Flooring Calculator</title>
+  <defs>
+    <rect id="plank1" x="3" y="3" width="36" height="36" rx="4"/>
+    <rect id="plank2" x="3" y="3" width="78" height="36" rx="4"/>
+    <rect id="plank3" x="3" y="3" width="120" height="36" rx="4"/>
+    <rect id="plank4" x="3" y="3" width="162" height="36" rx="4"/>
+    <rect id="plank5" x="3" y="3" width="204" height="36" rx="4"/>
+    <path id="direction" d="M-21 0H21M8 -13L21 0L8 13" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <rect x="96" y="76" width="1408" height="748" rx="28" fill="#E2E8F0"/>
+  <rect x="116" y="96" width="1368" height="708" rx="22" fill="#FFFFFF"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Hiragino Sans GB, sans-serif">
+    <rect x="164" y="145" width="146" height="46" rx="23" fill="#DBEAFE"/>
+    <circle cx="189" cy="168" r="7" fill="#2563EB"/>
+    <text x="210" y="177" font-size="25" font-weight="700" fill="#2563EB">m² · ft²</text>
+    <text x="164" y="272" font-size="68" font-weight="700" fill="#0F172A">Laminate Flooring Calculator</text>
+    <text x="166" y="327" font-size="32" fill="#475569">Compare cuts, boxes and installation costs in both directions</text>
+    <g transform="translate(1160 298)">
+      <rect width="38" height="28" rx="6" fill="#B8EBDF" stroke="#269783" stroke-width="3"/>
+      <text x="53" y="25" font-size="28" font-weight="700" fill="#0F766E">Reused offcuts</text>
+    </g>
+    <rect x="164" y="370" width="616" height="374" rx="22" fill="#F8FAFC"/>
+    <rect x="820" y="370" width="616" height="374" rx="22" fill="#F8FAFC"/>
+    <g font-size="31" font-weight="700" fill="#334155">
+      <use xlink:href="#direction" transform="translate(241 414)"/>
+      <text x="280" y="425">Horizontal</text>
+      <use xlink:href="#direction" transform="translate(897 414) rotate(90)"/>
+      <text x="936" y="425">Vertical</text>
+    </g>
+    <g stroke="#60A5FA" stroke-width="3" fill="#DBEAFE">
+      <g transform="translate(220 455)">
+        <use xlink:href="#plank5" x="0" y="0"/>
+        <use xlink:href="#plank5" x="210" y="0"/>
+        <use xlink:href="#plank2" x="420" y="0"/>
+        <use xlink:href="#plank3" x="0" y="42" fill="#B8EBDF" stroke="#269783"/>
+        <use xlink:href="#plank5" x="126" y="42"/>
+        <use xlink:href="#plank4" x="336" y="42"/>
+        <use xlink:href="#plank1" x="0" y="84" fill="#B8EBDF" stroke="#269783"/>
+        <use xlink:href="#plank5" x="42" y="84"/>
+        <use xlink:href="#plank5" x="252" y="84"/>
+        <use xlink:href="#plank1" x="462" y="84"/>
+        <use xlink:href="#plank4" x="0" y="126" fill="#B8EBDF" stroke="#269783"/>
+        <use xlink:href="#plank5" x="168" y="126"/>
+        <use xlink:href="#plank3" x="378" y="126"/>
+        <use xlink:href="#plank2" x="0" y="168" fill="#B8EBDF" stroke="#269783"/>
+        <use xlink:href="#plank5" x="84" y="168"/>
+        <use xlink:href="#plank5" x="294" y="168"/>
+        <use xlink:href="#plank5" x="0" y="210"/>
+        <use xlink:href="#plank5" x="210" y="210"/>
+        <use xlink:href="#plank2" x="420" y="210"/>
+      </g>
+      <g transform="translate(876 455) matrix(0 1 1 0 0 0)">
+        <g id="verticalSet">
+          <use xlink:href="#plank5" x="0" y="0"/>
+          <use xlink:href="#plank1" x="210" y="0"/>
+          <use xlink:href="#plank4" x="0" y="42" fill="#B8EBDF" stroke="#269783"/>
+          <use xlink:href="#plank2" x="168" y="42"/>
+          <use xlink:href="#plank3" x="0" y="84" fill="#B8EBDF" stroke="#269783"/>
+          <use xlink:href="#plank3" x="126" y="84"/>
+          <use xlink:href="#plank2" x="0" y="126" fill="#B8EBDF" stroke="#269783"/>
+          <use xlink:href="#plank4" x="84" y="126"/>
+          <use xlink:href="#plank1" x="0" y="168" fill="#B8EBDF" stroke="#269783"/>
+          <use xlink:href="#plank5" x="42" y="168"/>
+        </g>
+        <use xlink:href="#verticalSet" y="210"/>
+        <use xlink:href="#plank5" x="0" y="420"/>
+        <use xlink:href="#plank1" x="210" y="420"/>
+        <use xlink:href="#plank4" x="0" y="462" fill="#B8EBDF" stroke="#269783"/>
+        <use xlink:href="#plank2" x="168" y="462"/>
+      </g>
+    </g>
+  </g>
+</svg>

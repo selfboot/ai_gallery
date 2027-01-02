@@ -622,6 +622,28 @@ const Projects = {
       tags: ["design", "chart"],
     },
     {
+      id: "flooringcalculator",
+      applicationCategory: "DesignApplication",
+      alternateNames: { en: "Flooring Layout Planner and Installation Cost Calculator", zh: "木地板用量与安装费用计算器" },
+      title: "flooringcalculator_title",
+      description: "flooringcalculator_description",
+      image: "https://slefboot-1251736664.file.myqcloud.com/20270102_ai_gallery_flooringcalculator_en.svg",
+      images: {
+        en: "https://slefboot-1251736664.file.myqcloud.com/20270102_ai_gallery_flooringcalculator_en.svg",
+        zh: "https://slefboot-1251736664.file.myqcloud.com/20270102_ai_gallery_flooringcalculator_zh.svg",
+      },
+      localImages: {
+        en: "/images/tools/flooringcalculator_en.svg",
+        zh: "/images/tools/flooringcalculator_zh.svg",
+      },
+      socialImages: {
+        en: "/images/tools/flooringcalculator_en.png",
+        zh: "/images/tools/flooringcalculator_zh.png",
+      },
+      link: "/tools/flooringcalculator/",
+      tags: ["design", "chart"],
+    },
+    {
       id: "pngtoico",
       applicationCategory: "DesignApplication",
       alternateNames: { en: "SVG to ICO", zh: "SVG 转 ICO" },

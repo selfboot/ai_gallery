@@ -2320,6 +2320,9 @@
         "favicon_upload_title",
         "fileUpload_modal_close",
         "first",
+        "flooringcalculator",
+        "flooringcalculator_",
+        "flooringcalculator_oneBox",
         "fontColor",
         "fontSize",
         "fontType",
@@ -3993,6 +3996,7 @@
         "splitword_upload_hint",
         "splitword_upload_title",
         "start",
+        "steps",
         "subtitleContent",
         "subtitleHeight",
         "subtitlePlaceholder",
@@ -4364,6 +4368,7 @@
         "pdfwatermark_position_",
         "pdfwatermark_type_",
         "pngtoico_",
+        "tilecalculator_",
         "tools_",
         "wordblankpage_",
         "wordblankpage_action_",
@@ -5177,6 +5182,34 @@
       ],
       "prefixes": [
         "favicon_"
+      ]
+    },
+    "tools/flooringcalculator": {
+      "keys": [
+        "add",
+        "block",
+        "box",
+        "flooringcalculator",
+        "flooringcalculator_",
+        "flooringcalculator_description",
+        "flooringcalculator_oneBox",
+        "flooringcalculator_title",
+        "height",
+        "intro",
+        "next",
+        "preview",
+        "remove",
+        "reset",
+        "start",
+        "steps",
+        "title",
+        "type",
+        "white",
+        "width"
+      ],
+      "prefixes": [
+        "flooringcalculator_",
+        "tilecalculator_"
       ]
     },
     "tools/gendocx": {

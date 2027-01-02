@@ -9,6 +9,7 @@ import IdPhoto from "../idphoto/content";
 import ExcelDropdown from "../exceldropdown/content";
 import SignInSheet from "../signinsheet/content";
 import TileCalculator from "../tilecalculator/content";
+import FlooringCalculator from "../flooringcalculator/content";
 import PngToIco from "../pngtoico/content";
 import WordCompress from "../wordcompress/content";
 import WordBlankPage from "../wordblankpage/content";
@@ -17,6 +18,7 @@ import WordImageFix from "../wordimagefix/content";
 jest.mock("../markdowntoword/parser.mjs", () => ({ parseMarkdown: jest.fn() }));
 
 const converters = {
+  flooringcalculator: FlooringCalculator,
   tilecalculator: TileCalculator,
   signinsheet: SignInSheet,
   exceldropdown: ExcelDropdown,
@@ -73,6 +75,7 @@ describe.each(["zh", "en"])("%s tool discovery", (lang) => {
   });
 
   test.each([
+    ["tilecalculator", "flooringcalculator"], ["flooringcalculator", "tilecalculator"],
     ["gendocx", "signinsheet"], ["exceldropdown", "signinsheet"],
     ["splitword", "markdowntoword"], ["mergeword", "wordblankpage"],
     ["imagesizeconvert", "idphoto"], ["backgroundremover", "idphoto"], ["imagecrop", "idphoto"],

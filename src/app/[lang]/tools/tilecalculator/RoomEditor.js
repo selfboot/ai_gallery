@@ -188,18 +188,22 @@ function PolygonEditor({ room, width, height, update, unit, tr }) {
 function newOpening(type, room, width, height, unit) {
   const scale = units[unit].roomScale;
   const [w, h] = (unit === "metric" ? {
+    cabinet: [1.8, 0.6], island: [1.4, 0.9], pipe: [0.05, 0.05],
     door: [0.9, 2.1], window: [1.2, 1.2], column: [0.3, 0.3], drain: [0.1, 0.1],
   } : {
+    cabinet: [6, 2], island: [5, 3], pipe: [0.15, 0.15],
     door: [3, 7], window: [4, 4], column: [1, 1], drain: [0.5, 0.5],
   })[type];
-  const circle = type === "drain";
+  const circle = type === "drain" || type === "pipe";
   const size = Math.round(Math.min(w * scale, width / 2, height / 2));
   const depth = circle ? size : Math.round(Math.min(h * scale, height * 0.8));
   const show = n => String(rounded(Math.round(n) / scale, 7));
   // Prefer a spot wholly inside the outline, clear of previous exclusions.
   const original = roomGeometry(room, width, height, 0, scale).area;
   const xStops = type === "column" ? [0.15, 0.85, 0.5, 0, 1] : [0.5, 0, 1, 0.25, 0.75];
-  const yStops = type === "door" ? [1] : [circle ? 0.85 : 0.25, 0.5, 1, 0];
+  const yStops = {
+    door: [1], cabinet: [0, 1, 0.5], island: [0.5, 0.25, 0.75],
+  }[type] || [circle ? 0.85 : 0.25, 0.5, 1, 0];
   let best;
   let largest = -1;
   for (const y of yStops) for (const x of xStops) {
@@ -216,13 +220,13 @@ function newOpening(type, room, width, height, unit) {
   return best;
 }
 
-function Openings({ room, width, height, unit, tr, update }) {
+function Openings({ room, width, height, unit, tr, update, types = ["door", "window", "column", "drain"] }) {
   const { openings = [] } = room;
   const scale = units[unit].roomScale;
   return <div className="space-y-2">
     <div className="flex flex-wrap items-center gap-1">
       <p className="mr-1 text-sm font-medium">{tr("openings")}</p>
-      {["door", "window", "column", "drain"].map(type =>
+      {types.map(type =>
         <button key={type} className={action} aria-label={tr("addOpening", { name: tr(type) })}
           onClick={() => update({ openings: [...openings, newOpening(type, room, width, height, unit)] })}>
           <Plus size={13} />{tr(type)}
@@ -265,7 +269,7 @@ function Openings({ room, width, height, unit, tr, update }) {
   </div>;
 }
 
-export default function RoomEditor({ room, unit, update, tr }) {
+export default function RoomEditor({ room, unit, update, tr, openingTypes }) {
   const shape = room.shape || "rect";
   const scale = units[unit].roomScale;
   const safe = value => {
@@ -299,6 +303,6 @@ export default function RoomEditor({ room, unit, update, tr }) {
     </div>
     {(shape === "l" || shape === "u") && <Notch room={room} width={width} height={height} update={update} unit={unit} tr={tr} />}
     {shape === "custom" && <PolygonEditor key={unit} room={room} width={width} height={height} update={update} unit={unit} tr={tr} />}
-    <Openings room={room} width={width} height={height} update={update} unit={unit} tr={tr} />
+    <Openings types={openingTypes} room={room} width={width} height={height} update={update} unit={unit} tr={tr} />
   </div>;
 }
