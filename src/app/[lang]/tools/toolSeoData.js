@@ -146,7 +146,7 @@ export const TOOL_METADATA_DATES = {
   },
   flooringcalculator: {
     publishedDate: "2027-01-02T12:15:00.000Z",
-    updatedDate: "2027-01-02T12:15:00.000Z",
+    updatedDate: "2027-01-02T13:12:00.000Z",
   },
   yamljson: {
     publishedDate: "2026-05-05T07:00:00.000Z",

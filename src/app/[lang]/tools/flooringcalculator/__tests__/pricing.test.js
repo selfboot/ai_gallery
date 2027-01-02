@@ -26,6 +26,64 @@ test("decimal reserve percentages ceil only when a fraction of a plank is needed
   expect(price({}, { spare: 100 }).reserve).toBe(45);
 });
 
+describe("handed flooring orders", () => {
+  const plan = { used: 20, usedA: 17, usedB: 3, length: 600000, width: 120000, area: 1.2e12, spare: 5 };
+  const fields = { pack: "8", quoted: "3" };
+
+  test("mixed cartons cover the larger requirement and include a reserve for each hand", () => {
+    const mixed = price(fields, plan);
+    expect(mixed).toEqual(price({ ...fields, packing: "paired" }, plan));
+    expect(mixed).toMatchObject({
+      reserveA: 1, reserveB: 1, reserve: 2, boughtA: 20, boughtB: 20,
+      boxes: 5, bought: 40, extra: 18, material: 900, delta: -2, deltaCost: -360,
+    });
+    expect(price(fields, { ...plan, usedA: 3, usedB: 17 })).toEqual(mixed);
+  });
+
+  test("single-hand cartons round up independently, including orders with only one hand", () => {
+    const separate = { ...fields, packing: "separate" };
+    expect(price(separate, plan)).toMatchObject({
+      reserveA: 1, reserveB: 1, reserve: 2, boxesA: 3, boxesB: 1, boughtA: 24, boughtB: 8,
+      boxes: 4, bought: 32, extra: 10, material: 720, delta: -1, deltaCost: -180,
+    });
+    expect(price({ packing: "separate" }, { ...plan, usedA: 0, usedB: 20 })).toMatchObject({
+      reserveA: 0, reserveB: 1, boxesA: 0, boxesB: 3, boughtA: 0, boughtB: 27, boxes: 3, extra: 6,
+    });
+  });
+
+  test("universal stock shares one reserve and straight layouts ignore packing choices", () => {
+    expect(price({ ...fields, packing: "universal" }, plan)).toEqual(price(fields, { ...plan, usedA: undefined, usedB: undefined }));
+    expect(price({ ...fields, packing: "universal" }, plan)).toMatchObject({
+      reserve: 1, boxes: 3, bought: 24, extra: 3, material: 540, delta: 0, deltaCost: 0,
+    });
+    expect(price({ packing: "paired" })).toEqual(price());
+    expect(price({ packing: "separate" })).toEqual(price());
+    expect(price({ packing: "unknown" })).toEqual(price());
+  });
+
+  test("area pricing includes the purchased planks of both hands, even when a quote is shorter", () => {
+    const rates = { ...fields, by: "m2", price: "100", laborBy: "bought", labor: "20", underlay: "5" };
+    expect(price(rates, plan)).toMatchObject({
+      boughtArea: 2.88, netArea: 1.2, material: 288, labor: 57.6, underlay: 6, total: 351.6, deltaCost: -115.2,
+    });
+    expect(price({ ...rates, by: "plank", price: "7.20" }, plan)).toEqual(price(rates, plan));
+  });
+
+  test("only mixed cartons require an even count", () => {
+    expect(validateQuote({ ...quote, packing: "paired" })).toBeNull();
+    expect(price({}, plan)).toEqual({ error: "badPairPack" });
+    expect(price({ packing: "universal" }, plan).boxes).toBe(3);
+    expect(price({ packing: "separate" }, plan).boxes).toBe(3);
+    expect(price({ ...fields, packing: "unknown" }, plan)).toEqual({ error: "badPack" });
+  });
+
+  test.each([{ usedA: -1, usedB: 21 }, { usedA: 17.5, usedB: 2.5 }, { usedB: 4 }, { usedB: undefined }])(
+    "rejects inconsistent orientation counts %j", overrides => {
+      expect(price(fields, { ...plan, ...overrides })).toEqual({ error: "badPack" });
+    }
+  );
+});
+
 test("uses whole packs at the material rate and actual net area for installation and underlay", () => {
   const fields = { by: "m2", price: "12.34", quoted: "7", labor: "50", underlay: "3.5", trim: "79", extras: "22.27" };
   const layout = { spare: 5 };

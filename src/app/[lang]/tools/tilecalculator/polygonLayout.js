@@ -18,7 +18,7 @@ function crossesBox({ box, a, dx, dy }, tile, center) {
 
 // Most tiles lie entirely inside or outside. Only call the polygon clipper
 // where an outline (including a hole) could actually intersect a tile.
-function cutter(surface) {
+export function cutter(surface) {
   const contours = surface.map(path => ({
     path, box: bounds(path),
     segments: path.map((a, i) => {

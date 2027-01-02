@@ -1,12 +1,18 @@
 import { units, decimal, measure, rounded } from "../tilecalculator/measurements";
 import { convertRoomExtras, roomGeometry } from "../tilecalculator/roomGeometry";
 import { layoutPlanks } from "./plankLayout";
+import { layoutPattern, patternPitch } from "./patternLayout";
 import { priceFloor, validateQuote } from "./pricing";
 
 export const presets = {
   metric: [[1215, 165], [1285, 192], [1380, 193], [1800, 220]],
   imperial: [[48, 6], [48, 7.5], [48, 8], [60, 9]],
 };
+export const patternPresets = {
+  metric: [[450, 90], [600, 120], [750, 125], [900, 150]],
+  imperial: [[18, 3], [24, 5], [30, 5], [36, 6]],
+};
+export const isParquet = spec => spec.pattern === "herringbone" || spec.pattern === "chevron";
 export const directions = ["horizontal", "vertical"];
 export const maxOptions = 3;
 const dimensions = ["length", "width", "minEnd", "stagger", "minWidth", "kerf"];
@@ -18,15 +24,35 @@ export function example(lang) {
     room: { width: us ? "14" : "4", height: us ? "10" : "3", margin: us ? "3/8" : "10" },
     plans: [{
       spec: {
+        pattern: "straight", angle: 45,
         length: us ? "48" : "1285", width: us ? "8" : "192", minEnd: us ? "12" : "300",
         stagger: us ? "12" : "300", minWidth: us ? "2" : "60", kerf: "0", reuse: true,
       },
       quote: {
-        pack: us ? "8" : "9", price: us ? "2.49" : "180", by: us ? "ft2" : "box",
+        packing: "paired", pack: us ? "8" : "9", price: us ? "2.49" : "180", by: us ? "ft2" : "box",
         quoted: "", labor: "", laborBy: "net", underlay: "", trim: "", extras: "",
         basis: us ? "ft2" : "m2", sample: true,
       },
     }],
+  };
+}
+
+// Straight and patterned products usually have different stock sizes. Keep
+// both editable sets, including user-entered limits, when switching back.
+export function switchPattern(plan, pattern, unit) {
+  const { spec, quote, alternate } = plan;
+  if (spec.pattern === pattern) return {};
+  if (isParquet(spec) && pattern !== "straight") return { spec: { ...spec, pattern } };
+  const [length, width] = patternPresets[unit][1];
+  const next = alternate?.spec || {
+    ...spec, minEnd: unit === "metric" ? "10" : "3/8", minWidth: unit === "metric" ? "10" : "3/8",
+    along: 0, across: 0,
+    ...(!spec.customSize && { length: String(length), width: String(width) }),
+  };
+  const pack = alternate?.pack ?? (quote.customPack ? quote.pack : "12");
+  return {
+    spec: { ...next, pattern }, quote: { ...quote, pack },
+    alternate: { spec, pack: quote.pack },
   };
 }
 
@@ -38,6 +64,9 @@ export function changeUnits(data, unit) {
     if (!Number.isFinite(distance)) return value;
     return String(rounded(distance / units[unit][scale], 7));
   }
+  const convertSpec = spec => ({
+    ...spec, ...Object.fromEntries(dimensions.map(k => [k, convert(spec[k])])),
+  });
   const roomDistance = n => convert(n, "roomScale");
   const { room } = data;
   return {
@@ -47,9 +76,8 @@ export function changeUnits(data, unit) {
       margin: convert(room.margin), ...convertRoomExtras(room, roomDistance),
     },
     plans: data.plans.map(plan => ({
-      ...plan, spec: {
-        ...plan.spec, ...Object.fromEntries(dimensions.map(k => [k, convert(plan.spec[k])])),
-      },
+      ...plan, spec: convertSpec(plan.spec),
+      ...(plan.alternate && { alternate: { ...plan.alternate, spec: convertSpec(plan.alternate.spec) } }),
     })),
   };
 }
@@ -74,14 +102,24 @@ export function planFloor(shape, spec, unit) {
   const { length, width, minEnd, stagger, minWidth, kerf } = sizes;
   if (!between(length, 100000, 10000000)) return { error: "badLength", invalid: ["length"] };
   if (!between(width, 20000, 2000000) || width > length) return { error: "badWidth", invalid: ["width"] };
-  if (!between(minEnd, 0, length)) return { error: "badEnd", invalid: ["minEnd"] };
-  if (!between(stagger, 0, length / 2)) return { error: "badStagger", invalid: ["stagger"] };
-  if (!between(minWidth, 0, width)) return { error: "badMinWidth", invalid: ["minWidth"] };
-  if (!between(kerf, 0, 20000)) return { error: "badKerf", invalid: ["kerf"] };
+  const parquet = isParquet(spec);
+  if (parquet && width >= length) return { error: "badPattern", invalid: ["length", "width"] };
+  if (!between(minEnd, 0, length)) return { error: parquet ? "badCutLength" : "badEnd", invalid: ["minEnd"] };
+  if (!parquet && !between(stagger, 0, length / 2)) return { error: "badStagger", invalid: ["stagger"] };
+  if (!between(minWidth, 0, width)) return { error: parquet ? "badCutWidth" : "badMinWidth", invalid: ["minWidth"] };
+  if (!parquet && !between(kerf, 0, 20000)) return { error: "badKerf", invalid: ["kerf"] };
 
-  const layouts = directions.map(direction => layoutPlanks({
-    ...sizes, surface: shape.surface, reuse: spec.reuse, direction,
-  }));
+  const options = { ...sizes, surface: shape.surface };
+  if (parquet) {
+    options.pattern = spec.pattern;
+    options.angle = spec.pattern === "chevron" ? spec.angle : 45;
+    const pitch = patternPitch(options);
+    options.along = Math.round((spec.along || 0) * pitch.pitchAlong);
+    options.across = Math.round((spec.across || 0) * pitch.pitchAcross);
+  }
+  const layouts = directions.map(direction => parquet
+    ? { ...layoutPattern({ ...options, direction }), along: options.along, across: options.across }
+    : layoutPlanks({ ...options, reuse: spec.reuse, direction }));
   const failed = layouts.find(r => r.error);
   if (failed) return { error: failed.error };
   return {
@@ -106,7 +144,9 @@ export function compareDirections(plan, quote, spare) {
   if (error) return { error };
   const { length, width, area } = plan;
   const options = plan.layouts.map(layout => ({
-    ...layout, ...priceFloor({ used: layout.used, length, width, area, spare: percent, quote }),
+    ...layout, ...priceFloor({
+      used: layout.used, usedA: layout.usedA, usedB: layout.usedB, length, width, area, spare: percent, quote,
+    }),
   }));
   const failed = options.find(option => option.error);
   if (failed) return { error: failed.error };

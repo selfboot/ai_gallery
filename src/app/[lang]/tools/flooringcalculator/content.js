@@ -5,9 +5,10 @@ import { BookOpen, Boxes, CopyPlus, Layers, RotateCcw, Ruler, Trash2 } from "luc
 import { useI18n } from "@/app/i18n/client";
 import RoomEditor from "../tilecalculator/RoomEditor";
 import { decimal, measure, units } from "../tilecalculator/measurements";
-import { changeUnits, compareDirections, example, floorShape, maxOptions, planFloor, presets, money, areaLabel } from "./floor";
+import { changeUnits, compareDirections, example, floorShape, maxOptions, planFloor, presets, patternPresets, switchPattern, isParquet, format, money, areaLabel } from "./floor";
 import { estimatePack } from "./pricing";
 import { Comparison, FloorPreview } from "./Preview";
+import PatternPicker from "./PatternPicker";
 
 const card = "scroll-mt-16 space-y-3 rounded-xl border border-slate-200 bg-white p-4";
 const bar = "flex flex-wrap items-center justify-between gap-2";
@@ -42,10 +43,11 @@ function Select({ name, value, change, items }) {
   </label>;
 }
 
-function Tabs({ name, value, change, items }) {
+function Tabs({ name, value, change, items, nowrap = false }) {
   return <div className="flex rounded-lg bg-slate-100 p-1" role="group" aria-label={name}>
     {items.map(([key, text]) => <button key={key} aria-pressed={value === key}
-      className="min-w-0 flex-1 rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:text-blue-700 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm sm:px-3"
+      className={"flex-1 rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:text-blue-700 aria-pressed:bg-white aria-pressed:text-blue-700 aria-pressed:shadow-sm sm:px-3 " +
+        (nowrap ? "min-w-max whitespace-nowrap" : "min-w-0")}
       onClick={() => change(key)}>{text}</button>)}
   </div>;
 }
@@ -78,7 +80,8 @@ function Quote({ tr, quote, currency, patch, updateCurrency, error, unit, spec }
   function field(key, invalid, mode) {
     return <Field name={tr(key)} value={quote[key]} mode={mode} placeholder={key === "pack" ? "" : tr("optional")}
       change={v => patch({ [key]: v, ...(key === "price" && { sample: false }) })}
-      invalid={error === invalid && (invalid !== "badCosts" || (!!quote[key].trim() && !(decimal(quote[key]) <= 1000000)))} />;
+      invalid={key === "pack" && error === "badPairPack" ||
+        error === invalid && (invalid !== "badCosts" || (!!quote[key].trim() && !(decimal(quote[key]) <= 1000000)))} />;
   }
   const list = (key, keys) => <Select name={tr(key)} value={quote[key]} change={v => patch({ [key]: v })}
     items={keys.map(k => [k, tr(k)])} />;
@@ -90,13 +93,17 @@ function Quote({ tr, quote, currency, patch, updateCurrency, error, unit, spec }
         {["¥", "$", "€", "£", "₹"].map(c => <option key={c}>{c}</option>)}
       </select>
     </div>
+    {isParquet(spec) && <div className="space-y-1">
+      {list("packing", ["paired", "separate", "universal"])}
+      <p className={hint}>{tr(quote.packing + "Hint")}</p>
+    </div>}
     <div className={four}>
       {field("pack", "badPack", "numeric")}
       {field("price", "badPrice")}
       {list("by", ["box", "plank", "m2", "ft2"])}
       {field("quoted", "badQuoted", "numeric")}
     </div>
-    {["badPack", "badPrice", "badQuoted", "costOverflow"].includes(error) && <p className={errorStyle}>{tr(error)}</p>}
+    {["badPack", "badPairPack", "badPrice", "badQuoted", "costOverflow"].includes(error) && <p className={errorStyle}>{tr(error)}</p>}
     <p className={hint}>{quote.sample && tr("sampleHint") + " "}{tr("priceHint")}</p>
     <PackHelper spec={spec} unit={unit} apply={pack => patch({ pack })} tr={tr} />
     <details ref={fees} className="rounded-lg border border-slate-200 text-sm">
@@ -156,6 +163,7 @@ export default function FlooringCalculator({ lang = "en" }) {
   ].slice(0, plans.length);
   const current = results[active];
   const { spec, quote, direction } = plans[active];
+  const parquet = isParquet(spec);
   const selected = direction ?? current.preferred;
   const layout = current.options?.[selected];
   function update(patch) {
@@ -170,7 +178,9 @@ export default function FlooringCalculator({ lang = "en" }) {
   const patchPlan = (patch, index = active) => update({
     plans: plans.map((p, i) => i === index ? { ...p, ...patch } : p),
   });
-  const patchSpec = patch => patchPlan({ spec: { ...spec, ...patch } });
+  const patchSpec = patch => patchPlan({ spec: {
+    ...spec, ...patch, ...(("length" in patch || "width" in patch) && { customSize: true }),
+  } });
   const distance = (key, name) => <Field name={tr(name)} suffix={key === "margin" ? u.tile : u.room}
     mode={mode} value={room[key]} change={value => update({ room: { ...room, [key]: value } })}
     invalid={shape.invalid?.includes(key) || (key === "margin" && shape.error === "badMargin")} />;
@@ -240,33 +250,53 @@ export default function FlooringCalculator({ lang = "en" }) {
             </div>
             <p className={hint}>{tr("shared")}</p>
           </>}
+          <PatternPicker value={spec.pattern} tr={tr}
+            change={pattern => patchPlan(switchPattern(plans[active], pattern, unit))} />
+          {spec.pattern === "chevron" && <div className={bar}>
+            <p className="text-sm font-medium text-slate-700">{tr("endAngle")}</p>
+            <Tabs nowrap name={tr("endAngle")} value={spec.angle} change={angle => patchSpec({ angle })}
+              items={[45, 60].map(a => [a, a + "° · V " + (a * 2) + "°"])} />
+          </div>}
+          {parquet && <p className={hint}>{tr(spec.pattern + "Hint", { apex: spec.angle * 2 })}</p>}
           <div className={four}>
-            {boardField("length", "plankLength")}{boardField("width", "plankWidth")}
-            {boardField("minEnd")}{boardField("stagger")}
+            {boardField("length", spec.pattern === "chevron" ? "longEdge" : "plankLength")}
+            {boardField("width", "plankWidth")}
+            {boardField("minEnd", parquet ? "minCutLength" : "minEnd")}
+            {parquet ? boardField("minWidth", "minCutWidth") : boardField("stagger")}
           </div>
           <div className="grid grid-cols-2 gap-1.5 min-[390px]:grid-cols-4">
-            {presets[unit].map(([length, width]) => <button key={length + "x" + width}
+            {(parquet ? patternPresets : presets)[unit].map(([length, width]) => <button key={length + "x" + width}
               aria-pressed={measure(spec.length, u.tileScale) === length * u.tileScale && measure(spec.width, u.tileScale) === width * u.tileScale}
               className="min-h-9 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:border-blue-400 aria-pressed:border-blue-400 aria-pressed:bg-blue-50 aria-pressed:text-blue-700"
               onClick={() => patchSpec({ length: String(length), width: String(width) })}>{length}×{width}</button>)}
           </div>
-          <div className="grid grid-cols-2 items-end gap-2.5 sm:grid-cols-[1fr_1fr_1.25fr]">
+          {!parquet && <div className="grid grid-cols-2 items-end gap-2.5 sm:grid-cols-[1fr_1fr_1.25fr]">
             {boardField("minWidth")}{boardField("kerf")}
             <label className="col-span-2 flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium sm:col-span-1">
               <input type="checkbox" className="h-4 w-4 accent-blue-600" checked={spec.reuse}
                 onChange={e => patchSpec({ reuse: e.target.checked })} />{tr("reuse")}
             </label>
-          </div>
-          {(current.invalid || current.error === "largeGrid") && !shape.error && <p className={errorStyle}>{tr(current.error)}</p>}
-          <p className={hint}>{tr("ruleHint")}</p>
+          </div>}
+          {(current.invalid || current.error === "largeGrid" || current.error === "badPattern") &&
+            !shape.error && <p className={errorStyle}>{tr(current.error)}</p>}
+          {parquet && <div className={two}>
+            {["along", "across"].map(key => <Select key={key} name={tr(key)} value={spec[key]}
+              change={v => patchSpec({ [key]: Number(v) })}
+              items={[[0, tr("centered")], ...["¼", "½", "¾"].map((fraction, index) => {
+                const pitch = key === "along" ? layout?.pitchAlong : layout?.pitchAcross;
+                const step = (index + 1) / 4;
+                return [step, fraction + (pitch ? " · " + format(unit).board(Math.round(step * pitch)) : "")];
+              })]} />)}
+          </div>}
+          <p className={hint}>{tr(parquet ? "parquetRule" : "ruleHint")}</p>
         </section>
-        <Quote key={revision + "-" + active} unit={unit} currency={currency} spec={spec} quote={quote} tr={tr} error={current.error}
-          patch={patch => patchPlan({ quote: { ...quote, ...patch } })} updateCurrency={value => update({ currency: value })} />
+        <Quote key={revision + "-" + active + "-" + parquet} unit={unit} currency={currency} spec={spec} quote={quote} tr={tr} error={current.error}
+          patch={patch => patchPlan({ quote: { ...quote, ...patch, ...("pack" in patch && { customPack: true }) } })} updateCurrency={value => update({ currency: value })} />
       </div>
       <div className="min-w-0 space-y-2 lg:sticky lg:top-2">
         <FloorPreview result={current} shape={shape} selected={selected} unit={unit} currency={currency} spare={spare}
           changeDirection={i => patchPlan({ direction: i })} tr={tr} quote={quote} />
-        <p className="text-sm leading-5 text-slate-600">{tr("siteCheck")}</p>
+        <p className="text-sm leading-5 text-slate-600">{tr(parquet ? "patternCheck" : "siteCheck")}</p>
       </div>
     </div>
     {multi && <Comparison results={results} tr={tr} active={active} data={data}

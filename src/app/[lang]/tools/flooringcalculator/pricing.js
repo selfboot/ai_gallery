@@ -35,16 +35,46 @@ function cents(rate, quantity = 1, scale = 1) {
 const centLimit = (2n ** 46n) * 100n;
 const money = value => value == null ? null : Number(value) / 100;
 
-export function priceFloor({ used, area, length, width, spare, quote }) {
+function orderPlanks(used, usedA, usedB, percentage, pack, packing = "paired") {
+  // Suppress float noise when a decimal percentage gives a whole plank.
+  const spares = count => Math.ceil(Number((count * percentage / 100).toPrecision(15)));
+  const handed = usedA !== undefined || usedB !== undefined;
+  if (handed && (![usedA, usedB].every(n => Number.isSafeInteger(n) && n >= 0) || usedA + usedB !== used)) {
+    return { error: "badPack" };
+  }
+  if (!handed || packing === "universal") {
+    const reserve = spares(used);
+    return { reserve, boxes: Math.ceil((used + reserve) / pack) };
+  }
+
+  // A left-hand spare cannot replace a right-hand plank, even in a mixed box.
+  const reserveA = spares(usedA);
+  const reserveB = spares(usedB);
+  const needA = usedA + reserveA;
+  const needB = usedB + reserveB;
+  const stock = { reserveA, reserveB, reserve: reserveA + reserveB };
+  if (packing === "paired") {
+    if (pack % 2) return { error: "badPairPack" };
+    const half = pack / 2;
+    const boxes = Math.ceil(Math.max(needA, needB) / half);
+    return { ...stock, boxes, boughtA: boxes * half, boughtB: boxes * half };
+  }
+  if (packing !== "separate") return { error: "badPack" };
+  const boxesA = Math.ceil(needA / pack);
+  const boxesB = Math.ceil(needB / pack);
+  return { ...stock, boxesA, boxesB, boxes: boxesA + boxesB, boughtA: boxesA * pack, boughtB: boxesB * pack };
+}
+
+export function priceFloor({ used, usedA, usedB, area, length, width, spare, quote }) {
   const percentage = typeof spare === "number" ? spare : decimal(spare);
   if (!(percentage >= 0 && percentage <= 100)) return { error: "badSpare" };
   const error = validateQuote(quote);
   if (error) return { error };
   const { price, by = "box", quoted, basis = "m2", laborBy = "net" } = quote;
   const pack = decimal(quote.pack);
-  // Suppress float noise when a decimal percentage gives a whole plank.
-  const reserve = Math.ceil(Number((used * percentage / 100).toPrecision(15)));
-  const boxes = Math.ceil((used + reserve) / pack);
+  const order = orderPlanks(used, usedA, usedB, percentage, pack, quote.packing);
+  if (order.error) return order;
+  const { reserve, boxes } = order;
   const bought = boxes * pack;
   const boxArea = BigInt(length) * BigInt(width) * BigInt(pack);
   const purchased = boxArea * BigInt(boxes);
@@ -71,7 +101,7 @@ export function priceFloor({ used, area, length, width, spare, quote }) {
     value => value !== null && (value >= centLimit || value <= -centLimit)
   )) return { error: "costOverflow" };
   return {
-    reserve, boxes, bought, extra: bought - used - reserve,
+    ...order, bought, extra: bought - used - reserve,
     netArea: area / scale, boughtArea: Number(purchased) / scale,
     material: money(material), labor: money(labor), underlay: money(underlay), trim: money(trim), extras: money(extras),
     total: money(total),

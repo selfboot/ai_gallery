@@ -19,13 +19,31 @@ Both directions use 53 stock planks. Five percent of 53 rounds up to 3 extra pla
 
 The suggested direction favors fewer rows that need a check, then fewer boxes, stock planks and cut pieces, in that order. Select either direction to keep it on screen while you change an input.
 
+## How do I plan herringbone or chevron flooring?
+
+Select a pattern in [Plank settings](#floor-boards) and compare horizontal and vertical axes. Use “Copy to compare” to try all three patterns in the same room. Check the product dimensions, pack sizes and price in each option.
+
+- **Herringbone** places the square end of one rectangular plank against the long side of another at a right angle.
+- **Chevron** joins two mitred ends. Here the angle is the acute angle between a long edge and the end cut. A 45° cut gives a 90° V. A 60° cut gives a wider 120° V. Check which angle your supplier lists.
+- For chevron, measure one long edge and the perpendicular distance between the two long edges. A 45° plank with a 29 in overall length measured along the plank and a 5 in width has a **24 in long edge**. Its area is 24 × 5 ÷ 144, or about 0.833 sq ft.
+
+The pattern starts at the center of the bounding rectangle of the laid area. Shift the pattern along or across the V axis by a fraction of one repeat to avoid slivers at walls. For a horizontal axis, the shifts move the pattern right and down respectively. For a vertical axis, they move it down and right. Cut limits check overall spans. Inspect narrow sections around shaped cuts separately.
+
+## How many A and B planks should I buy?
+
+The 14 × 10 ft example with 24 × 5 in herringbone planks and a horizontal axis uses 103 A and 107 B planks. With 5% extra on each side that becomes 109 A and 113 B. At six of each per box you need **19 boxes**. On the vertical axis you need 21 boxes.
+
+For separate cartons, each hand rounds up independently at the same box size and price. Quotes compare total boxes. Choose universal planks only if either side can use the same board. A lies on the left of a vertical V and above a horizontal V. Match A and B to your product’s locking edges.
+
+Each patterned position uses one plank. The estimate assumes no offcut reuse across positions. Select a plank to see the area to keep in blue. The CSV includes both room and plank coordinates. Local X follows the long edge toward the V tip and Y runs perpendicularly into the board. On chevron stock the origin is the outer acute corner. Each hand has its own local axes, so verify the orientation before cutting.
+
 ## How do I measure an L-shaped room or work around an island?
 
 Enter the overall width and length under [Room size](#floor-room). For an L or U shape, enter the size and position of the recess. For an angled wall, draw the outline, close it and adjust the coordinates. Dimensions accept decimals and fractions such as 7 1/2.
 
 Exclude a cabinet, island, column or pipe where flooring will stop. Measure right and down from the top left of the room to the top left of the exclusion’s bounding box, including for a circle. Overlaps count once. Net area excludes those spaces. Laid area also subtracts the expansion gap along the walls and around the exclusions.
 
-## How do I stagger laminate flooring and use the cut list?
+## How do I stagger straight rows and use the cut list?
 
 - Set the shortest permitted end piece and the minimum distance between end joints on adjacent rows. The planner tries to balance the first and last rows when the last strip would be too narrow.
 - Enter the width of material removed by the saw. The planner assumes crosscuts before ripping. It can reuse a full-width offcut with a suitable factory end and enough length. Narrow strips left by a rip cut are excluded.
